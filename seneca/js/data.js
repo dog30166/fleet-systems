@@ -111,19 +111,19 @@ A.SPECS=[
 ["Seats","6","school list"],
 ["Engines","Continental TSIO-360-E or EB, one turning each way","2-2"],
 ["Power","200 hp each at 2,575 rpm","2-2, 7-2"],
-["Power at 12,000 ft","215 hp each","*"],
+["Power at 12,000 ft","215 hp each","2-2"],
 ["Highest manifold pressure","40 in Hg","2-2"],
 ["Propellers","3 blades","photo"],
-["Fuel","128 gal, 123 usable","*"],
+["Fuel","128 gal, 123 usable","2-6"],
 ["Oil","8 qt each engine","*"],
-["Max takeoff weight","4,570 lb","*"],
-["Max landing weight","4,342 lb","*"],
-["Heaviest with no fuel","4,000 lb","*"],
+["Max takeoff weight","4,570 lb","2-4"],
+["Max landing weight","4,342 lb","2-4"],
+["Heaviest with no fuel","4,000 lb","2-4"],
 ["Service ceiling, both engines","25,000 ft","*"],
 ["Service ceiling, one engine","13,400 ft","*"],
-["Never exceed","195 knots","*"],
-["Red line, slowest on one engine (Vmc)","66 knots","*"],
-["Blue line, best climb on one engine","89 knots","*"]
+["Never exceed","195 knots","2-1"],
+["Red line, slowest on one engine (Vmc)","66 knots","2-2"],
+["Blue line, best climb on one engine","89 knots","2-2"]
 ];
 // the engine, one layer at a time
 A.LAYERS=[

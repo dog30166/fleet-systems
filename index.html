@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Fleet systems</title>
-<meta name="claude:search" content="Home screen for a flight school’s 3D aircraft systems guides. Pick a plane by tail number and open its interactive study site: short narrated videos, moving 3D models to turn, take apart and break, step-by-step tours, search, and spec tables. Ready now: the Piper Seneca II, matched to N8076H and N6878C, the Cessna 172S, set up as N484ER, the Piper Archer, matched to N2885G and N4142Q, and the Cirrus SR20, set up as N168SR. The rest of the training fleet is listed by type.">
+<meta name="claude:search" content="Home screen for a flight school’s 3D aircraft systems guides. Pick a plane by tail number and open its interactive study site: short narrated videos, moving 3D models to turn, take apart and break, step-by-step tours, search, and spec tables. Each has a V speeds and limits tab, and a table here compares every type’s V speeds, weights and engine limits side by side. Ready now: the Piper Seneca II, matched to N8076H and N6878C, the Cessna 172S, set up as N484ER, the Piper Archer, matched to N2885G and N4142Q, and the Cirrus SR20, set up as N168SR. The rest of the training fleet is listed by type.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
 <style>
@@ -18,9 +18,9 @@ button{font:500 16px/1.2 Barlow,Arial,sans-serif;min-height:44px;padding:8px 13p
 /* one blue field: the planes sit straight on it, each with its tail number and type */
 body:has(#home:not([hidden])){background:var(--sky)}
 #home{--ink:#fff;--soft:#cfe0f4;--line:#ffffff33;background:var(--sky);color:#fff;max-width:1440px;margin:auto;padding:clamp(22px,4vh,44px) max(16px,3vw) 20px}
-#homeh{font-size:clamp(34px,5vw,48px);outline:0}#home>p{margin:4px 0 0;font-size:18px;color:var(--soft)}
-#homeh{white-space:nowrap}#hd{display:flex;align-items:center;justify-content:space-between;gap:12px}#sug{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #8fb4de;border-radius:5px;font-weight:500;text-decoration:none}#sug:hover{background:#123a6c}#sug svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-#ready{display:grid;gap:clamp(22px,5vh,60px) clamp(24px,5vw,72px);padding:clamp(18px,3vh,34px) 0}@media(min-width:560px){#ready{grid-template-columns:1fr 1fr}}@media(min-width:1000px){#ready{grid-template-columns:1fr 1fr 1fr}}
+#homeh{font-size:clamp(34px,5vw,48px);outline:0}
+#homeh{white-space:nowrap}#hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}#hd p{margin:4px 0 0;font-size:18px;color:var(--soft)}#acts{display:flex;flex-wrap:wrap;gap:8px}.act{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #8fb4de;border-radius:5px;font-weight:500;text-decoration:none}.act:hover{background:#123a6c}.act svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#ready{display:grid;gap:clamp(22px,5vh,60px) clamp(24px,5vw,72px);padding:clamp(18px,3vh,34px) 0}@media(max-width:600px){.act{padding:8px 10px;font-size:15px;gap:6px}}@media(min-width:560px){#ready{grid-template-columns:1fr 1fr}}@media(min-width:1000px){#ready{grid-template-columns:1fr 1fr 1fr}}
 #ready a{display:block;color:#fff;text-decoration:none;border-radius:8px}#ready img{display:block;width:100%;height:auto;aspect-ratio:1280/542;transition:transform .25s ease-out}
 #ready span{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;padding-top:8px}#ready b{font-size:clamp(26px,2.6vw,32px)}#ready small{font-size:17px;color:var(--soft)}
 #ready a:hover img{transform:translateY(-5px)}#ready a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}@media(prefers-reduced-motion:reduce){#ready img{transition:none}#ready a:hover img{transform:none}}
@@ -31,7 +31,7 @@ body:has(#home:not([hidden])){background:var(--sky)}
 .types ul{list-style:none;margin:3px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}.types li li.hit{background:#ffe9ae;color:#10202f;border-radius:3px;padding:0 5px}
 summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
 </style>
-<div id="hd"><h1 id="homeh" tabindex="-1">Pick a plane</h1><a id="sug" href="https://tally.so/r/M156Z0?page=Home%20page" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9.5H9L5.5 16.8V13.5H3z"/></svg>Suggestions</a></div><p>See how each one works, in 3D.</p>
+<div id="hd"><div><h1 id="homeh" tabindex="-1">Pick a plane</h1><p>See how each one works, in 3D.</p></div><div id="acts"><a class="act" href="#speeds"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 14.5a7.5 7.5 0 1 1 12.8 0M10 11l3.6-4.4"/><circle cx="10" cy="11" r="1"/></svg>V speeds and limits</a><a id="sug" class="act" href="https://tally.so/r/M156Z0?page=Home%20page" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9.5H9L5.5 16.8V13.5H3z"/></svg>Suggestions</a></div></div>
 <div id="ready"></div>
 <details id="rest"><summary><span id="count"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><ul class="types" id="types"></ul><p>From the <a href="https://www.wisconsinaviation.com/flight-school-rentals/rental-fleet">school’s rental fleet page</a>, December 23, 2026.</p></details>
 <footer>For learning, not for flight. Use your own aircraft’s handbook for limits and procedures.</footer>
@@ -45,9 +45,20 @@ summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
 #pick h3{font-size:18px;margin:20px 0 4px}#pick .types{grid-template-columns:1fr}#pick .types>li{padding:8px 0}#pick .types h3{margin:0;font-size:17px}#pick .types ul{color:inherit}
 @media(max-width:600px){#pick{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}#pick header h2{font-size:21px}#pick header button{padding:8px 11px}#choices button{grid-template-columns:96px 1fr auto}#choices img{width:96px}}
 </style>
+<style>
+/* every type side by side */
+#cmp{max-width:1240px;margin:auto;padding:clamp(18px,3vh,32px) max(16px,3vw) 28px}#cmp>a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:5px;color:inherit;text-decoration:none;font-weight:500}#cmp>a:hover{background:color-mix(in srgb,var(--sky) 12%,transparent)}#cmp>a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cmp h1{font-size:clamp(30px,4vw,40px);margin:18px 0 4px;outline:0}#cmp p{margin:0 0 14px;color:var(--soft);max-width:78ch}#cmp .scr{overflow-x:auto;overscroll-behavior-x:contain}#cmp .scr+p{margin-top:14px;font-size:15px}
+#cmp table{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-variant-numeric:tabular-nums}#cmp th,#cmp td{padding:9px 14px 9px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+#cmp thead th{vertical-align:bottom;border-bottom:2px solid var(--line);font-weight:400}#cmp thead b{display:block;font-size:20px}#cmp thead a{display:block;color:light-dark(#1b4f8f,#8fc0f5);font-size:15px;padding:3px 0}
+#cmp tbody th{font-weight:400;color:var(--soft)}#cmp th:first-child{position:sticky;left:0;background:var(--bg);width:25%;min-width:150px;z-index:1}#cmp th small{display:block;font-size:14px}#cmp td{font-weight:500}#cmp .grp th{color:var(--ink);font-weight:600;font-size:18px;padding-top:26px;border-bottom:1px solid var(--line);position:static}#cmp .grp span{position:sticky;left:0;display:inline-block}
+#cmp tbody tr:not(.grp):hover :is(td,th){background:color-mix(in srgb,var(--sky) 9%,var(--bg))}
+@media(max-width:600px){#cmp table{min-width:760px;font-size:15px}#cmp th:first-child{min-width:128px;width:128px;padding-right:10px}}
+</style>
+<main id="cmp" hidden><a href="#fleet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.500 5.500"/></svg>Home screen</a><h1 id="cmph" tabindex="-1">V speeds and limits, side by side</h1><p>Indicated knots, at full weight. Tap a tail number for all of its speeds and limits, with handbook pages. For learning, not for flight.</p></main>
 <div id="view" hidden></div>
 <dialog id="pick" aria-labelledby="pickh"><header><h2 id="pickh">Change plane</h2><button id="gohome">Home screen</button><button id="close">Close</button></header><div><div id="choices"></div><h3>Not built yet</h3><ul class="types" id="types2"></ul></div></dialog>
-<script src="fleet.js"></script>
+<script src="fleet.js"></script><script src="limits.js"></script>
 <script>
 {
 // Address: #n8076h opens that aircraft, #n8076h-gear-gmain one of its pages, nothing is this screen.
@@ -59,12 +70,13 @@ $('count').textContent=`${rest.reduce((a,t)=>a+t.tails.length,0)} more aircraft 
 let now=null,frame=null,part='';                     // the open aircraft, its page, and where in it you are
 const theme=()=>document.documentElement.dataset.theme||'',tell=m=>frame?.contentWindow?.postMessage(m,'*');
 new MutationObserver(()=>tell({theme:theme()})).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-const home=()=>{$('view').hidden=true;$('home').hidden=false;document.title=NAME;if(now){tell({sleep:true});now=null;part='';$('homeh').focus({preventScroll:true})}};
-const open=(p,to)=>{const same=frame&&frame.dataset.site===p.type.site;$('home').hidden=true;$('view').hidden=false;document.title=p.n+' systems';
+const home=(cmp=false)=>{const c=$('cmp');if(cmp&&!c.querySelector('table'))compareLimits(c);const back=!c.hidden&&!cmp;$('view').hidden=true;$('home').hidden=cmp;c.hidden=!cmp;document.title=cmp?'V speeds and limits':NAME;if(cmp||back){scrollTo(0,0);$(cmp?'cmph':'homeh').focus({preventScroll:true})}if(now){tell({sleep:true});now=null;part='';if(!cmp)$('homeh').focus({preventScroll:true})}};
+const open=(p,to)=>{const same=frame&&frame.dataset.site===p.type.site;$('home').hidden=$('cmp').hidden=true;$('view').hidden=false;document.title=p.n+' systems';
  if(!same){frame?.remove();frame=document.createElement('iframe');frame.title=p.type.name+' systems';frame.allow='fullscreen';frame.dataset.site=p.type.site;frame.name='tail-'+p.key;part=to||'plane';frame.src=p.type.site+'#'+part;$('view').append(frame);frame.onload=()=>frame.focus()}
  else{tell({sleep:false,tail:p.key,...(to&&to!==part?{hash:to}:now?{}:{hash:to||'plane'})});part=to||part;frame.focus()}now=p};
 const route=()=>{const h=location.hash.slice(1),[,id,to]=h.match(/^(n[a-z0-9]+)(?:-(.+))?$/)||[],p=id&&find(id);document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
  if(p?.key){if(now!==p||(to||'plane')!==part)open(p,to)}
+ else if(h==='speeds')home(true);
  else{home();if(p){const e=$('types').querySelector(`[data-id=${id}]`);e.classList.add('hit');$('rest').open=true;e.scrollIntoView({block:'center'})}
   // links from before there was a home screen: they all meant the Seneca
   else if(/^(plane|engine|fuel|elec|gear|heat|pitot|gyro|tour)(-|$)/.test(h)){let k='H';try{k=localStorage.getItem('seneca-tail')||k}catch(e){}location.replace('#'+READY.find(q=>q.key===k).id+'-'+h)}}};

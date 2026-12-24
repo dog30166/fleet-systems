@@ -11,6 +11,8 @@ Website: https://dog30166.github.io/fleet-systems/
 | Piper Archer, N2885G and N4142Q | `archer/` |
 | Cirrus SR20, N168SR | `sr20/` |
 
+`limits.js` holds the V speeds, weights, balance limits and engine limits for every type, with handbook pages. Each aircraft's "V speeds and limits" tab and the side-by-side table on the home page are both drawn from it, so a number only has to be changed there.
+
 The home page is `index.html`. The list of aircraft, with notes on adding one, is in `fleet.js`. There is no build step: the files here are the site.
 
 For learning, not for flight. Use your own aircraft's handbook for limits and procedures.

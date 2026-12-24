@@ -1,0 +1,410 @@
+// Speeds and limits for every type on this site, from each type's pilot's handbook.
+// Every value carries the handbook page it came from. Speeds are indicated knots.
+// v rows: [key, code, name, what it means, value or [low, high], page, extra lines]
+const LIMITS={
+seneca:{name:'Piper Seneca II',book:'Seneca II handbook, report VB-850',scale:[40,220],look:'twin',
+ white:[61,107],green:[63,163],yellow:[163,195],red:[195,66],blue:[89],
+ flaps:[[107,'Any flap setting is fine.']],gear:[107,129],va:136,start:89,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',195,'2-1'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',163,'2-1'],
+   ['va','Va','Maneuvering','Above this, full or sudden control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',136,'2-1',['at 4,570 lb','121 at 3,068 lb']],
+   ['vfe','Vfe','Flaps down','Any flap setting.',107,'2-1'],
+   ['vle','Vle','Gear down and locked','Fastest you can fly with the wheels hanging out.',129,'2-1'],
+   ['vlo','Vlo','Gear going down','Slow to this before you lower the wheels.',129,'2-1'],
+   ['vlor','Vlo','Gear going up','Bring the wheels up before you pass this.',107,'2-2'],
+   ['emg','','Emergency gear knob','Slow to this before you pull the knob that lets the wheels fall.',84,'7-6']]],
+  ['One engine',[
+   ['vmc','Vmc','Slowest you can steer on one','The lower red line. Below this, with one engine quit and the other at full power, the rudder can’t hold it straight.',66,'2-2'],
+   ['vsse','Vsse','Slowest for a practice failure','Don’t shut one down on purpose below this.',76,'4-1'],
+   ['vxse','Vxse','Best climb angle on one','To clear something ahead.',78,'3-3'],
+   ['vyse','Vyse','Best climb rate on one','The blue line.',89,'2-2'],
+   ['dec','','Takeoff decision','If one quits before this, close both throttles and stop.',85,'3-3'],
+   ['ref1','','Final approach on one','With 25° of flaps, once you’re sure of the field.',91,'3-4']]],
+  ['Stalls',[
+   ['vs1','Vs1','Stall, flaps up','Bottom of the green arc.',63,'2-2'],
+   ['vs0','Vso','Stall, flaps down','Bottom of the white arc.',61,'2-2']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose','Normal takeoff, flaps up.',[66,71],'4-6'],
+   ['sf','','Short field, flaps 25°','Lift the nose at 61, then 69 by 50 feet.',[61,69],'4-7'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',76,'4-1'],
+   ['vy','Vy','Best climb rate','Most height for the time. Same as the blue line.',89,'4-1'],
+   ['cc','','Cruise climb','With 31.5 in Hg and 2,450 rpm.',102,'4-7']]],
+  ['Approach and landing',[
+   ['dw','','Downwind','',98,'4-7'],
+   ['bs','','Base','',97,'4-7'],
+   ['fin','','Final','',87,'4-7'],
+   ['ref','Vref','Final, flaps 40°','Close in, with the landing made.',79,'4-1'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',17,'4-1']]]],
+ w:{max:4570,land:4342,fwd:[[3400,82],[4570,90.6]],aft:[[3400,94.6],[4570,94.6]],cg:'2-5',datum:'78.4 in ahead of the wing’s front edge',from:'The handbook’s table starts at 3,400 lb.',
+  va:[[3068,121],[4570,136]],
+  rows:[['Max takeoff','4,570 lb','2-4'],['Max landing','4,342 lb','2-4'],['Max with no fuel','4,000 lb. Anything above that has to be fuel.','2-4, 2-7'],['Nose baggage','100 lb','2-4'],['Rear baggage','100 lb','2-4'],['Balance point at 4,570 lb','90.6 to 94.6 in','2-5'],['Balance point at 3,400 lb','82.0 to 94.6 in','2-5']]},
+ e:[
+  {n:'Propeller rpm',lo:0,hi:3000,g:[[500,2575]],r:[2575],t:'Normal 500 to 2,575. Red line 2,575.',s:'2-3'},
+  {n:'Manifold pressure',u:'in Hg',lo:0,hi:45,g:[[10,40]],r:[40],t:'Normal 10 to 40. Red line 40.',s:'2-4'},
+  {n:'Cylinder head temperature',u:'°F',lo:100,hi:500,g:[[360,460]],r:[460],t:'Normal 360 to 460, or 240 to 440 on some gauges. Red line 460.',s:'2-4'},
+  {n:'Exhaust temperature',u:'°F',lo:1200,hi:1700,g:[],r:[1650],t:'Red line 1,650.',s:'2-4'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[75,240]],r:[240],t:'Normal 75 to 240, or 100 to 240 on some gauges. Red line 240.',s:'2-4'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:110,g:[[30,80]],y:[[10,30],[80,100]],r:[10,100],t:'Normal 30 to 80, or 30 to 60 on some gauges. Red lines 10 and 100.',s:'2-4'},
+  {n:'Fuel flow',u:'psi',lo:0,hi:24,g:[[3.5,20]],r:[3.5,20],t:'Normal 3.5 to 20 psi. At 20 psi it’s burning 25 gallons an hour, the most allowed at sea level.',s:'2-2, 2-4'},
+  {n:'Gyro pressure',u:'in Hg',lo:3,hi:6,g:[[4.5,5.2]],r:[],t:'4.5 to 5.2 at all times.',s:'2-6'}],
+ en:[['Feather before it slows to','800 rpm. Below that the pins lock and it won’t feather.','3-3'],['Don’t hold in the air','2,000 to 2,200 rpm above 32 in Hg. The handbook lists this with the two-blade propellers, so check the placard.','2-3, 2-10'],['Don’t hold on the ground','1,700 to 2,100 rpm in a crosswind or tailwind over 10 knots. Same placard.','2-3, 2-10'],['Propeller sync','Manual for takeoff, landing and one engine','2-10']],
+ g:{up:[null,3.8],s:'2-5',vs:63},
+ l:[['Most load, flaps up','3.8 g','2-5'],['Upside down','Not approved','2-5'],['Aerobatics and spins','Not allowed. Avoid abrupt maneuvers.','2-5']],
+ o:[['Highest altitude','25,000 ft, with oxygen','2-6'],['Cabin heater','Not above 25,000 ft','2-6'],['Known ice','Only with all of it fitted: boots, heated propellers, heated windshield plate, heated pitot, wing light, heated stall sensors and spinners','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-5'],['Usable fuel','123 gal with the larger tanks, 93 with the standard ones','2-6'],['Fuel you can’t use','2.5 gal each side','2-6'],['Fuel','100 or 100LL','2-2'],['Air conditioner','Off for takeoff, landing and one engine','9-19']],
+ c:{bag:'100 lb nose, 100 lb rear',cg:'90.6 to 94.6 in',rpm:'2,575',mp:'40 in Hg',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'123 gal',alt:'25,000 ft',ice:'Only if fully equipped'}},
+
+c172s:{name:'Cessna 172S',book:'172S handbook, 172SPHUS05 revision 5',scale:[30,180],look:'high',
+ white:[40,85],green:[48,129],yellow:[129,163],red:[163],blue:[],
+ flaps:[[85,'Any flap setting is fine.'],[110,'Flaps to 10° only.']],va:105,start:74,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',163,'2-4'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',129,'2-4'],
+   ['va','Va','Maneuvering','Above this, full or sudden control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',105,'2-4',['at 2,550 lb','98 at 2,200 lb','90 at 1,900 lb']],
+   ['vfe10','Vfe','Flaps to 10°','The first notch.',110,'2-4'],
+   ['vfe','Vfe','Flaps past 10°','Top of the white arc.',85,'2-4'],
+   ['win','','Windows open','You can open them at any speed up to the red line.',163,'2-4']]],
+  ['Stalls',[
+   ['vs1','Vs','Stall, flaps up','Full weight, power off.',48,'5-12'],
+   ['vs10','','Stall, flaps 10°','',42,'5-12'],
+   ['vs0','Vso','Stall, flaps 30°','',40,'5-12']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose','Normal takeoff.',55,'4-15'],
+   ['sf','','Short field, flaps 10°','Hold this to 50 feet.',56,'4-5'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',62,'4-5',['at sea level','67 at 10,000 ft']],
+   ['vy','Vy','Best climb rate','Most height for the time.',74,'4-5',['at sea level','72 at 10,000 ft']],
+   ['cc','','Normal climb','Better view and cooling.',[75,85],'4-5']]],
+  ['Approach and landing',[
+   ['ref0','','Approach, flaps up','',[65,75],'4-5'],
+   ['ref','Vref','Approach, flaps 30°','',[60,70],'4-5'],
+   ['sfl','','Short field, flaps 30°','',61,'4-5'],
+   ['ga','','Going around, flaps 20°','Full power.',60,'4-5'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',15,'4-5']]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Goes the farthest.',68,'3-3'],
+   ['ef','','Just after takeoff','65 with flaps down.',70,'3-3'],
+   ['el','','Landing without power','65 with flaps down.',70,'3-3']]]],
+ w:{max:2550,fwd:[[1500,35],[1950,35],[2550,41]],aft:[[1500,47.3],[2550,47.3]],ut:{max:2200,fwd:[[1500,35],[1950,35],[2200,37.5]],aft:[[1500,40.5],[2200,40.5]]},cg:'2-8',datum:'the front of the firewall’s lower face',va:[[1900,90],[2200,98],[2550,105]],
+  rows:[['Max on the ramp','2,558 lb','2-7'],['Max takeoff and landing','2,550 lb','2-7'],['Utility category','2,200 lb, back seat and baggage area empty','2-7, 2-9'],['Baggage area 1','120 lb','2-7'],['Baggage area 2','50 lb','2-7'],['Both areas together','120 lb','2-7'],['Balance point at 2,550 lb','41.0 to 47.3 in','2-8'],['Balance point at 1,950 lb or less','35.0 to 47.3 in','2-8'],['Utility, 1,950 lb or less','35.0 to 40.5 in','2-8']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[2100,2500]],r:[2700],t:'Normal 2,100 to 2,500 at sea level, to 2,600 at 5,000 ft and 2,700 at 10,000 ft. Red line 2,700.',s:'2-6'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[100,245]],r:[245],t:'Normal 100 to 245. Red line 245.',s:'2-6'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:130,g:[[50,90]],r:[20,115],t:'Normal 50 to 90. Red lines 20 and 115.',s:'2-6'},
+  {n:'Fuel flow',u:'gph',lo:0,hi:20,g:[[0,12]],r:[],t:'Normal 0 to 12 gallons an hour.',s:'2-6'},
+  {n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.5,5.5]],r:[],t:'Normal 4.5 to 5.5.',s:'2-6'}],
+ en:[['Full throttle, standing still','2,300 to 2,400 rpm','2-5']],
+ g:{up:[-1.52,3.8],s:'2-10',ut:[-1.76,4.4],vs:48,bank:60},
+ l:[['Normal, flaps up','+3.8 to −1.52 g','2-10'],['Utility, flaps up','+4.4 to −1.76 g','2-10'],['Flaps down','+3.0 g','2-10'],['Normal category','No aerobatics or spins. Bank 60° or less.','2-8'],['Utility: chandelles, lazy eights','Start at 105 knots','2-9'],['Utility: steep turns','Start at 95 knots','2-9'],['Utility: spins and stalls','Slow down gradually. No whip stalls.','2-9']],
+ o:[['Known ice','Not allowed','2-10'],['Fuel selector','BOTH for takeoff and landing','2-11'],['Slip or skid with one tank dry','30 seconds at most','2-11'],['On the left or right tank','Level flight only','2-11'],['Usable fuel','53 of 56 gal','2-11'],['Fuel','100LL or 100','2-11'],['Flaps for takeoff','0 to 10°','2-11'],['Flaps for landing','0 to 30°','2-11'],['Kinds of flying','Day visual as delivered. Night and instrument if equipped.','2-10']],
+ c:{bag:'120 lb',cg:'41.0 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'20 to 115 psi',g:'3.8 g, 4.4 utility',fuel:'53 gal',ice:'Not allowed'}},
+
+archer2:{name:'Piper Archer II',book:'Archer II handbook, report VB-1120',scale:[30,180],look:'low',
+ white:[49,102],green:[55,125],yellow:[125,154],red:[154],blue:[],
+ flaps:[[102,'Any flap setting is fine.']],va:113,start:76,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',154,'2-1'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',125,'2-1'],
+   ['va','Va','Maneuvering','Above this, full or sudden control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',113,'2-1, 2-2',['at 2,550 lb','89 at 1,634 lb']],
+   ['vfe','Vfe','Flaps down','Any flap setting. Top of the white arc.',102,'2-1, 2-2']]],
+  ['Stalls',[
+   ['vs1','Vs','Stall, flaps up','Bottom of the green arc.',55,'2-2'],
+   ['vs0','Vso','Stall, flaps 40°','Bottom of the white arc.',49,'2-2']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose','Normal takeoff, flaps up. Slower when it’s lighter.',[48,53],'4-17'],
+   ['sf','','Short or soft field, flaps 25°','Then 45 to 54 once you’re off the ground.',[41,49],'4-17'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',64,'4-2'],
+   ['vy','Vy','Best climb rate','Most height for the time.',76,'4-2'],
+   ['cc','','Climb on the way','Better view over the nose.',87,'4-17']]],
+  ['Approach and landing',[
+   ['ap','','Approach','',75,'4-19'],
+   ['ref','Vref','Final, flaps 40°','',66,'4-2'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',17,'4-2']]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Goes the farthest.',76,'3-4']]]],
+ w:{max:2550,fwd:[[1500,82],[2050,82],[2550,88.6]],aft:[[1500,93],[2550,93]],ut:{max:2130,fwd:[[1500,82],[2050,82],[2130,83]],aft:[[1500,93],[2130,93]]},cg:'2-5',datum:'78.4 in ahead of the wing’s front edge',va:[[1634,89],[2550,113]],
+  rows:[['Max on the ramp','2,558 lb','1-4'],['Max takeoff and landing','2,550 lb','1-4'],['Baggage','200 lb','1-4'],['Utility category','2,130 lb, no baggage','2-4'],['Balance point at 2,550 lb','88.6 to 93.0 in','2-5'],['Balance point at 2,050 lb or less','82.0 to 93.0 in','2-5'],['Utility, at 2,130 lb','83.0 to 93.0 in','2-5']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[500,2650]],y:[[2650,2700]],r:[2700],t:'Normal 500 to 2,650. Caution to 2,700, the red line.',s:'2-3, 2-4'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[75,245]],r:[245],t:'Normal 75 to 245. Red line 245.',s:'2-3, 2-4'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:110,g:[[60,90]],y:[[25,60]],r:[25,90],t:'Normal 60 to 90, 25 to 60 at idle. Red lines 25 and 90, or 100 on some gauges.',s:'2-3, 2-4'},
+  {n:'Fuel pressure',u:'psi',lo:0,hi:10,g:[[.5,8]],r:[.5,8],t:'Normal 0.5 to 8. Red lines at both ends.',s:'2-3'},
+  {n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.9,5.1]],r:[],t:'4.9 to 5.1 at 2,000 rpm.',s:'4-15'}],
+ en:[['Full throttle, standing still','2,240 to 2,340 rpm','2-3']],
+ g:{up:[null,3.8],s:'2-6',ut:[null,4.4],vs:55,bank:60},
+ l:[['Normal category','3.8 g','2-6'],['Utility category','4.4 g','2-6'],['Upside down','Not approved','2-6'],['Normal: aerobatics and spins','Not allowed','2-6'],['Utility: steep turns, lazy eights, chandelles','Past 60° of bank is allowed. Start at 113 knots.','2-6'],['Utility: spins','Not allowed','2-6']],
+ o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','48 of 50 gal, 24 a side','2-6'],['Fuel you can’t use','1 gal each side','2-6']],
+ c:{bag:'200 lb',cg:'88.6 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 90 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
+
+archer3:{name:'Piper Archer III',book:'Archer III handbook, report VB-1611',scale:[30,180],look:'low',
+ white:[45,102],green:[50,125],yellow:[125,154],red:[154],blue:[],
+ flaps:[[102,'Any flap setting is fine.']],va:113,start:76,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',154,'2-1'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',125,'2-1'],
+   ['va','Va','Maneuvering','Above this, full or sudden control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',113,'2-2',['at 2,550 lb','89 at 1,634 lb']],
+   ['vfe','Vfe','Flaps down','Any flap setting. Top of the white arc.',102,'2-2']]],
+  ['Stalls',[
+   ['vs1','Vs','Stall, flaps up','Bottom of the green arc.',50,'3-2'],
+   ['vs0','Vso','Stall, flaps 40°','Bottom of the white arc.',45,'3-2']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose','Normal takeoff, flaps up.',60,'4-22'],
+   ['sf','','Short field, flaps 25°','Lift off at 55, then 60 over the obstacle.',[55,60],'4-22'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',64,'4-2'],
+   ['vy','Vy','Best climb rate','Most height for the time.',76,'4-2'],
+   ['cc','','Climb on the way','Better view over the nose.',87,'4-23']]],
+  ['Approach and landing',[
+   ['ap','','Approach','',75,'4-24'],
+   ['ref','Vref','Final, flaps 40°','',66,'4-2'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',17,'4-2']]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Goes the farthest.',76,'3-2']]]],
+ w:{max:2550,fwd:[[1500,82],[2050,82],[2550,88.6]],aft:[[1500,93],[2550,93]],ut:{max:2130,fwd:[[1500,82],[2050,82],[2130,83]],aft:[[1500,93],[2130,93]]},cg:'2-5',datum:'78.4 in ahead of the wing’s front edge',va:[[1634,89],[2550,113]],
+  rows:[['Max on the ramp','2,558 lb','2-4'],['Max takeoff and landing','2,550 lb','1-4, 2-4'],['Baggage','200 lb','2-4'],['Utility category','2,130 lb, no baggage or back-seat passengers','2-4, 2-9'],['Balance point at 2,550 lb','88.6 to 93.0 in','2-5'],['Balance point at 2,050 lb or less','82.0 to 93.0 in','2-5'],['Utility, at 2,130 lb','83.0 to 93.0 in','2-5']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[500,2700]],r:[2700],t:'Normal 500 to 2,700. Red line 2,700.',s:'2-3, 2-4'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[100,245]],r:[245],t:'Normal 100 to 245. Red line 245.',s:'2-4'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:130,g:[[55,95]],y:[[25,55],[95,115]],r:[25,115],t:'Normal 55 to 95. Red lines 25 and 115.',s:'2-4'},
+  {n:'Fuel pressure',u:'psi',lo:0,hi:10,g:[[.5,8]],r:[.5,8],t:'Normal 0.5 to 8. Red lines at both ends.',s:'2-3'},
+  {n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.8,5.2]],r:[],t:'Normal 4.8 to 5.2.',s:'2-4'}],
+ en:[['Full throttle, standing still','2,240 to 2,340 rpm','2-3']],
+ g:{up:[null,3.8],s:'2-6',ut:[null,4.4],vs:50,bank:60},
+ l:[['Normal category','3.8 g','2-6'],['Utility category','4.4 g','2-6'],['Upside down','Not approved','2-6'],['Normal: aerobatics and spins','Not allowed','2-6'],['Utility: steep turns, lazy eights, chandelles','Past 60° of bank is allowed. Start at 113 knots.','2-6']],
+ o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','48 of 50 gal, 24 a side','2-6'],['Fuel you can’t use','1 gal each side','2-6']],
+ c:{bag:'200 lb',cg:'88.6 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 115 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
+
+sr20:{name:'Cirrus SR20',book:'SR20 handbook, 11934-003, for serials 1268 and up',scale:[40,220],look:'low',
+ white:[56,100],green:[65,165],yellow:[165,200],red:[200],blue:[],
+ flaps:[[100,'Any flap setting is fine.'],[120,'Flaps to 50% only.']],va:131,chute:135,start:96,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',200,'2-4'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',165,'2-4'],
+   ['va','Vo','Maneuvering','Cirrus uses Vo in place of Va. Above this, full control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',131,'2-4, 3-4',['at 3,000 lb','122 at 2,600 lb','111 at 2,200 lb']],
+   ['vfe50','Vfe','Flaps to 50%','',120,'2-4'],
+   ['vfe','Vfe','Flaps to 100%','Top of the white arc.',100,'2-4'],
+   ['vpd','Vpd','Parachute','The fastest it was shown to work at.',135,'2-4']]],
+  ['Stalls',[
+   ['vs1','Vs','Stall, flaps up','Full weight, power idle.',65,'5-10'],
+   ['vs50','','Stall, flaps 50%','',61,'5-10'],
+   ['vs0','Vso','Stall, flaps 100%','',56,'5-10']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose, flaps 50%','65 on a short field.',67,'4-4'],
+   ['ob','','Over an obstacle, flaps 50%','',75,'4-4'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',81,'4-4',['at sea level','85 at 10,000 ft']],
+   ['vy','Vy','Best climb rate','Most height for the time.',96,'4-4',['at sea level','91 at 10,000 ft']],
+   ['cc','','Normal climb','Better view and cooling.',105,'4-4',['at sea level','95 at 10,000 ft']]]],
+  ['Approach and landing',[
+   ['ap0','','Approach, flaps up','',85,'4-4'],
+   ['ap50','','Approach, flaps 50%','',80,'4-4'],
+   ['ref','Vref','Approach, flaps 100%','Short fields too.',75,'4-4'],
+   ['ga','','Going around, flaps 50%','Full power.',75,'4-4'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',21,'4-4']]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Goes the farthest.',96,'3-4',['at 3,000 lb','87 at 2,500 lb']],
+   ['el','','Landing without power, flaps up','81 with flaps 50%, 75 with 100%.',86,'3-4']]]],
+ w:{max:3000,land:2900,fwd:[[2110,138.7],[2694,141],[3000,144.1]],aft:[[2110,144.6],[2570,147.4],[2900,148.1],[3000,148]],cg:'Section 2',datum:'100 in ahead of the firewall',va:[[2200,111],[2600,122],[3000,131]],
+  rows:[['Max takeoff','3,000 lb','1-7'],['Max landing','2,900 lb','1-7'],['Anything above 2,900 lb','Has to be fuel in the wings','Section 2'],['Baggage','130 lb','1-7'],['Balance point at 3,000 lb','144.1 to 148.0 in','Section 2'],['Balance point at 2,110 lb','138.7 to 144.6 in','Section 2']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[500,2700]],r:[2700],t:'Normal 500 to 2,700. Red line 2,700.',s:'2-6, 2-8'},
+  {n:'Manifold pressure',u:'in Hg',lo:10,hi:36,g:[[15,29.5]],y:[[29.5,35]],r:[],t:'Normal 15 to 29.5. Caution to 35.',s:'2-8'},
+  {n:'Cylinder head temperature',u:'°F',lo:200,hi:500,g:[[240,420]],y:[[420,460]],r:[460],t:'Normal 240 to 420. Caution to 460, the red line.',s:'2-8'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[100,240]],r:[240],t:'Normal 100 to 240. Red line 240.',s:'2-6, 2-8'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:110,g:[[30,60]],y:[[10,30],[60,100]],r:[10,100],t:'Normal 30 to 60. Red lines 10 at idle and 100 when cold.',s:'2-6, 2-8'},
+  {n:'Fuel flow',u:'gph',lo:0,hi:18,g:[[7,13]],r:[],t:'Normal 7 to 13 gallons an hour.',s:'2-8'},
+  {n:'Voltage',u:'volts',lo:16,hi:33,g:[[24,30]],r:[32],t:'Normal 24 to 30. Red line 32.',s:'2-8'}],
+ en:[],
+ g:{up:[-1.9,3.8],s:'Section 2',vs:65,bank:60},
+ l:[['Flaps up','+3.8 to −1.9 g','Section 2'],['Flaps 50% or 100%','+1.9 to 0 g','Section 2'],['Aerobatics and spins','Not allowed','Section 2'],['Bank','60° or less','Section 2'],['Height lost testing the parachute','920 ft, from a one-turn spin','3-20']],
+ o:[['Highest altitude','17,500 ft','2-16'],['Known ice','Not allowed','Section 2'],['Most the tanks may differ','7.5 gal','2-16'],['Usable fuel','56 of 60.5 gal','1-7'],['Fuel','100LL or 100','1-7'],['Flaps for takeoff','Up or 50%','Section 2'],['Flaps for landing','Up, 50% or 100%','Section 2'],['Kinds of flying','Day and night, visual and instrument','Section 2']],
+ note:'Pages in Section 2 move between revisions of this handbook, so where I couldn’t confirm one for yours I’ve only given the section.',
+ c:{bag:'130 lb',cg:'144.1 to 148.0 in',rpm:'2,700',mp:'35 in Hg, top of the yellow',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'56 gal',alt:'17,500 ft',ice:'Not allowed'}}
+};
+// which type each aircraft is, and what its own weight sheet says
+const LIMIT_AC={
+ H:{reg:'N8076H',t:'seneca',own:[['N8076H, empty','3,257 lb'],['N8076H, useful load','1,313 lb']],when:'September 2005'},
+ C:{reg:'N6878C',t:'seneca',own:[['N6878C, empty','3,234 lb'],['N6878C, useful load','1,336 lb']],when:'August 2022'},
+ N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020'},
+ G:{reg:'N2885G',t:'archer2',own:[['N2885G, empty','1,567 lb'],['N2885G, useful load','991 lb']],when:'January 2024'},
+ Q:{reg:'N4142Q',t:'archer3',own:[['N4142Q, empty','1,676 lb'],['N4142Q, useful load','874 lb']],when:'April 2018'},
+ N168SR:{reg:'N168SR',t:'sr20',own:[],when:''}
+};
+// The "V speeds and limits" tab, shared by every aircraft on this site, and the side-by-side table on the home page.
+// It sits over a plane's own page as one more tab. The numbers are at the top of this file.
+{
+const here=document.currentScript?.dataset.site,$=i=>document.getElementById(i);
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a){if(n==='on')for(const x in a.on)e.addEventListener(x,a.on[x]);else if(n in e&&n!=='list')e[n]=a[n];else e.setAttribute(n,a[n])}e.append(...k.flat().filter(x=>x!==null&&x!==undefined&&x!==''));return e};
+const NS='http://www.w3.org/2000/svg',sv=(t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const n in a)e.setAttribute(n,a[n]);e.append(...k.flat());return e};
+const mid=(L,x)=>{if(x<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(x<=L[i][0]){const [a,b]=L[i-1],[c,d]=L[i];return b+(d-b)*(x-a)/(c-a)}return L[L.length-1][1]};
+const num=n=>Math.round(n).toLocaleString('en-US'),kt=v=>Array.isArray(v)?v[0]+' to '+v[1]:String(v),first=v=>Array.isArray(v)?v[0]:v;
+const rowsOf=T=>T.v.flatMap(g=>g[1]),row=(T,k)=>rowsOf(T).find(r=>r[0]===k),NAME='V speeds and limits';
+const src=s=>s==='w'?'weight sheet':s;
+
+const TABCSS=`@media(min-width:960px) and (max-width:1900px){#tabs.many{gap:0}#tabs.many button{padding:8px 6px;font-size:15px}#tabs.many .x{display:none}}@media(min-width:960px) and (max-width:1500px){#tabs.many button{padding:8px 5px}}@media(min-width:960px) and (max-width:1300px){#tabs .x{display:none}}`;
+const CSS=`
+#lim,#cmp{--ok:light-dark(#2f8f46,#4fbf6a);--warn:light-dark(#d9920f,#f0b23c);--bad:light-dark(#cf3a24,#ff7a63);--hot:light-dark(#d9480f,#ff8a3d);background:var(--bg);color:var(--ink)}
+#lim{order:1;padding:0 max(16px,2.4vw) 60px;scroll-behavior:smooth}#lim .w{max-width:1180px;margin:auto}
+.lim-on #toc,.lim-on #side{display:none!important}.lim-on #stage{position:absolute;left:0;top:0;width:100%;visibility:hidden;pointer-events:none}
+@media(min-width:960px){#lim{grid-area:2/1/-1/-1;overflow-y:auto;overscroll-behavior:contain;position:relative;z-index:3}.lim-on #stage{position:relative;width:auto}}
+@media(prefers-reduced-motion:reduce){#lim{scroll-behavior:auto}}
+#lim header{display:flex;flex-wrap:wrap;align-items:end;gap:10px 24px;padding:24px 0 12px}#lim h1{font-size:clamp(30px,4vw,40px)}#lim header p{margin:4px 0 0;color:var(--soft)}#lim header>div:first-child{flex:1 1 340px}
+#lim .pick{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:7px}#lim .pick button{min-height:38px;border:0;font-weight:600;font-size:15px}#lim .pick [aria-pressed=true]{background:var(--blue);color:var(--on)}
+#lim .jump{position:sticky;top:0;z-index:2;display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0;margin:0 0 8px;scrollbar-width:none}#lim .jump button{flex:none;border-color:transparent;min-height:40px;font-size:15px}#lim .jump button:hover{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+#lim section{padding:22px 0 10px;scroll-margin-top:56px}#lim h2{font-size:28px;margin:0 0 4px}#lim section>p{margin:0 0 14px;color:var(--soft);max-width:70ch}#lim h3{font-size:19px;margin:20px 0 2px}#lim .tab>h3:first-child{margin-top:0}
+#lim .two2{display:grid;gap:20px 40px}@media(min-width:860px){#lim .two2{grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:start}#lim .stick{position:sticky;top:66px}}
+#lim .pic{display:block;width:100%;max-width:430px;height:auto;margin:auto}
+#lim .sl{display:block;margin:12px 0 0}#lim .sl span{display:flex;justify-content:space-between;gap:10px;font-weight:600}#lim .sl output{font-variant-numeric:tabular-nums}
+#lim .say{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line)}#lim .say li{display:grid;grid-template-columns:18px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}#lim .say svg{width:18px;height:18px;margin-top:3px}
+#lim table{font-variant-numeric:tabular-nums}#lim td{padding:9px 12px 9px 0;color:inherit;text-align:left;font-weight:400}#lim td:last-child{text-align:right;color:var(--soft);font-size:14px;padding-right:4px;white-space:nowrap;font-weight:400}
+#lim .v tr{cursor:pointer}#lim .v tr:hover td{background:color-mix(in srgb,var(--blue) 8%,transparent)}#lim .v tr.cur td{background:color-mix(in srgb,var(--blue) 16%,transparent)}#lim .v td{padding-left:8px}
+#lim .v td:first-child{width:58px;font-weight:600;color:var(--blue);white-space:nowrap}#lim .v b,#lim .k b{font:600 16px/1.35 Barlow,Arial,sans-serif;display:block}#lim .v small,#lim .k small{display:block;color:var(--soft);font-size:14.5px;line-height:1.4}
+#lim .v td:nth-child(3){text-align:right;width:138px;font-weight:600;font-size:20px;line-height:1.25;white-space:nowrap}#lim .v td:nth-child(3) small{font-weight:400}#lim .v td:last-child{width:60px}
+#lim .v button.q{min-height:36px;padding:4px 12px;font-size:15px}
+#lim .k td:nth-child(2){font-weight:500}#lim .k td:first-child{color:var(--soft);width:44%}
+#lim .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 10px}#lim .bar p{margin:0;color:var(--soft);font-size:15px}
+#lim .g{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 26px;padding:14px 0 12px;border-bottom:1px solid var(--line)}@media(min-width:760px){#lim .g{grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 74px;align-items:center}}#lim .g b{font:600 16px/1.35 Barlow,Arial,sans-serif;display:block}#lim .g p{margin:0;font-size:15px;color:var(--soft)}#lim .g>small{color:var(--soft);font-size:14px}@media(min-width:760px){#lim .g>small{text-align:right}}
+#lim .strip{position:relative;height:46px;margin:6px 14px 0}#lim .strip i{position:absolute;top:8px;height:12px;background:var(--line)}#lim .strip .t{left:0;right:0;border-radius:3px;background:light-dark(#e3e9ee,#2a3d52)}#lim .strip .gr{background:var(--ok)}#lim .strip .ye{background:var(--warn)}#lim .strip .re{width:4px;margin-left:-2px;top:2px;height:24px;background:var(--bad);border-radius:1px}#lim .strip .now{width:4px;margin-left:-2px;top:-2px;height:32px;background:var(--ink);border-radius:2px;outline:2px solid var(--bg)}#lim .strip span{position:absolute;top:27px;transform:translateX(-50%);font-size:13.5px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}#lim .strip span.rd{color:var(--ink);font-weight:600}
+#lim .big{display:flex;gap:28px;margin:8px 0 0}#lim .big div{flex:1}#lim .big dt{font-size:15px;color:var(--soft)}#lim .big dd{margin:0;font:600 32px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+#lim .cap{margin:6px 0 0;font-weight:600}
+#lim .foot{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;max-width:78ch}
+@media(max-width:600px){#lim .v td:first-child{width:46px;padding-left:4px}#lim .v td:nth-child(3){width:104px;font-size:18px}#lim .v td:nth-child(3) small{font-size:13px}#lim .v td:last-child{width:44px;font-size:13px;white-space:normal}#lim h2{font-size:25px}}
+`;
+
+/* ---------------- pictures ---------------- */
+const at=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)],P=(r,a)=>at(r,a).map(x=>x.toFixed(1)).join(' ');
+const dial=T=>{const [lo,hi]=T.scale,A0=Math.PI/6,ang=v=>A0+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*Math.PI*5/3;
+ const arc=(r,a,b,c,w)=>sv('path',{d:`M${P(r,ang(a))}A${r} ${r} 0 ${ang(b)-ang(a)>Math.PI?1:0} 1 ${P(r,ang(b))}`,fill:'none',stroke:c,'stroke-width':w});
+ const s=sv('svg',{viewBox:'0 0 400 400',class:'pic',role:'img','aria-label':`Airspeed dial. White arc ${T.white.join(' to ')}, green arc ${T.green.join(' to ')}, yellow arc ${T.yellow.join(' to ')}, never exceed ${T.red[0]} knots.`});
+ s.append(sv('circle',{cx:200,cy:200,r:196,fill:'#39434d'}),sv('circle',{cx:200,cy:200,r:189,fill:'#0c1117'}),arc(168,...T.green,'#35a853',12),arc(168,...T.yellow,'#f2c230',12),arc(156,...T.white,'#f4f6f8',8));
+ for(let v=lo;v<=hi;v+=5){const big=v%20===0,ten=v%10===0;s.append(sv('path',{d:`M${P(150,ang(v))}L${P(big?134:ten?140:144,ang(v))}`,stroke:'#f4f6f8','stroke-width':big?3:1.6}));if(big){const [x,y]=at(107,ang(v));const t=sv('text',{x,y:y+7,fill:'#f4f6f8','font-size':20,'font-weight':600,'text-anchor':'middle'});t.textContent=v;s.append(t)}}
+ for(const v of T.red)s.append(sv('path',{d:`M${P(150,ang(v))}L${P(178,ang(v))}`,stroke:'#ef4430','stroke-width':5}));for(const v of T.blue)s.append(sv('path',{d:`M${P(150,ang(v))}L${P(178,ang(v))}`,stroke:'#4aa3ff','stroke-width':5}));
+ const dots={};for(const r of rowsOf(T)){const v=first(r[4]);if(v<lo||v>hi||r[0]==='xw')continue;const [x,y]=at(183,ang(v));if(!dots[v])s.append(dots[v]=sv('circle',{cx:x,cy:y,r:2.6,fill:'#9fb0c0'}))}
+ const lab=sv('text',{x:200,y:90,fill:'#c6d1db','font-size':15,'text-anchor':'middle'});lab.textContent='KNOTS';
+ const nd=sv('g',{},sv('path',{d:'M195.5 214L198 52L200 44L202 52L204.5 214Z',fill:'#fff'}),sv('circle',{cx:200,cy:200,r:13,fill:'#2a333c',stroke:'#0c1117','stroke-width':2}));
+ const box=sv('rect',{x:158,y:228,width:84,height:44,rx:5,fill:'#0c1117',stroke:'#5a6874','stroke-width':1.5}),dg=sv('text',{x:200,y:261,fill:'#fff','font-size':34,'font-weight':600,'text-anchor':'middle'});
+ s.append(lab,nd,box,dg);let cur=null;
+ return{el:s,set(v,own){nd.setAttribute('transform',`rotate(${(ang(v)*180/Math.PI).toFixed(2)} 200 200)`);dg.textContent=Math.round(v);if(cur){cur.setAttribute('r',2.6);cur.setAttribute('fill','#9fb0c0');cur=null}if(own!==null&&dots[own]){cur=dots[own];cur.setAttribute('r',6);cur.setAttribute('fill','#ff8a3d')}}}};
+
+// what you may do at one speed, in plain words
+const talk=(T,v)=>{const o=[],add=(c,t)=>o.push([c,t]),y=row(T,'vyse'),m=row(T,'vmc');
+ for(const r of rowsOf(T))if(r[0]!=='xw'&&first(r[4])===v&&!['win'].includes(r[0]))add('i',`${r[2]}${r[1]?` (${r[1]})`:''}.`);
+ if(v>T.red[0])add('b','Past the red line. Never fly here.');else if(v>T.yellow[0])add('w','Yellow arc. Smooth air only, and with care.');else if(v>=T.green[0])add('g','Green arc. Normal flying.');else if(v>=T.white[0])add('w','Below the green arc. At full weight it only flies here with flaps down.');else add('b','Below the white arc. At full weight it stalls, even with full flaps.');
+ if(m&&v<m[4])add('b','Below Vmc. If one engine quits with the other at full power, you can’t keep it straight.');else if(y&&v<y[4])add('w','Below the blue line. On one engine you’d want to speed up to '+y[4]+'.');
+ const f=T.flaps.find(q=>v<=q[0]);if(v>=T.white[0])add(f?'g':'n',f?f[1]:'Flaps have to be up.');
+ if(T.gear&&v>=T.white[0])add(v>T.gear[1]?'n':'g',v<=T.gear[0]?'Gear can go up or down.':v<=T.gear[1]?'Gear can go down, or stay down. It’s too fast to bring it up.':'Gear has to be up.');
+ if(v>=T.green[0]&&v<=T.red[0])add(v>T.va?'w':'g',v>T.va?`Above maneuvering speed. Nothing sudden or full on the controls, and slow down in rough air.`:`At or below maneuvering speed at full weight. When you’re lighter it’s lower.`);
+ if(T.chute&&v>=T.white[0]&&v<=T.red[0])add(v>T.chute?'w':'g',v>T.chute?`Faster than the parachute was shown to work at (${T.chute}).`:'Within the speed the parachute was shown to work at.');return o};
+const ICON={g:['var(--ok)','M4.5 9.5l3 3 6-7'],w:['var(--warn)','M9 4.5v6M9 13v.6'],b:['var(--bad)','M5.5 5.5l7 7M12.5 5.5l-7 7'],n:['var(--soft)','M5 9h8'],i:['var(--blue)','M9 8.2v5M9 5v.6']};
+const say=(ul,L)=>{ul.textContent='';for(const [c,t] of L)ul.append(h('li',{},sv('svg',{viewBox:'0 0 18 18','aria-hidden':'true'},sv('circle',{cx:9,cy:9,r:8.5,style:`fill:${ICON[c][0]}`}),sv('path',{d:ICON[c][1],fill:'none',style:'stroke:var(--bg)','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'})),h('span',{},t)))};
+
+// weight against balance point
+const envelope=T=>{const w=T.w,lo=w.fwd[0][0],X=[Math.min(...w.fwd.map(p=>p[1])),Math.max(...w.aft.map(p=>p[1]))],pad=(X[1]-X[0])*.12,x0=X[0]-pad,x1=X[1]+pad,y0=lo-(w.max-lo)*.04,y1=w.max+(w.max-lo)*.12;
+ const L=62,R=444,U=14,B=316,x=c=>L+(c-x0)/(x1-x0)*(R-L),y=p=>B-(p-y0)/(y1-y0)*(B-U),pt=(c,p)=>x(c).toFixed(1)+' '+y(p).toFixed(1);
+ const shape=(q,a)=>sv('path',{d:'M'+[...q.fwd.map(p=>pt(p[1],p[0])),...[...q.aft].reverse().map(p=>pt(p[1],p[0]))].join('L')+'Z',...a});
+ const s=sv('svg',{viewBox:'0 0 460 366',class:'pic',style:'max-width:460px;cursor:ns-resize;touch-action:pan-y',role:'img','aria-label':'Chart of the allowed balance points at each weight. The same numbers are in the table beside it.'}),tx=(a,t)=>{const e=sv('text',{'font-size':14,style:'fill:var(--soft)',...a});e.textContent=t;s.append(e);return e};
+ const sy=w.max-lo>900?200:w.max-lo>500?200:100,sx=X[1]-X[0]>9?2:1;
+ for(let p=Math.ceil(y0/sy)*sy;p<=y1;p+=sy){s.append(sv('path',{d:`M${L} ${y(p)}H${R}`,style:'stroke:var(--line)','stroke-width':1}));tx({x:L-8,y:y(p)+5,'text-anchor':'end'},num(p))}
+ for(let c=Math.ceil(x0/sx)*sx;c<=x1;c+=sx)tx({x:x(c),y:B+20,'text-anchor':'middle'},c);tx({x:(L+R)/2,y:B+42,'text-anchor':'middle'},'Balance point, inches back from the datum');
+ s.append(shape(w,{style:'fill:color-mix(in srgb,var(--blue) 20%,transparent);stroke:var(--blue)','stroke-width':2,'stroke-linejoin':'round'}));
+ if(w.ut){s.append(shape(w.ut,{style:'fill:none;stroke:var(--blue)','stroke-width':1.8,'stroke-dasharray':'6 5'}));tx({x:(x(mid(w.ut.fwd,w.ut.max))+x(mid(w.ut.aft,w.ut.max)))/2,y:y(w.ut.max)+17,'text-anchor':'middle',style:'fill:var(--ink)'},'Utility')}
+ if(w.land)for(const [a,t] of [[w.land,'Max landing']]){s.append(sv('path',{d:`M${L} ${y(a)}H${R}`,style:'stroke:var(--ink)','stroke-width':1.4,'stroke-dasharray':'3 4'}));tx({x:L+5,y:y(a)+17,style:'fill:var(--ink)'},t)}
+ const g=sv('g',{}),ln=sv('path',{style:'stroke:var(--hot)','stroke-width':3}),a=sv('circle',{r:6,style:'fill:var(--hot);stroke:var(--bg)','stroke-width':2}),b=a.cloneNode();g.append(ln,a,b);s.append(g);
+ return{el:s,lo,hi:w.max,set(p){const f=mid(w.fwd,p),k=mid(w.aft,p),Y=y(p);ln.setAttribute('d',`M${x(f)} ${Y}H${x(k)}`);a.setAttribute('cx',x(f));b.setAttribute('cx',x(k));a.setAttribute('cy',Y);b.setAttribute('cy',Y);return[f,k]},
+  weightAt(e){const r=s.getBoundingClientRect(),q=(e.clientY-r.top)/r.height*366;return Math.max(lo,Math.min(w.max,y0+(B-q)/(B-U)*(y1-y0)))}}};
+
+const strip=(G,now)=>{const pos=v=>(Math.max(G.lo,Math.min(G.hi,v))-G.lo)/(G.hi-G.lo)*100,box=h('div',{className:'strip'},h('i',{className:'t'})),put=(a,b,c)=>box.append(h('i',{className:c,style:`left:${pos(a)}%;width:${pos(b)-pos(a)}%`}));
+ for(const r of G.y||[])put(...r,'ye');for(const r of G.g)put(...r,'gr');for(const r of G.r)box.append(h('i',{className:'re',style:`left:${pos(r)}%`}));
+ const done=[];for(const [v,c] of [...G.r.map(v=>[v,'rd']),...[...G.g,...(G.y||[])].flat().map(v=>[v,''])]){if(done.some(q=>Math.abs(pos(q)-pos(v))<(G.hi>=1000?13:9)))continue;done.push(v);box.append(h('span',{className:c,style:`left:${pos(v)}%`},v.toLocaleString('en-US').replace('-','−')))}
+ if(now!==undefined){const n=h('i',{className:'now'});box.append(n);box.now=v=>n.style.left=pos(v)+'%'}return box};
+
+// the plane from behind, banked
+const banked=T=>{const g=sv('g',{}),c='#f4f7fa',e='#123a6c',hi=T.look==='high';
+ const wing=hi?'M40 88L200 80L360 88L360 93L200 90L40 93Z':'M40 96L200 114L360 96L360 101L200 122L40 101Z';
+ if(hi)g.append(sv('path',{d:'M118 90L184 116M282 90L216 116',stroke:c,'stroke-width':3}));
+ g.append(sv('path',{d:wing,fill:c}),sv('ellipse',{cx:200,cy:103,rx:22,ry:23,fill:c,stroke:e,'stroke-width':1.5}),sv('path',{d:'M200 34L203 92H197Z',fill:c}),sv('path',{d:T.look==='twin'||T.name.includes('Archer')?'M146 84H254V88H146Z':'M150 86H250V90H150Z',fill:c,stroke:e,'stroke-width':.8}));
+ for(const x of [126,274])if(T.look==='twin')g.append(sv('ellipse',{cx:x,cy:105,rx:11,ry:10,fill:c,stroke:e,'stroke-width':1.5}));
+ if(!T.gear)for(const x of [152,248])g.append(sv('path',{d:hi?`M${x<200?184:216} 120L${x} 140`:`M${x} 112V136`,stroke:c,'stroke-width':3.5}),sv('rect',{x:x-3.5,y:134,width:7,height:15,rx:3,fill:e}));
+ const s=sv('svg',{viewBox:'0 0 400 210',class:'pic',style:'border-radius:8px;max-width:none',role:'img','aria-label':'The plane from behind, banked to match the slider'},sv('rect',{width:400,height:210,fill:'#5b9bd8'}),sv('rect',{y:128,width:400,height:82,fill:'#6f8f5a'}),sv('g',{transform:'translate(0 0)'},g));return{el:s,set:b=>g.setAttribute('transform',`rotate(${b} 200 105)`)}};
+
+/* ---------------- the page ---------------- */
+const kv=(rows,cap)=>h('table',{className:'k'},cap?h('caption',{hidden:true},cap):null,h('tbody',{},rows.map(([a,b,s])=>h('tr',{},h('td',{},a),h('td',{},b),h('td',{},src(s)||'')))));
+const slide=(label,lo,hi,step,val,fmt,f)=>{const o=h('output',{}),i=h('input',{type:'range',min:lo,max:hi,step,value:val}),run=()=>{const t=fmt(+i.value);o.textContent=t;i.setAttribute('aria-valuetext',t);f(+i.value)};i.oninput=run;return{el:h('label',{className:'sl'},h('span',{},label,o),i),run,set:v=>{i.value=v;run()},get value(){return+i.value}}};
+let quiz=false;
+const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object.keys(LIMIT_AC).filter(k=>HERE.includes(k));root.textContent='';
+ const w=h('div',{className:'w'});root.append(w);
+ w.append(h('header',{},h('div',{},h('h1',{},NAME),h('p',{},`${AC.reg}, ${T.name}. For learning, not for flight.`)),mates.length>1?h('div',{className:'pick',role:'group','aria-label':'Which aircraft'},mates.map(k=>{const b=h('button',{textContent:LIMIT_AC[k].reg,onclick:()=>swap(k)});b.setAttribute('aria-pressed',k===key);b.dataset.k=k;return b})):null));
+ const SEC=[['speeds','V speeds'],['weight','Weight and balance'],['engine','Engine'],['loads','Loads and turns'],['other','Other limits']];
+ w.append(h('nav',{className:'jump','aria-label':'On this page'},SEC.map(([i,n])=>h('button',{textContent:n,onclick:()=>jump(i)}))));
+ const sec=(i,t,p,...k)=>{const s=h('section',{id:'lim-'+i},h('h2',{},t),p?h('p',{},p):null,...k);w.append(s);return s};
+ // V speeds
+ {const D=dial(T),ul=h('ul',{className:'say','aria-live':'polite'}),tr={};let own=null,busy=false;
+  const sl=slide('Airspeed',T.scale[0],T.red[0]+7,1,T.start,v=>v+' knots',v=>{if(!busy)own=null;const r=own&&row(T,own);D.set(v,r?first(r[4]):null);say(ul,talk(T,v));for(const k in tr)tr[k].classList.toggle('cur',k===own)});
+  const pick=r=>{if(r[0]==='xw')return;own=r[0];busy=true;sl.set(first(r[4]));busy=false;tr[r[0]].cells[2].querySelector('.q')?.click()};
+  const val=r=>{const c=h('td',{}),show=()=>{c.textContent='';c.append(kt(r[4]),...(r[6]||[]).map(t=>h('small',{},t)))};if(quiz){c.append(h('button',{className:'q',textContent:'Show',onclick:e=>{e.stopPropagation();show();if(own!==r[0]&&r[0]!=='xw')pick(r)}}))}else show();return c};
+  const tabs=h('div',{className:'tab'}),fill=()=>{tabs.textContent='';tabs.append(h('div',{className:'bar'},h('button',{textContent:quiz?'Show all the numbers':'Quiz me: hide the numbers',onclick:()=>{quiz=!quiz;own=null;fill();sl.run()}}),h('p',{},quiz?'Say the number, then tap Show.':'Tap a row to see it on the dial. The last column is the handbook page.')));
+   for(const [g,rs] of T.v)tabs.append(h('h3',{},g),h('table',{className:'v'},h('tbody',{},rs.map(r=>tr[r[0]]=h('tr',{onclick:()=>pick(r)},h('td',{},r[1]),h('td',{},h('b',{},r[2]),r[3]&&!(quiz&&/\d\d/.test(r[3]))?h('small',{},r[3]):null),val(r),h('td',{},r[5]))))))};
+  fill();sec('speeds','V speeds','Indicated airspeed in knots, at full weight unless it says otherwise. Move the slider, or tap a speed in the list.',h('div',{className:'two2'},h('div',{className:'stick'},D.el,sl.el,ul),tabs));sl.run()}
+ // weight and balance
+ {const E=envelope(T),ul=h('ul',{className:'say','aria-live':'polite'}),W=T.w,sl=slide('Weight',E.lo,E.hi,10,E.hi,v=>num(v)+' lb',v=>{const [f,a]=E.set(v),va=mid(W.va,v),o=[['g',`The balance point has to be between ${f.toFixed(1)} and ${a.toFixed(1)} inches.`]];
+   if(W.ut)o.push(v<=W.ut.max?['i',`In the utility category, between ${mid(W.ut.fwd,v).toFixed(1)} and ${mid(W.ut.aft,v).toFixed(1)}.`]:['n',`Too heavy for the utility category, which stops at ${num(W.ut.max)} lb.`]);
+   if(W.land&&v>W.land)o.push(['w',`Too heavy to land. Burn off ${num(v-W.land)} lb of fuel first.`]);
+   if(v>=W.va[0][0])o.push(['i',`${row(T,'va')[1]}, maneuvering speed, is about ${Math.round(va)} knots.`]);say(ul,o)});
+  let drag=false;E.el.addEventListener('pointerdown',e=>{drag=true;sl.set(Math.round(E.weightAt(e)/10)*10)});E.el.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse'&&e.buttons)sl.set(Math.round(E.weightAt(e)/10)*10)});for(const x of ['pointerup','pointerleave','pointercancel'])E.el.addEventListener(x,()=>drag=false);
+  sec('weight','Weight and balance',`The balance point has to stay inside the shape. It’s measured back from the datum, ${W.datum}.${W.from?' '+W.from:''}`,h('div',{className:'two2'},h('div',{className:'stick'},E.el,sl.el,ul),h('div',{className:'tab'},h('h3',{},'The limits'),kv(W.rows),AC.own.length?[h('h3',{},'This aircraft'),kv(AC.own.map(r=>[...r,'w'])),h('p',{style:'margin:8px 0 0;font-size:15px;color:var(--soft)'},`From its ${AC.when} weight sheet. Use the newest sheet in the aircraft.`)]:null)));sl.run()}
+ // engine
+ sec('engine','Engine','Green is normal, yellow is caution, red is a limit.',T.e.map(G=>h('div',{className:'g'},h('div',{},h('b',{},G.n+(G.u?', '+G.u:'')),h('p',{},G.t)),strip(G),h('small',{},G.s))),T.en.length?[h('h3',{},'Also'),kv(T.en)]:null);
+ // loads
+ {const B=banked(T),ul=h('ul',{className:'say','aria-live':'polite'}),n1=h('dd',{}),n2=h('dd',{}),lim=T.g.up[1],neg=T.g.up[0],G={lo:Math.min(0,Math.floor(neg||0)),hi:5,g:[[neg??0,lim]],r:[...(neg?[neg]:[]),lim]},st=strip(G,1);
+  const sl=slide('Bank',0,75,1,30,v=>v+'°',v=>{const n=1/Math.cos(v*Math.PI/180);B.set(v);n1.textContent=n.toFixed(2)+' g';n2.textContent=Math.round(T.g.vs*Math.sqrt(n))+' knots';st.now(n);const o=[];
+   o.push(v<1?['g','Wings level. Everything weighs what it should.']:['i',`Everything feels ${n.toFixed(n<1.1?2:1)} times as heavy, and the stall comes ${Math.round(T.g.vs*(Math.sqrt(n)-1))} knots faster.`]);
+   if(n>lim)o.push(['b',`Past the ${lim} g limit.`]);else if(T.g.bank&&v>T.g.bank)o.push(['b',T.g.ut?'More than 60° of bank isn’t allowed in the normal category.':'More than 60° of bank isn’t allowed.']);else o.push(['g',`Within the ${lim} g limit.`]);say(ul,o)});
+  sec('loads','Loads and turns','A level turn makes the wings carry more. One g is normal weight.',h('div',{className:'two2'},h('div',{className:'stick'},B.el,h('dl',{className:'big'},h('div',{},h('dt',{},'Load in a level turn'),n1),h('div',{},h('dt',{},'Stall, flaps up'),n2)),sl.el,h('p',{className:'cap'},`Load, in g, against the ${lim} g limit`),st,ul),h('div',{className:'tab'},h('h3',{},'The limits'),kv(T.l))));sl.run()}
+ sec('other','Other limits','',kv(T.o));
+ w.append(h('p',{className:'foot'},`The numbers come from the ${T.book}, and the last column is the page. ${T.note?T.note+' ':''}Speeds between two listed weights, and stall speeds in a turn, are worked out from those numbers. Handbooks get revised and equipment differs, so use the handbook, placards and weight sheet in the aircraft.`))};
+const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
+
+/* ---------------- as a tab in a plane's own site ---------------- */
+const KEYS={seneca:['H','C'],c172s:['N484ER'],archer:['G','Q'],sr20:['N168SR']},HERE=KEYS[here]||[];
+if(HERE.length){
+ const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
+ document.head.append(h('style',{textContent:TABCSS}));
+ const tail=()=>$('ac')?.querySelector('[aria-pressed=true]')?.dataset.k||HERE[0],marked=()=>[...tabs.querySelectorAll('[aria-current]')].find(b=>b!==mine);
+ const show=to=>{if(!root){document.head.append(h('style',{textContent:CSS}));root=h('main',{id:'lim',hidden:true,tabIndex:-1});$('stage').after(root)}
+  if(document.body.classList.contains('touring'))document.querySelector('#tour .end')?.click();
+  if(!on){was=marked();ttl=$('ttl').textContent;for(const v of document.querySelectorAll('video'))v.pause()}
+  on=true;A.asleep=true;document.body.classList.add('lim-on');root.hidden=false;$('ttl').textContent=NAME;
+  for(const b of tabs.querySelectorAll('[aria-current]'))b.removeAttribute('aria-current');mine?.setAttribute('aria-current','page');
+  const t=$('tabs'),x=mine?mine.offsetLeft-t.offsetLeft:0;if(mine&&(x<t.scrollLeft||x+mine.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=x-20;
+  if(made!==tail()){const y=root.scrollTop;made=tail();build(root,made,k=>$('ac').querySelector(`[data-k="${k}"]`).click());root.scrollTop=y}
+  const hs='limits'+(to&&to!=='speeds'?'-'+to:'');if(location.hash.slice(1)!==hs)location.hash=hs;if(to)jump(to)};
+ const hide=()=>{if(!on)return;on=false;A.asleep=false;document.body.classList.remove('lim-on');root.hidden=true;mine?.removeAttribute('aria-current')};
+ const settle=()=>{if(tabs.children.length&&!mine?.isConnected){mine=h('button',{title:NAME,onclick:()=>{show('');root.scrollTop=0;if(innerWidth<960)scrollTo(0,0)}},'V speeds',h('span',{className:'x'},' and limits'));mine.dataset.s='limits';tabs.firstElementChild.after(mine);tabs.classList.toggle('many',tabs.children.length>10);if(told){const s=told.slice(7);told='';show(s)}}
+  else if(on&&!hold&&marked())hide()};
+ new MutationObserver(settle).observe(tabs,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});
+ tabs.addEventListener('click',e=>{if(mine?.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();mine.onclick()}},true);
+ // the other aircraft of the same type: change it underneath, and stay here
+ $('ac')?.addEventListener('click',()=>{if(!on)return;const y=root.scrollTop;hold=true;setTimeout(()=>{hold=false;was=marked()||was;ttl=$('ttl').textContent;show('');root.scrollTop=y},0)},true);
+ addEventListener('hashchange',()=>{const [a,b]=location.hash.slice(1).split('-');if(a==='limits'){if(!on)show(b||'')}else if(on&&!hold){const w=was,t=ttl;setTimeout(()=>{if(on){hide();w?.setAttribute('aria-current','page');$('ttl').textContent=t}},0)}});
+ addEventListener('message',()=>setTimeout(()=>{if(on)A.asleep=true},0));
+ document.addEventListener('keydown',e=>{if(on&&e.key==='Escape'&&!document.querySelector('dialog[open]'))e.stopImmediatePropagation()},true);
+ A.openLimits=(to,name)=>{show(to||'speeds');if(name){const r=[...root.querySelectorAll('tr')].find(t=>t.dataset.n===name||t.querySelector('b')?.textContent===name||t.cells[0].textContent===name);if(r){r.scrollIntoView({block:'center'});if(r.closest('.v'))r.click();else{r.classList.add('hit');setTimeout(()=>r.classList.remove('hit'),4000)}}}};
+ // links from the pages about the same things
+ const SEE={asi:['speeds','See all the V speeds'],p_panel:['speeds','See all the V speeds'],p_stall:['speeds','See all the V speeds'],p_flap:['speeds','See all the V speeds'],p_gear:here==='seneca'?['speeds','See all the V speeds']:null,p_vmc:['speeds','See all the V speeds'],p_oei:['speeds','See all the V speeds'],p_seat:['weight','See the weight and balance limits'],p_engine:['engine','See the engine limits'],oil:['engine','See the engine limits']};
+ A.navDone=(sys,unit)=>{const s=SEE[unit];if(s)$('go').append(h('button',{textContent:s[1],onclick:()=>show(s[0])}));if(sys==='plane'&&!unit&&$('tocl').children.length>1){const b=h('button',{onclick:()=>show('speeds')},NAME,h('small',{},'Speeds, weights, engine and load limits'));$('tocl').append(h('h3',{},'The numbers'),h('ul',{style:'margin:0;padding:0 0 0 26px;list-style:none'},h('li',{},b)))}};
+ const WORDS={Vfe:'flap speed flaps extension limit',Vle:'gear speed extended',Vlo:'gear speed operating extend retract',Va:'rough air turbulence turbulent maneuvering speed',Vo:'rough air turbulence turbulent maneuvering speed va',Vg:'glide engine failure out',Vr:'rotate rotation takeoff',Vref:'landing approach',Vy:'climb',Vx:'climb obstacle',Vmc:'minimum control red line vmca',Vyse:'blue line',Vso:'landing vs0',Vs:'vs1 clean',Vs1:'vs clean',Vpd:'caps parachute deployment'};
+ // rows for the search box: [label, value, page, section, other words]
+ A.limitsIndex=()=>{const T=LIMITS[LIMIT_AC[tail()].t];return[...rowsOf(T).map(r=>[r[2]+(r[1]?` (${r[1]})`:''),kt(r[4])+' knots'+(r[6]?' '+r[6].join(', '):''),r[5],'speeds',r[2],'v speed vspeed airspeed limit limitation '+r[1]+' '+(r[3]||'')+' '+(WORDS[r[1]]||'')]),...T.w.rows.map(r=>[...r,'weight',r[0],'weight balance limit limitation'+(/^Balance|^Utility, /.test(r[0])?' cg center of gravity limits envelope arm forward aft':'')]),...T.e.map(g=>[g.n+' limits',g.t,g.s,'engine',g.n,'engine limit limitation redline green arc']),...T.en.map(r=>[...r,'engine',r[0],'engine limit']),...T.l.map(r=>[...r,'loads',r[0],'load factor g limit maneuver limitation']),...T.o.map(r=>[...r,'other',r[0],'limit limitation operating'])]}}
+
+/* ---------------- side by side, for the home page ---------------- */
+const COMPARE=[['V speeds, in knots',[['vne','Never exceed','Vne'],['vno','Top of the green arc','Vno'],['va','Maneuvering, full weight','Va or Vo'],['vfe','Full flaps','Vfe'],['vs1','Stall, flaps up','Vs'],['vs0','Stall, full flaps','Vso'],['vr','Lift the nose','Vr'],['vx','Best climb angle, sea level','Vx'],['vy','Best climb rate, sea level','Vy'],['vg','Best glide, full weight','Vg'],['ref','Final approach, full flaps','Vref'],['xw','Crosswind shown in testing',''],['vmc','Slowest you can steer on one engine','Vmc'],['vyse','Best climb on one engine','Vyse'],['vle','Gear down','Vle']]],
+ ['Weights',[['=w','Max takeoff'],['=l','Max landing'],['=bag','Baggage'],['=cg','Balance point at full weight'],['=fuel','Usable fuel']]],
+ ['Engine red lines',[['=rpm','Rpm'],['=mp','Manifold pressure'],['=cht','Cylinder head temperature'],['=oilt','Oil temperature'],['=oilp','Oil pressure']]],
+ ['Other',[['=g','Most load, flaps up'],['=alt','Highest altitude in the limits'],['=ice','Known ice']]]];
+window.compareLimits=root=>{const ts=Object.keys(LIMITS),cell=(T,k)=>k[0]!=='='?(row(T,k)?kt(row(T,k)[4]):'–'):k==='=w'?num(T.w.max)+' lb':k==='=l'?num(T.w.land||T.w.max)+' lb':T.c[k.slice(1)]||'–';
+ const head=h('tr',{},h('th',{scope:'col'},''),ts.map(t=>h('th',{scope:'col'},h('b',{},LIMITS[t].name.replace(/^\S+ /,'')),Object.keys(LIMIT_AC).filter(k=>LIMIT_AC[k].t===t).map(k=>h('a',{href:'#'+LIMIT_AC[k].reg.toLowerCase()+'-limits'},LIMIT_AC[k].reg)))));
+ root.append(h('div',{className:'scr',tabIndex:0,role:'region','aria-label':'Speeds and limits, side by side'},h('table',{},h('thead',{},head),COMPARE.map(([g,rs])=>h('tbody',{},h('tr',{className:'grp'},h('th',{colSpan:ts.length+1,scope:'colgroup'},h('span',{},g))),rs.map(([k,n,c])=>h('tr',{},h('th',{scope:'row'},n,c?h('small',{},c):null),ts.map(t=>h('td',{},cell(LIMITS[t],k))))))))),
+  h('p',{},'A dash means that aircraft doesn’t have one, or its handbook pages I read don’t give one. The Seneca’s best climb rate is the same with one engine or two.'))};
+}
