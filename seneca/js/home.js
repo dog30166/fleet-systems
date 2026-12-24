@@ -13,3 +13,11 @@ if(up){
   if(typeof m.hash==='string'&&/^[\w-]+$/.test(m.hash)&&location.hash.slice(1)!==m.hash)location.hash=m.hash});
  say({ready:true});tell()}
 }
+// The Suggestions links: a short form in a new tab, told which page the person was on.
+{
+const $=i=>document.getElementById(i),FORM='https://tally.so/r/M156Z0',link=(id,html)=>{const a=Object.assign(document.createElement('a'),{id,href:FORM,target:'_blank',rel:'noopener',innerHTML:html});
+ const fill=()=>{const t=$('planet').textContent,p=(document.querySelector('#ac [aria-pressed=true]')?.textContent||document.body.dataset.reg||t).trim(),s=document.querySelector('#tabs [aria-current]')?.textContent.trim(),h=$('ttl').textContent.trim();a.href=FORM+'?page='+encodeURIComponent([p,s,h===s?'':h].filter(Boolean).join(', ').slice(0,120))};
+ for(const e of ['pointerdown','focus','click'])a.addEventListener(e,fill);return a};
+const top=link('sugb','<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9.5H9L5.5 16.8V13.5H3z"/></svg><span>Suggestions</span>');top.className='fl';top.setAttribute('aria-label','Suggestions, opens a form in a new tab');top.title='Suggestions';$('top').append(top);
+$('side').querySelector(':scope>details').before(link('sugl','<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9.5H9L5.5 16.8V13.5H3z"/></svg><span>Suggest a change or leave a comment</span>'));
+}

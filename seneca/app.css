@@ -62,6 +62,9 @@ tr.hit td{background:light-dark(#ffe9ae,#5c4207)}tr.hit td:first-child{color:inh
 /* back to the fleet home screen, and to another plane */
 .fl{flex:none;display:flex;align-items:center;gap:6px;margin:6px 0 6px max(10px,1vw);color:#fff;border-color:#6f93bd;background:#0f2f58;font-weight:600}.fl:hover{background:#1b4f8f}.fl+.fl{margin-left:6px}.fl svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#planeb svg{width:17px;height:17px}
 @media(max-width:600px){#planeb{display:none}.fl{padding:8px 11px}}
+/* suggestions: a button in the top bar, and a line at the end of the panel */
+#sugb{min-height:44px;padding:8px 12px;margin:6px max(10px,1vw) 6px 0;border:1px solid #6f93bd;border-radius:5px;text-decoration:none;font-weight:500;line-height:1.2}#findb{margin-right:6px}#sugb svg,#sugl svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#sugl{color:var(--blue);display:flex;align-items:center;gap:9px;min-height:44px;margin-top:22px}#sugb span{display:none}@media(min-width:1200px){[data-reg] #sugb span{display:inline}}@media(min-width:1700px){#sugb span{display:inline}}@media(min-width:1421px) and (max-width:1600px){body:not([data-reg]) #tabs{gap:2px}body:not([data-reg]) #tabs button{padding:8px 9px}}@media(max-width:600px){#sugb{display:none}#findb{margin-right:max(10px,1vw)}}
 @media(min-width:960px) and (max-width:1420px){#tabs{gap:1px}#tabs button{padding:8px 8px}}
 @media(min-width:960px) and (max-width:1420px){#findb kbd{display:none}}@media(min-width:960px) and (max-width:1320px){#findb span{display:none}}
 #tabs{scrollbar-width:thin;scrollbar-color:#6f93bd #123a6c}

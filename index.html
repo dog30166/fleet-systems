@@ -18,7 +18,8 @@ button{font:500 16px/1.2 Barlow,Arial,sans-serif;min-height:44px;padding:8px 13p
 /* one blue field: the planes sit straight on it, each with its tail number and type */
 body:has(#home:not([hidden])){background:var(--sky)}
 #home{--ink:#fff;--soft:#cfe0f4;--line:#ffffff33;background:var(--sky);color:#fff;max-width:1240px;margin:auto;padding:clamp(22px,4vh,44px) max(16px,3vw) 20px}
-#homeh{font-size:clamp(34px,5vw,48px);outline:0}#home>p{margin:6px 0 0;font-size:18px;color:var(--soft)}
+#homeh{font-size:clamp(34px,5vw,48px);outline:0}#home>p{margin:4px 0 0;font-size:18px;color:var(--soft)}
+#homeh{white-space:nowrap}#hd{display:flex;align-items:center;justify-content:space-between;gap:12px}#sug{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #8fb4de;border-radius:5px;font-weight:500;text-decoration:none}#sug:hover{background:#123a6c}#sug svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 #ready{display:grid;gap:clamp(22px,5vh,60px) clamp(24px,5vw,72px);padding:clamp(18px,3vh,34px) 0}@media(min-width:560px){#ready{grid-template-columns:1fr 1fr}}
 #ready a{display:block;color:#fff;text-decoration:none;border-radius:8px}#ready img{display:block;width:100%;height:auto;aspect-ratio:1280/542;transition:transform .25s ease-out}
 #ready span{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;padding-top:8px}#ready b{font-size:clamp(26px,2.6vw,32px)}#ready small{font-size:17px;color:var(--soft)}
@@ -30,7 +31,7 @@ body:has(#home:not([hidden])){background:var(--sky)}
 .types ul{list-style:none;margin:3px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}.types li li.hit{background:#ffe9ae;color:#10202f;border-radius:3px;padding:0 5px}
 summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
 </style>
-<h1 id="homeh" tabindex="-1">Pick a plane</h1><p>See how each one works, in 3D.</p>
+<div id="hd"><h1 id="homeh" tabindex="-1">Pick a plane</h1><a id="sug" href="https://tally.so/r/M156Z0?page=Home%20page" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9.5H9L5.5 16.8V13.5H3z"/></svg>Suggestions</a></div><p>See how each one works, in 3D.</p>
 <div id="ready"></div>
 <details id="rest"><summary><span id="count"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><ul class="types" id="types"></ul><p>From the <a href="https://www.wisconsinaviation.com/flight-school-rentals/rental-fleet">school’s rental fleet page</a>, December 23, 2026.</p></details>
 <footer>For learning, not for flight. Use your own aircraft’s handbook for limits and procedures.</footer>
