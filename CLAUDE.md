@@ -34,12 +34,12 @@ After a change, commit to `main` if the person agrees to that, then update the a
   - `efis.js`, `efisunit.js` glass screens, the same in the Archer, Dakota and SR22
   - `data.js` every page's words and numbers, `guide.js` tabs and chapters, `tour.js` tours, `search.js`, `yours.js` what differs per tail number
   - `app.js` the page itself: camera, controls and flight simulation
-- 3D uses three.js r147 from jsdelivr. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
+- 3D uses three.js r147, kept in `lib/three/` with its MIT license (`LICENSE.txt`) and shared by all nine guides. The files are unchanged copies from the npm package `three@0.147.0`; don't edit them, and keep the license with them. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
 - `dev/notes/`: facts gathered per aircraft, with handbook page numbers. Read the one for your type before changing it. The Seneca, 172S, SR20 and the first two Archers have none, so their facts are in their `data.js` and in `dev/limits/data.js`.
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all seventeen aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet because `mini3.js` stands in for three.js, so shading looks simpler than the real thing.
+- `python3 dev/test/check.py` opens all seventeen aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 
 ## Adding an aircraft
