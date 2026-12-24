@@ -12,6 +12,6 @@ const FLEET=[
  {name:'Piper Arrow',tails:[['N300KR',1976,'RYV'],['N82821',1981,'MSN']]},
  {name:'Piper Dakota',tails:[['N2853Z',1979,'MSN']]},
  {name:'Citabria',tails:[['N515KG',1998,'RYV']]},
- {name:'Cirrus SR20',site:'sr20/index.html',tails:[['N168SR',2006,'MSN','N168SR'],['N78RC',2002,'MSN'],['N924JT',2022,'UNU']]},
+ {name:'Cirrus SR20',site:'sr20/index.html',tails:[['N168SR',2006,'MSN','N168SR'],['N78RC',2002,'MSN','N78RC'],['N924JT',2022,'UNU']]},
  {name:'Cirrus SR22',tails:[['N861TZ',2004,'RYV'],['N708ES',2005,'MSN']]}
 ];

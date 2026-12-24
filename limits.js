@@ -223,6 +223,14 @@ sr20:{name:'Cirrus SR20',book:'SR20 handbook, 11934-003, for serials 1268 and up
  note:'Pages in Section 2 move between revisions of this handbook, so where I couldn’t confirm one for yours I’ve only given the section.',
  c:{bag:'130 lb',cg:'144.1 to 148.0 in',rpm:'2,700',mp:'35 in Hg, top of the yellow',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'56 gal',alt:'17,500 ft',ice:'Not allowed'}}
 };
+// N78RC's own handbook. The numbers are the same as N168SR's, on different pages, and it has a vacuum system.
+{const T=JSON.parse(JSON.stringify(LIMITS.sr20)),at=(L,i,o)=>{for(const r of L)for(const k in o)if(r[0]===k||r[2]===k)r[i]=o[k]};
+ T.like='sr20';T.book='SR20 handbook, 11934-002, for serials 1148 to 1267';T.note='';
+ for(const g of T.v)if(g[0]==='Stalls')for(const r of g[1])r[5]='5-16';
+ at(T.w.rows,2,{'Anything above 2,900 lb':'2-7','Balance point at 3,000 lb':'2-9','Balance point at 2,110 lb':'2-9'});T.g.s='2-10';
+ for(const r of T.l)r[2]=/parachute/.test(r[0])?'3-19':'2-10';
+ at(T.o,2,{'Highest altitude':'2-15','Known ice':'2-14','Most the tanks may differ':'2-15','Flaps for takeoff':'2-17','Flaps for landing':'2-17','Kinds of flying':'2-11'});T.o.splice(1,0,['Highest takeoff altitude','10,000 ft','2-15']);
+ T.e.push({n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.5,5.4]],r:[],t:'Normal 4.5 to 5.4.',s:'7-64'});LIMITS.sr20v=T}
 // which type each aircraft is, and what its own weight sheet says
 const LIMIT_AC={
  H:{reg:'N8076H',t:'seneca',own:[['N8076H, empty','3,257 lb'],['N8076H, useful load','1,313 lb']],when:'September 2005'},
@@ -230,7 +238,8 @@ const LIMIT_AC={
  N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020'},
  G:{reg:'N2885G',t:'archer2',own:[['N2885G, empty','1,567 lb'],['N2885G, useful load','991 lb']],when:'January 2024'},
  Q:{reg:'N4142Q',t:'archer3',own:[['N4142Q, empty','1,676 lb'],['N4142Q, useful load','874 lb']],when:'April 2018'},
- N168SR:{reg:'N168SR',t:'sr20',own:[],when:''}
+ N168SR:{reg:'N168SR',t:'sr20',own:[],when:''},
+ N78RC:{reg:'N78RC',t:'sr20v',own:[['N78RC, empty','2,145 lb'],['N78RC, useful load','855 lb']],when:'April 2025'}
 };
 // The "V speeds and limits" tab, shared by every aircraft on this site, and the side-by-side table on the home page.
 // It sits over a plane's own page as one more tab. The numbers are at the top of this file.
@@ -367,7 +376,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
 const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 
 /* ---------------- as a tab in a plane's own site ---------------- */
-const KEYS={seneca:['H','C'],c172s:['N484ER'],archer:['G','Q'],sr20:['N168SR']},HERE=KEYS[here]||[];
+const KEYS={seneca:['H','C'],c172s:['N484ER'],archer:['G','Q'],sr20:['N168SR','N78RC']},HERE=KEYS[here]||[];
 if(HERE.length){
  const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
  document.head.append(h('style',{textContent:TABCSS}));
@@ -403,8 +412,8 @@ const COMPARE=[['V speeds, in knots',[['vne','Never exceed','Vne'],['vno','Top o
  ['Weights',[['=w','Max takeoff'],['=l','Max landing'],['=bag','Baggage'],['=cg','Balance point at full weight'],['=fuel','Usable fuel']]],
  ['Engine red lines',[['=rpm','Rpm'],['=mp','Manifold pressure'],['=cht','Cylinder head temperature'],['=oilt','Oil temperature'],['=oilp','Oil pressure']]],
  ['Other',[['=g','Most load, flaps up'],['=alt','Highest altitude in the limits'],['=ice','Known ice']]]];
-window.compareLimits=root=>{const ts=Object.keys(LIMITS),cell=(T,k)=>k[0]!=='='?(row(T,k)?kt(row(T,k)[4]):'–'):k==='=w'?num(T.w.max)+' lb':k==='=l'?num(T.w.land||T.w.max)+' lb':T.c[k.slice(1)]||'–';
- const head=h('tr',{},h('th',{scope:'col'},''),ts.map(t=>h('th',{scope:'col'},h('b',{},LIMITS[t].name.replace(/^\S+ /,'')),Object.keys(LIMIT_AC).filter(k=>LIMIT_AC[k].t===t).map(k=>h('a',{href:'#'+LIMIT_AC[k].reg.toLowerCase()+'-limits'},LIMIT_AC[k].reg)))));
+window.compareLimits=root=>{const ts=Object.keys(LIMITS).filter(t=>!LIMITS[t].like),cell=(T,k)=>k[0]!=='='?(row(T,k)?kt(row(T,k)[4]):'–'):k==='=w'?num(T.w.max)+' lb':k==='=l'?num(T.w.land||T.w.max)+' lb':T.c[k.slice(1)]||'–';
+ const head=h('tr',{},h('th',{scope:'col'},''),ts.map(t=>h('th',{scope:'col'},h('b',{},LIMITS[t].name.replace(/^\S+ /,'')),Object.keys(LIMIT_AC).filter(k=>[LIMIT_AC[k].t,LIMITS[LIMIT_AC[k].t].like].includes(t)).map(k=>h('a',{href:'#'+LIMIT_AC[k].reg.toLowerCase()+'-limits'},LIMIT_AC[k].reg)))));
  root.append(h('div',{className:'scr',tabIndex:0,role:'region','aria-label':'Speeds and limits, side by side'},h('table',{},h('thead',{},head),COMPARE.map(([g,rs])=>h('tbody',{},h('tr',{className:'grp'},h('th',{colSpan:ts.length+1,scope:'colgroup'},h('span',{},g))),rs.map(([k,n,c])=>h('tr',{},h('th',{scope:'row'},n,c?h('small',{},c):null),ts.map(t=>h('td',{},cell(LIMITS[t],k))))))))),
   h('p',{},'A dash means that aircraft doesn’t have one, or its handbook pages I read don’t give one. The Seneca’s best climb rate is the same with one engine or two.'))};
 }
