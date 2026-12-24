@@ -1,1 +1,15 @@
-# fleet-systems
+# Fleet systems
+
+3D guides to how four training aircraft work. Pick a plane, turn it, take it apart, and watch a short video on each system.
+
+Website: https://dog30166.github.io/fleet-systems/
+
+| Aircraft | Folder |
+| --- | --- |
+| Piper Seneca II, N8076H and N6878C | `seneca/` |
+| Cessna 172S, N484ER | `c172s/` |
+| Cirrus SR20, N168SR | `sr20/` |
+
+The home page is `index.html`. The list of aircraft, with notes on adding one, is in `fleet.js`. There is no build step: the files here are the site.
+
+For learning, not for flight. Use your own aircraft's handbook for limits and procedures.
