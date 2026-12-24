@@ -1,6 +1,6 @@
 # Fleet systems
 
-3D guides to how seventeen training aircraft work. Pick a plane, turn it, take it apart, and break things to see what happens.
+3D guides to how eighteen training aircraft work. Pick a plane, turn it, take it apart, and break things to see what happens.
 
 Website: https://dog30166.github.io/fleet-systems/
 
@@ -8,6 +8,7 @@ Website: https://dog30166.github.io/fleet-systems/
 | --- | --- |
 | Piper Seneca II, N8076H and N6878C | `seneca/` |
 | Cessna 172S, N484ER | `c172s/` |
+| Cessna 172N, N3421E | `c172n/` |
 | Cessna 152, N49439, N6146Q, N91HL and N95787 | `c152/` |
 | Piper Archer, N2885G, N8262S and N4142Q | `archer/` |
 | Piper Warrior II, N2159Q and N80968 | `warrior/` |
