@@ -1,6 +1,6 @@
 # Fleet systems
 
-3D guides to how four training aircraft work. Pick a plane, turn it, take it apart, and watch a short video on each system.
+3D guides to how six training aircraft work. Pick a plane, turn it, take it apart, and watch a short video on each system.
 
 Website: https://dog30166.github.io/fleet-systems/
 
@@ -8,6 +8,7 @@ Website: https://dog30166.github.io/fleet-systems/
 | --- | --- |
 | Piper Seneca II, N8076H and N6878C | `seneca/` |
 | Cessna 172S, N484ER | `c172s/` |
+| Piper Archer, N2885G and N4142Q | `archer/` |
 | Cirrus SR20, N168SR | `sr20/` |
 
 The home page is `index.html`. The list of aircraft, with notes on adding one, is in `fleet.js`. There is no build step: the files here are the site.

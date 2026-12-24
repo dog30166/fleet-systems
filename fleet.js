@@ -8,7 +8,7 @@ const FLEET=[
  {name:'Cessna 152',tails:[['N49288',1977,'RYV'],['N49439',1978,'MSN'],['N6146Q',1981,'MSN'],['N65561',1978,'UNU'],['N91HL',1982,'MSN'],['N94429',1982,'RYV'],['N95787',1985,'MSN']]},
  {name:'Cessna 172',tails:[['N3421E',1979,'MSN'],['N9002E',1979,'RYV']]},
  {name:'Piper Warrior',tails:[['N2159Q',1979,'MSN'],['N80968',1980,'RYV'],['N8323A',1981,'UNU']]},
- {name:'Piper Archer',tails:[['N2380M',1977,'RYV'],['N229DM',1978,'UNU'],['N2885G',1979,'MSN'],['N8262S',1981,'MSN'],['N4142Q',1999,'MSN']]},
+ {name:'Piper Archer',site:'archer/index.html',tails:[['N2380M',1977,'RYV'],['N229DM',1978,'UNU'],['N2885G',1979,'MSN','G'],['N8262S',1981,'MSN'],['N4142Q',1999,'MSN','Q']]},
  {name:'Piper Arrow',tails:[['N300KR',1976,'RYV'],['N82821',1981,'MSN']]},
  {name:'Piper Dakota',tails:[['N2853Z',1979,'MSN']]},
  {name:'Citabria',tails:[['N515KG',1998,'RYV']]},
