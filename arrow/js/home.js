@@ -8,7 +8,7 @@ if(up){
  addEventListener('hashchange',tell);if(box)new MutationObserver(tell).observe(box,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']});
  addEventListener('message',e=>{if(e.source!==up||!e.data)return;const m=e.data,b=/^\w+$/.test(m.tail||'')&&box?.querySelector(`[data-k="${m.tail}"]`);
   if(typeof m.theme==='string'){if(m.theme)document.documentElement.dataset.theme=m.theme;else delete document.documentElement.dataset.theme}
-  if('sleep' in m){window.A.asleep=!!m.sleep;if(m.sleep)for(const v of document.querySelectorAll('video'))v.pause()}
+  if('sleep' in m)window.A.asleep=!!m.sleep
   if(b&&b!==on())b.click();
   if(typeof m.hash==='string'&&/^[\w-]+$/.test(m.hash)&&location.hash.slice(1)!==m.hash)location.hash=m.hash});
  say({ready:true});tell()}

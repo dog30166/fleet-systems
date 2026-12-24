@@ -17,7 +17,7 @@ const chapterOf=u=>{for(const t of A.TABS)for(const g of t.groups)for(const c of
 const titleOf=(y,u)=>(u==='p_gear'?0:A.CHNAME[y+'/'+(u||'')])||(u?A.UNITS[u].name:A.SYS[y].name);
 const flat=m=>(m||[]).map(r=>r[1]).join(' ');
 const build=()=>{const L=[],K=A.tail,O=K==='H'?'C':'H',add=e=>{e.T=words(e.title);e.k=words(e.keys||'');e.X=words(e.text||'');L.push(e)};
- for(const t of A.TABS)add({kind:'tab',title:t.name,where:t.video?'Tab with a video':'Tab',keys:t.video?'video videos watch movie':'',text:[t.sub,t.lead,flat(t.more)].filter(Boolean).join('. '),tab:t});
+ for(const t of A.TABS)add({kind:'tab',title:t.name,where:'Tab',keys:'',text:[t.sub,t.lead,flat(t.more)].filter(Boolean).join('. '),tab:t});
  for(const u in A.UNITS){const U=A.UNITS[u],[y,t]=chapterOf(u);if(!y)continue;const title=titleOf(y,u),page={sys:y,unit:u,tab:t};
   add({...page,kind:'page',title,where:t.name,only:U.only,text:U.text+' '+flat(A.MORE[u]),show:U.text,keys:(KEY[u]||'')+' '+U.name});
   const mine=(U.parts||[]).filter(p=>p[0][0]!=='@'),ids=new Set(mine.map(p=>p[0]));for(const p of mine)add({...page,kind:'part',part:p[0],title:p[1],where:title,only:U.only,text:p[2]+' '+flat(A.MORE[p[0]]),show:p[2]});}

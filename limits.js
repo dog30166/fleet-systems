@@ -226,6 +226,44 @@ arrow:{cr:[6.1,133,77,10.4], // hours, true airspeed, gallons, gallons an hour: 
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','72 of 77 gal, 36 a side','2-6'],['Fuel you can’t use','2.5 gal each side','2-6'],['Fuel','100 or 100LL','1-4, 7-12'],['If it still has the backup gear extender','The wheels can drop by themselves below about 95 knots with the power off, or 75 at full power','7-6']],
  c:{bag:'200 lb',cg:'90.0 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g',fuel:'72 gal',ice:'Not approved'}},
 
+dakota:{cr:[5.4,128,77,11.8], // hours, true airspeed, gallons, gallons an hour: 65% best power, 6,000 ft standard day, read off the chart on 5-22. 72 usable at 11.8 gph, less 45 minutes. Worked out
+ name:'Piper Dakota',book:'Dakota handbook, report VB-910',scale:[40,200],look:'low',
+ white:[56,102],green:[65,137],yellow:[137,173],red:[173],blue:[],
+ flaps:[[102,'Any flap setting is fine.']],va:124,start:85,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',173,'2-2'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',137,'2-2'],
+   ['va','Va','Maneuvering','Above this, full or sudden control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',124,'2-1',['at 3,000 lb','96 at 1,761 lb']],
+   ['vfe','Vfe','Flaps down','Any flap setting. Top of the white arc.',102,'2-2']]],
+  ['Stalls',[
+   ['vs1','Vs','Stall, flaps up','Bottom of the green arc.',65,'2-2, 3-2'],
+   ['vs0','Vso','Stall, flaps 40°','Bottom of the white arc.',56,'2-2, 3-2']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose','Normal takeoff. Slower when it’s lighter.',[50,65],'4-19'],
+   ['sf','','Short field, flaps 25°','Then 73 until you’re over the obstacle.',[50,60],'4-9, 4-19'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',73,'4-10'],
+   ['vy','Vy','Best climb rate','Most height for the time. Above 8,000 ft, take off about 1 knot for each 1,000 ft.',85,'4-10, 5-17'],
+   ['cc','','Climb on the way','Better view and cooling.',100,'4-10']]],
+  ['Approach and landing',[
+   ['ref','Vref','Final, flaps 40°','',72,'4-10'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',17,'placard']]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Goes the farthest.',85,'3-2']]]],
+ w:{max:3000,fwd:[[1700,79.8],[1900,79.8],[2500,82.5],[3000,88.5]],aft:[[1700,92],[3000,92]],cg:'2-4',datum:'78.4 in ahead of the wing’s front edge',from:'The handbook’s table starts at 1,900 lb. Below that this uses the same front limit.',va:[[1761,96],[3000,124]],
+  rows:[['Max on the ramp','3,011 lb','1-4'],['Max takeoff and landing','3,000 lb','1-4'],['Baggage','200 lb','1-4'],['Balance point at 3,000 lb','88.5 to 92.0 in','2-4'],['Balance point at 2,500 lb','82.5 to 92.0 in','2-4'],['Balance point at 1,900 lb','79.8 to 92.0 in','2-4']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[500,2400]],r:[2400],t:'Normal 500 to 2,400. Red line 2,400. That’s lower than most.',s:'2-2, 2-3'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[75,245]],r:[245],t:'Normal 75 to 245. Red line 245.',s:'2-2, 2-3'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:110,g:[[60,90]],y:[[25,60],[90,100]],r:[25,100],t:'Normal 60 to 90, 25 to 60 at idle. Red lines 25 and 100.',s:'2-2, 2-3'},
+  {n:'Fuel pressure',u:'psi',lo:0,hi:10,g:[[.5,8]],r:[.5,8],t:'Normal 0.5 to 8. Red lines at both ends.',s:'2-3'},
+  {n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.9,5.1]],r:[],t:'4.9 to 5.1 at 2,000 rpm.',s:'4-18, 7-16'}],
+ en:[['Magneto check at 2,000 rpm','No more than a 175 rpm drop, and 50 between the two','4-7, 4-18'],['Propeller check at 2,000 rpm','Don’t let it drop more than 500 rpm','4-18'],['Most power for cruising','75%','4-21']],
+ g:{up:[null,3.8],s:'2-4',vs:65},
+ l:[['Most load','3.8 g','2-4'],['Upside down','Not approved','2-4'],['Aerobatics and spins','Not allowed','2-4']],
+ o:[['Ice','Not approved for icing','2-4'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-4'],['Usable fuel','72 of 77 gal, 36 a side','2-5'],['Fuel you can’t use','2.5 gal each side','2-5'],['Fuel','100 or 100LL','1-3']],
+ c:{bag:'200 lb',cg:'88.5 to 92.0 in',rpm:'2,400',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g',fuel:'72 gal',ice:'Not approved'}},
+
 archer2:{cr:[4,117,50,9.5], // hours, true airspeed, gallons, gallons an hour: taken from the Archer III, which has the same engine, wing and fuel
  name:'Piper Archer II',book:'Archer II handbook, report VB-1120',scale:[30,180],look:'low',
  white:[49,102],green:[55,125],yellow:[125,154],red:[154],blue:[],
@@ -350,7 +388,53 @@ sr20:{cr:[4.4,145,60.5,10.5], // hours, true airspeed, gallons, gallons an hour:
  l:[['Flaps up','+3.8 to −1.9 g','Section 2'],['Flaps 50% or 100%','+1.9 to 0 g','Section 2'],['Aerobatics and spins','Not allowed','Section 2'],['Bank','60° or less','Section 2'],['Height lost testing the parachute','920 ft, from a one-turn spin','3-20']],
  o:[['Highest altitude','17,500 ft','2-16'],['Known ice','Not allowed','Section 2'],['Most the tanks may differ','7.5 gal','2-16'],['Usable fuel','56 of 60.5 gal','1-7'],['Fuel','100LL or 100','1-7'],['Flaps for takeoff','Up or 50%','Section 2'],['Flaps for landing','Up, 50% or 100%','Section 2'],['Kinds of flying','Day and night, visual and instrument','Section 2']],
  note:'Pages in Section 2 move between revisions of this handbook, so where I couldn’t confirm one for yours I’ve only given the section.',
- c:{bag:'130 lb',cg:'144.1 to 148.0 in',rpm:'2,700',mp:'35 in Hg, top of the yellow',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'56 gal',alt:'17,500 ft',ice:'Not allowed'}}
+ c:{bag:'130 lb',cg:'144.1 to 148.0 in',rpm:'2,700',mp:'35 in Hg, top of the yellow',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'56 gal',alt:'17,500 ft',ice:'Not allowed'}},
+
+sr22:{cr:[4.4,172,84,15.8], // hours, true airspeed, gallons, gallons an hour: 66% at 8,000 ft, 2,500 rpm, handbook 5-22. 81 usable at 15.8 gph, less 45 minutes. Worked out
+ name:'Cirrus SR22',book:'SR22 handbook, 13772-001, revision A10',scale:[40,220],look:'low',
+ white:[59,104],green:[70,178],yellow:[178,201],red:[201],blue:[],
+ flaps:[[104,'Any flap setting is fine.'],[119,'Flaps to 50% only.']],va:133,chute:133,start:101,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',201,'2-4'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',178,'2-4'],
+   ['va','Vo','Maneuvering','Cirrus uses Vo in place of Va. Above this, full control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',133,'2-4, 4-4',['at 3,400 lb','123 at 2,900 lb']],
+   ['vfe50','Vfe','Flaps to 50%','',119,'2-4'],
+   ['vfe','Vfe','Flaps to 100%','Top of the white arc.',104,'2-4'],
+   ['vpd','Vpd','Parachute','The fastest it was shown to work at.',133,'2-4']]],
+  ['Stalls',[
+   ['vs1','Vs','Stall, flaps up','Full weight, power idle.',70,'5-10'],
+   ['vs50','','Stall, flaps 50%','',67,'5-10'],
+   ['vs0','Vso','Stall, flaps 100%','',59,'5-10']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose, flaps 50%','',70,'4-4'],
+   ['ob','','Over an obstacle, flaps 50%','',78,'4-4'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',78,'4-4',['at sea level','82 at 10,000 ft']],
+   ['vy','Vy','Best climb rate','Most height for the time.',101,'4-4',['at sea level','95 at 10,000 ft']],
+   ['cc','','Normal climb','Better view and cooling.',[110,120],'4-4']]],
+  ['Approach and landing',[
+   ['ap0','','Approach, flaps up','',[90,95],'4-4'],
+   ['ap50','','Approach, flaps 50%','',[85,90],'4-4'],
+   ['ap','','Approach, flaps 100%','',[80,85],'4-4'],
+   ['ref','Vref','Short field, flaps 100%','',77,'4-4'],
+   ['ga','','Going around, flaps 50%','Full power.',80,'4-4'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',20,'4-4']]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Goes the farthest. About 9.6 feet forward for each foot down.',88,'3-4, 3-10',['at 3,400 lb','87 at 2,900 lb']],
+   ['el','','Landing without power, flaps up','85 with flaps 50%, 80 with 100%.',90,'3-4']]]],
+ w:{max:3400,fwd:[[2100,137.8],[2700,139.1],[3400,142.3]],aft:[[2100,148.1],[3400,148.1]],cg:'2-9',datum:'100 in ahead of the firewall',va:[[2900,123],[3400,133]],
+  rows:[['Max takeoff','3,400 lb','1-7'],['Baggage','130 lb','1-7'],['Balance point at 3,400 lb','142.3 to 148.1 in','2-9'],['Balance point at 2,700 lb','139.1 to 148.1 in','2-9'],['Balance point at 2,100 lb','137.8 to 148.1 in','2-9'],['Heavy landings','The balance chart on 2-9 marks a landing limit near full weight. Read it there.','2-9']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[500,2700]],r:[2700],t:'Normal 500 to 2,700. Red line 2,700.',s:'2-6, 2-8'},
+  {n:'Manifold pressure',u:'in Hg',lo:10,hi:36,g:[[15,29.5]],r:[],t:'Normal 15 to 29.5.',s:'2-8'},
+  {n:'Cylinder head temperature',u:'°F',lo:200,hi:500,g:[[240,420]],y:[[420,460]],r:[460],t:'Normal 240 to 420. Caution to 460, the red line.',s:'2-8'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[100,240]],r:[240],t:'Normal 100 to 240. Red line 240.',s:'2-6, 2-8'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:110,g:[[30,60]],y:[[10,30],[60,100]],r:[10,100],t:'Normal 30 to 60. Red lines 10 at idle and 100 when cold.',s:'2-6, 2-8'}],
+ en:[['Magneto check at 1,700 rpm','No more than a 150 rpm drop, and 75 between the two','4-15'],['Least oil to run with','6 quarts of 8. The handbook likes 7 for long flights.','7-41'],['Most fuel flow at full power','27 gallons an hour at sea level, 24 at 4,000 ft, 21 at 8,000, 18 at 12,000, 17 at 18,000','N708ES’s placard']],
+ g:{up:[-1.9,3.8],s:'2-10',vs:70,bank:60},
+ l:[['Flaps up','+3.8 to −1.9 g','2-10'],['Flaps 50% or 100%','+1.9 to 0 g','2-10'],['Aerobatics and spins','Not allowed','2-10, 2-24'],['Height lost testing the parachute','920 ft, from a one-turn spin','3-20']],
+ o:[['Highest altitude','17,500 ft','2-16'],['Highest takeoff altitude','10,000 ft','2-16'],['Known ice','Not allowed, even with the fluid system','2-15'],['Most the tanks may differ','10 gal','2-16'],['Usable fuel','81 of 84 gal, 40.5 a side','1-7, 7-54'],['Boost pump','On for takeoff, climb, landing and changing tanks','2-16'],['Flaps for takeoff','Up or 50%','2-21'],['Flaps for landing','Up, 50% or 100%','2-21'],['Kinds of flying','Day and night, visual and instrument','2-11']],
+ c:{bag:'130 lb',cg:'142.3 to 148.1 in',rpm:'2,700',mp:'29.5 in Hg',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'81 gal',alt:'17,500 ft',ice:'Not allowed'}}
 };
 // N78RC's own handbook. The numbers are the same as N168SR's, on different pages, and it has a vacuum system.
 {const T=JSON.parse(JSON.stringify(LIMITS.sr20)),at=(L,i,o)=>{for(const r of L)for(const k in o)if(r[0]===k||r[2]===k)r[i]=o[k]};
@@ -372,10 +456,13 @@ const LIMIT_AC={
  N2159Q:{reg:'N2159Q',t:'warrior',own:[['N2159Q, empty','1,503 lb'],['N2159Q, useful load','822 lb']],when:'August 2018'},
  N80968:{reg:'N80968',t:'warrior',own:[['N80968, empty','1,445 lb'],['N80968, useful load','880 lb']],when:'June 2019'},
  N82821:{reg:'N82821',t:'arrow',own:[['N82821, empty','1,826 lb'],['N82821, useful load','924 lb']],when:'June 2020'},
+ N2853Z:{reg:'N2853Z',t:'dakota',own:[['N2853Z, empty','1,798 lb'],['N2853Z, useful load','1,214 lb']],when:'May 2019'},
  G:{reg:'N2885G',t:'archer2',own:[['N2885G, empty','1,567 lb'],['N2885G, useful load','991 lb']],when:'January 2024'},
+ N8262S:{reg:'N8262S',t:'archer2',own:[['N8262S, empty','1,566 lb'],['N8262S, useful load','992 lb']],when:'January 2026'},
  Q:{reg:'N4142Q',t:'archer3',own:[['N4142Q, empty','1,676 lb'],['N4142Q, useful load','874 lb']],when:'April 2018'},
  N168SR:{reg:'N168SR',t:'sr20',own:[],when:''},
- N78RC:{reg:'N78RC',t:'sr20v',own:[['N78RC, empty','2,145 lb'],['N78RC, useful load','855 lb']],when:'April 2025'}
+ N78RC:{reg:'N78RC',t:'sr20v',own:[['N78RC, empty','2,145 lb'],['N78RC, useful load','855 lb']],when:'April 2025'},
+ N708ES:{reg:'N708ES',t:'sr22',own:[['N708ES, empty','2,340 lb'],['N708ES, useful load','1,060 lb']],when:'February 2021'}
 };
 // The "V speeds and limits" tab, shared by every aircraft on this site, and the side-by-side table on the home page.
 // It sits over a plane's own page as one more tab. The numbers are at the top of this file.
@@ -512,14 +599,14 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
 const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 
 /* ---------------- as a tab in a plane's own site ---------------- */
-const KEYS={seneca:['H','C'],c172s:['N484ER'],c152:['N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968'],arrow:['N82821'],archer:['G','Q'],sr20:['N168SR','N78RC']},HERE=KEYS[here]||[];
+const KEYS={seneca:['H','C'],c172s:['N484ER'],c152:['N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968'],arrow:['N82821'],archer:['G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC'],sr22:['N708ES']},HERE=KEYS[here]||[];
 if(HERE.length){
  const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
  document.head.append(h('style',{textContent:TABCSS}));
  const tail=()=>$('ac')?.querySelector('[aria-pressed=true]')?.dataset.k||HERE[0],marked=()=>[...tabs.querySelectorAll('[aria-current]')].find(b=>b!==mine);
  const show=to=>{if(!root){document.head.append(h('style',{textContent:CSS}));root=h('main',{id:'lim',hidden:true,tabIndex:-1});$('stage').after(root)}
   if(document.body.classList.contains('touring'))document.querySelector('#tour .end')?.click();
-  if(!on){was=marked();ttl=$('ttl').textContent;for(const v of document.querySelectorAll('video'))v.pause()}
+  if(!on){was=marked();ttl=$('ttl').textContent}
   on=true;A.asleep=true;document.body.classList.add('lim-on');root.hidden=false;$('ttl').textContent=NAME;
   for(const b of tabs.querySelectorAll('[aria-current]'))b.removeAttribute('aria-current');mine?.setAttribute('aria-current','page');
   const t=$('tabs'),x=mine?mine.offsetLeft-t.offsetLeft:0;if(mine&&(x<t.scrollLeft||x+mine.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=x-20;

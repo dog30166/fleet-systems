@@ -1,6 +1,6 @@
 # Fleet systems
 
-3D guides to how fourteen training aircraft work. Pick a plane, turn it, take it apart, and watch a short video on each system.
+3D guides to how seventeen training aircraft work. Pick a plane, turn it, take it apart, and break things to see what happens.
 
 Website: https://dog30166.github.io/fleet-systems/
 
@@ -9,10 +9,12 @@ Website: https://dog30166.github.io/fleet-systems/
 | Piper Seneca II, N8076H and N6878C | `seneca/` |
 | Cessna 172S, N484ER | `c172s/` |
 | Cessna 152, N49439, N6146Q, N91HL and N95787 | `c152/` |
-| Piper Archer, N2885G and N4142Q | `archer/` |
+| Piper Archer, N2885G, N8262S and N4142Q | `archer/` |
 | Piper Warrior II, N2159Q and N80968 | `warrior/` |
 | Piper Arrow IV, N82821 | `arrow/` |
+| Piper Dakota, N2853Z | `dakota/` |
 | Cirrus SR20, N168SR and N78RC | `sr20/` |
+| Cirrus SR22, N708ES | `sr22/` |
 
 `limits.js` holds the V speeds, weights, balance limits and engine limits for every type, with handbook pages. Each aircraft's "V speeds and limits" tab and the side-by-side table on the home page are both drawn from it, so a number only has to be changed there.
 

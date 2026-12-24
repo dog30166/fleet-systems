@@ -1,20 +1,20 @@
 // How the site is organized: tabs, chapters in order, and the plain explanations. A chapter is 'model/page'.
 {
 A.TABS=[
-{id:'start',name:'Whole aircraft',home:['plane',null],tours:['plane'],video:'start',lead:'Everything on this aircraft feeds something else. Learn the chain and the rest gets easier.',
+{id:'start',name:'Whole aircraft',home:['plane',null],tours:['plane'],lead:'Everything on this aircraft feeds something else. Learn the chain and the rest gets easier.',
  more:[['Follow the chain','Fuel runs from the wings to the engine. The engine burns it and spins the propeller. The propeller pulls you forward, and that pushes air over the wings. The moving air is what holds you up.'],['What the engine also does','While it’s running, it turns the alternators that make your electricity and the pumps that move fuel and oil.'],['When something breaks','Ask what feeds it. A dead screen points to electricity. A wrong airspeed points to the tube outside. That one question gets you most of the way.']],
  groups:[['The systems',['@airframe','@engine','@power','@fuel','@elec','@inst']]]},
 {id:'airframe',name:'Airframe',sub:'What it’s made of and how it flies',home:['plane','p_build'],tours:['frame'],
  groups:[['Structure',['plane/p_build','plane/p_spar','plane/p_seat','plane/p_caps','plane/p_gear']],['The wing',['plane/p_wing','plane/p_slice','plane/p_stall']],['Parts that move',['plane/p_flap','plane/p_slot','plane/p_ail','plane/p_elev','plane/p_tail']]]},
 {id:'engine',name:'Engine',sub:'How burning fuel becomes spin',home:['engine',null],tours:['engine'],
  groups:[['The big picture',['engine/','plane/p_engine','engine/one']],['Making it spin',['engine/bottom','engine/pist','engine/cyl','engine/case','engine/valves','engine/vtrain']],['Feeding it',['engine/induct','engine/divider']],['Lighting it',['engine/start','engine/ign','engine/mag']],['Keeping it alive',['engine/oil','engine/cool','engine/exh']],['What it turns for you',['engine/mpump','engine/alt1','engine/alt2']]]},
-{id:'power',name:'Power and propeller',sub:'What the power lever really does',home:['engine','lever'],tours:['lever'],video:'power',
+{id:'power',name:'Power and propeller',sub:'What the power lever really does',home:['engine','lever'],tours:['lever'],
  groups:[['In your hand',['engine/lever','engine/servo']],['Changing the blades',['engine/pitch','engine/gov','engine/prop']],['On the aircraft',['plane/p_prop']]]},
-{id:'fuel',name:'Fuel',sub:'From the wing to the cylinder',home:['fuel',null],tours:['fuel'],video:'fuel',
+{id:'fuel',name:'Fuel',sub:'From the wing to the cylinder',home:['fuel',null],tours:['fuel'],
  groups:[['The big picture',['fuel/','plane/p_tanks','plane/p_pump','fuel/flines']],['In the wing',['fuel/tank','fuel/coll']],['On the way forward',['fuel/sel','fuel/epump','fuel/gasc']],['At the engine',['fuel/mpump','fuel/servo','fuel/divider']]]},
-{id:'elec',name:'Electrical',sub:'Where power comes from and where it goes',home:['elec',null],tours:['elec'],video:'elec',
+{id:'elec',name:'Electrical',sub:'Where power comes from and where it goes',home:['elec',null],tours:['elec'],
  groups:[['The big picture',['elec/','plane/p_batt','elec/wires']],['Making and storing it',['elec/bat1','elec/start','elec/alt1','elec/alt2','elec/bat2']],['Sharing it out',['elec/mcu','elec/buses','elec/loads']]]},
-{id:'inst',name:'Instruments',sub:'How each one knows what it knows',home:['plane','p_panel'],tours:['pitot','gyro'],video:'inst',
+{id:'inst',name:'Instruments',sub:'How each one knows what it knows',home:['plane','p_panel'],tours:['pitot','gyro'],
  groups:[['The cockpit',['plane/p_panel','plane/p_console']],['Air pressure',['pitot/','plane/p_pitot','pitot/tube','plane/p_port','pitot/port','pitot/plines','pitot/asi','pitot/alt','pitot/vsi','pitot/altv']],['Spinning wheels',['gyro/','gyro/ai','gyro/hi','gyro/tc']],['What spins them',['gyro/vpump','gyro/filter','gyro/reg','gyro/gauge','gyro/lines','gyro/bus']]]}];
 A.CHNAME={'engine/':'Build the engine, layer by layer','fuel/':'The whole fuel system','elec/':'The whole electrical system','pitot/':'The air pressure system','gyro/':'The gyro system','plane/p_engine':'Where the engine sits','plane/p_prop':'The propeller up front','plane/p_tanks':'Where the tanks sit','plane/p_pump':'Where the pumps sit','plane/p_batt':'Where the batteries sit','plane/p_pitot':'Where the pitot tube sits','plane/p_port':'Where the static ports sit'};
 A.tabOf=(sys,unit)=>A.TABS.find(t=>t.groups.some(g=>g[1].includes(sys+'/'+(unit||''))))||A.TABS[0];

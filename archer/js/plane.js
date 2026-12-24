@@ -1,4 +1,4 @@
-// The Piper Archer itself, worn as N2885G or N4142Q. Units are feet: nose at z=-7.74, tail at z=16.26, right wing +x, up +y.
+// The Piper Archer itself, worn as N2885G, N8262S or N4142Q. Units are feet: nose at z=-7.74, tail at z=16.26, right wing +x, up +y.
 // The propeller shaft is at y=0, so the ground is at y=-3.8. Handbook stations (inches behind the datum) convert as z=station/12-7.08.
 A.FS=s=>s/12-7.08;
 A.buildPlane=()=>{
@@ -24,12 +24,12 @@ const tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;tex.anisotropy=8;
 const paintBody=(L,k)=>{x.fillStyle=L.base;x.fillRect(0,0,cv.width,cv.height);for(const [c,a,b] of L.bands){x.fillStyle=c;x.beginPath();[...spl(a),...spl(b).reverse()].forEach(([z,h],i)=>x[i?'lineTo':'moveTo'](X(z),Yp(h)));x.fill()}
  pane([[-2.42,1.14],[-2.0,.86,-1.62,.68,-1.28,.64],[-.78,1.72],[-.62,3],[-2.95,3],[-2.75,1.3]]);   // windshield
  pane([[-.92,.6],[1.24,.55],[1.24,1.66],[-.46,1.68]]);pane([[1.74,.55],[3.3,.57],[3.26,1.6],[1.74,1.66]]);pane([[3.82,.62],[4.96,.72],[4.82,1.32],[3.82,1.52]]);
- x.strokeStyle='#8d98a3';x.lineWidth=.022*sc;for(const P of [[[-3.3,1.6],[-3.3,-2.3]],[[5.9,2],[5.9,-2]],[[8.6,2],[8.6,-1.8]],[[11.6,2],[11.6,-1.5]],...(k==='G'?[[[-6.5,-.3],[-3.3,-.3]]]:[[[-6.5,-.02],[-3.3,-.02]]])]){path(P,false);x.stroke()}
+ x.strokeStyle='#8d98a3';x.lineWidth=.022*sc;for(const P of [[[-3.3,1.6],[-3.3,-2.3]],[[5.9,2],[5.9,-2]],[[8.6,2],[8.6,-1.8]],[[11.6,2],[11.6,-1.5]],...(k!=='Q'?[[[-6.5,-.3],[-3.3,-.3]]]:[[[-6.5,-.02],[-3.3,-.02]]])]){path(P,false);x.stroke()}
  if(k==='Q'){const f=z=>X(z),y0=.36,w=.56,h=.34,z0=10.0;for(let i=0;i<7;i++){x.fillStyle=i%2?'#f7f8f9':'#c22a2f';x.fillRect(X(z0),Yp(y0-h*i/7),w*sc,h/7*sc+1)}x.fillStyle='#22336e';x.fillRect(X(z0),Yp(y0),w*.42*sc,h*4/7*sc)}
  tex.needsUpdate=true};
 const uv=p=>[(p[2]-Z0)/ZL,1-(Y0-p[1])/HF0];
 const piece=(k,a,b,id,grp,par=R)=>put(loft(span0(KS[k],a,b).map(z=>ring3(z,k)),true,uv),skin(id,0xffffff,.05,.2,{map:tex},grp),null,par);
-const nose={G:G(R),Q:G(R)};for(const k of 'GQ'){only[k].push(nose[k]);const f=NOSE[k][0][0];piece(k,f,-3.3,'cowl','cowl',nose[k]);const r=ring3(f,k);put(loft([r.map(()=>[0,-.12,f-.03]),r]),skin('cowl',WH,.05,.25,{},'cowl'),null,nose[k])}
+const nose={G:G(R),Q:G(R)};for(const k of 'GQ'){only[k].push(nose[k]);if(k==='G')only.N8262S.push(nose.G);const f=NOSE[k][0][0];piece(k,f,-3.3,'cowl','cowl',nose[k]);const r=ring3(f,k);put(loft([r.map(()=>[0,-.12,f-.03]),r]),skin('cowl',WH,.05,.25,{},'cowl'),null,nose[k])}
 piece('G',-3.3,5.9,'body','cabin');piece('G',5.9,15,'body','tail');{const q=ringAt(15);put(loft([q,q.map(()=>[0,.0,15.03])]),skin('body',WH,.05,.25,{},'tail'),null,R)}
 /* tail numbers, one decal for each side so they read the right way round on both */
 const nc=document.createElement('canvas');nc.width=1024;nc.height=256;const nt=new T.CanvasTexture(nc);nt.encoding=T.sRGBEncoding;nt.anisotropy=8;const regs={};
@@ -52,16 +52,20 @@ const dh=q=>-1.42+.1228*(q-1.85),W=[[1.6,dh(1.6),-1.5,6.2,.14],[2.6,dh(2.6),-1.1
 const wing=A.wingAt=q=>{let i=0;while(i<W.length-2&&W[i+1][0]<q)i++;const a=W[i],b=W[i+1],t=A.clamp((q-a[0])/(b[0]-a[0]),0,1);return a.map((v,k)=>v+(b[k]-v)*t)};
 const surf=(xs,s,f0,f1,m,par,o=[0,0,0])=>put(loft(xs.map(q=>{const [px,y,z,c,t]=wing(q);return foil(t,f0,f1).map(([f,h])=>[s*px-o[0],y+h*c-o[1],z+f*c-o[2]])}),false),m,null,par);
 const FF=A.flapF=.8,span=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n),wm=skin('wing');
-const hinge=(s,x0,x1,m,f)=>{const a=wing(x0),b=wing(x1),o=[s*a[0],a[1]-.02*a[3],a[2]+a[3]*f],e=new T.Vector3(s*b[0]-o[0],b[1]-.02*b[3]-o[1],b[2]+b[3]*f-o[2]).normalize(),g=G(R,o);g.userData.ax=s>0?e:e.negate();surf(span(x0,x1,7),s,f,1,m,g,o);return g};
+const hinge=(s,x0,x1,m,f,x2=x1)=>{const a=wing(x0),b=wing(x1),o=[s*a[0],a[1]-.02*a[3],a[2]+a[3]*f],e=new T.Vector3(s*b[0]-o[0],b[1]-.02*b[3]-o[1],b[2]+b[3]*f-o[2]).normalize(),g=G(R,o);g.userData.ax=s>0?e:e.negate();surf(span(x0,x2,7),s,f,1,m,g,o);return g};
 const move=A.surfaces={flap:[],ail:[],elev:[]};
-for(const s of [-1,1]){surf([1.6,2.1,2.6,3.2,3.7,4.2,6,8.73,11,13,15,17.35],s,0,FF+.005,wm,R);surf([17.35,17.42,17.5,17.57,17.63,17.7,17.75],s,0,1,skin('tip'),R);surf([1.6,2.05],s,FF,1,wm,R);surf([8.68,8.78],s,FF,1,wm,R);surf([17.2,17.35],s,FF,1,wm,R);
- move.flap.push(hinge(s,2.1,8.63,skin('flap',WG),FF));move.ail.push(hinge(s,8.83,17.15,skin('ail',WG),FF));
+// the outer part of each wing has its own paint, because on N8262S it's navy
+const OX=13.36,outer=(id,c)=>{const m=skin(id,c);m.userData.outer=1;return m};
+for(const s of [-1,1]){surf([1.6,2.1,2.6,3.2,3.7,4.2,6,8.73,11,OX],s,0,FF+.005,wm,R);surf([OX,14.4,15.6,17.35],s,0,FF+.005,outer('wing'),R);surf([17.35,17.42,17.5,17.57,17.63,17.7,17.75],s,0,1,outer('tip'),R);surf([1.6,2.05],s,FF,1,wm,R);surf([8.68,8.78],s,FF,1,wm,R);surf([17.2,17.35],s,FF,1,outer('wing'),R);
+ move.flap.push(hinge(s,2.1,8.63,skin('flap',WG),FF));{const g=hinge(s,8.83,17.15,skin('ail',WG),FF,OX);surf(span(OX,17.15,4),s,FF,1,outer('ail',WG),g,[g.position.x,g.position.y,g.position.z]);move.ail.push(g)}
  {const w=wing(1.62),sh=new T.Shape(foil(w[4],0,1,20).map(([f,h])=>new T.Vector2(f*w[3],h*w[3])));put(new T.ShapeGeometry(sh),wm,[s*1.62,w[1],w[2]],R).rotation.y=-Math.PI/2}
  const w=wing(17.55);{const l=ball(1,skin('light',s<0?0xe03020:0x20b060,.1,.2),[s*17.6,w[1]+.02,w[2]+.55],R);l.scale.set(.1,.09,.28);const q=ball(1,skin('light',0xf4f8ff,.1,.12),[s*17.68,w[1]+.03,w[2]+1.0],R);q.scale.set(.09,.07,.17)}
  for(const q of [3.0,5.6,8.2]){const a=wing(q),f=box(.05,.16,.7,skin('hinge',WG,.05,.3,{},'wing'),[s*q,a[1]-.24,a[2]+a[3]*.8],R);f.rotation.x=.1}
  {const a=wing(6.75);cyl(.16,.16,.03,skin('cap',0xaeb6be,.9,.3,{},'wing'),[s*6.75,a[1]+.098*a[3],a[2]+.27*a[3]],R)}
  // landing light and clear lens in each wingtip, on the Archer III only
  {const a=wing(17.0),g=G(R);only.Q.push(g);const e=ball(1,skin('light',0x1a2530,.3,.15,{},'wing'),[s*17.05,a[1]+.02,a[2]+.14],g);e.scale.set(.34,.17,.2);cyl(.1,.1,.05,skin('light',0xe6eef6,.3,.1,{},'wing'),[s*17.05,a[1]+.02,a[2]-.04],g,'z')}
+ // three thin stripes where the navy starts on N8262S
+ {const g=G(R);only.N8262S.push(g);for(const q of [12.96,13.09,13.22])put(loft([q,q+.05].map(k=>{const [px,y,z,ch,t]=wing(k);return foil(t*1.03,0,FF).map(([f,hh])=>[s*px,y+hh*ch,z+f*ch-.006])}),false),skin('stripe',0x7b8492,.05,.3,{},'wing'),null,g)}
  // blue bands near the tips of N2885G's wings
  {const g=G(R);only.G.push(g);for(const [q,c,h] of [[15.95,0x1f4f97,.22],[16.4,0x6aa7e0,.16],[16.72,0x6aa7e0,.12]]){const o=[q,q+h];put(loft(o.map(k=>{const [px,y,z,ch,t]=wing(k);return foil(t*1.03,0,FF).map(([f,hh])=>[s*px,y+hh*ch,z+f*ch-.006])}),false),skin('stripe',c,.05,.3,{},'wing'),null,g)}}}
 /* walkway on the right wing, the step behind it, and the stall sensor on the left wing's front edge */
@@ -116,7 +120,7 @@ const hp=A.hoops=G(R);{const hm=M('pl.hoop',0xb4bec8,.7,.4),lm=M('pl.stringer',0
 {const P=A.root.air,q=10.4,s=wing(q),y=s[1]-.18*1.0,z=s[2]+1.7,st=M('pl.pitot',0xc9d0d7,.95,.2);const g=G(P,[-q,y,z]);put(loft([0,.5,1].map(k=>foil(.18).map(([f,h])=>[h*.42*(1-.12*k),-k*.62,(f-.3-.12*k)*.42])),false),st,null,g);cyl(.03,.03,.02,M('pl.pitot',0x111111),[0,-.52,-.18],g,'z');cyl(.02,.02,.02,M('pl.port',0x111111),[0,-.625,.06],g);
  A.pipe('apitot','pl.pitot',P,[[-q,y,z-.05],[-q,y+.14,z],[-2.2,dh(2.2)+.05,1.0],[-1.72,-1.3,.2],[-1.6,-1.2,-1.7],[-1.35,.5,-1.95],[-1.06,.72,-1.8]],A.col.pitot,.04,{gap:.45});A.pipe('astat','pl.port',P,[[-q,y,z+.08],[-q,y+.12,z+.16],[-2.2,dh(2.2)+.0,1.18],[-1.66,-1.36,.35],[-1.52,-1.3,-1.6],[-1.2,.2,-1.95],[-.7,.6,-1.82]],A.col.stat,.04,{gap:.45})}
 /* ---- wear one aircraft's paint, tail number, cowling and panel ---- */
-A.livery=k=>{A.tail=k;const c=A.AC[k],L=c.paint;A.paintBy?.({});paintBody(L,k);paintFin(L,k);paintReg(k,L);for(const j in regs)regs[j].visible=j===k;for(const m of A.skins)if(m.userData.pw)m.color.setHex(m.userData.pw===WH?L.wing[0]:L.wing[1]);for(const m of A.skins)if(m.userData.id==='pl.spinner'){m.color.setHex(L.spin[0]);m.metalness=L.spin[1];m.roughness=L.spin[2]}for(const m of A.skins)m.userData.pc=null;A.trim.forEach((m,i)=>m.color.setHex(c.seat[i]));for(const j in A.only)for(const o of A.only[j])o.visible=j===k};
+A.livery=k=>{A.tail=k;const c=A.AC[k],L=c.paint;A.paintBy?.({});paintBody(L,k);paintFin(L,k);paintReg(k,L);for(const j in regs)regs[j].visible=j===k;for(const m of A.skins)if(m.userData.pw)m.color.setHex(m.userData.outer&&L.outer||(m.userData.pw===WH?L.wing[0]:L.wing[1]));for(const m of A.skins)if(m.userData.id==='pl.spinner'){m.color.setHex(L.spin[0]);m.metalness=L.spin[1];m.roughness=L.spin[2]}for(const m of A.skins)m.userData.pc=null;A.trim.forEach((m,i)=>m.color.setHex(c.seat[i]));for(const j in A.only)for(const o of A.only[j])o.visible=A.only[k].includes(o)};
 /* ---- dimension lines ---- */
 const gy=-3.8,dm=A.dims=G(R),lm=new T.LineBasicMaterial({color:0xffffff,depthTest:false,transparent:true}),L=(...p)=>{const l=new T.LineSegments(new T.BufferGeometry().setFromPoints(p.map(v=>new T.Vector3(...v))),lm);l.raycast=()=>{};l.renderOrder=9;dm.add(l)};
 L([-17.75,gy,0],[17.75,gy,0],[-17.75,gy,0],[-17.75,.5,0],[17.75,gy,0],[17.75,.5,0]);L([4.6,gy,-7.74],[4.6,gy,16.26],[4.6,gy,-7.74],[.2,0,-7.74],[4.6,gy,16.26],[.1,1.4,16.26]);L([0,gy,17.6],[0,3.5,17.6],[0,gy,17.6],[0,gy,16.4],[0,3.5,17.6],[0,3.5,16.2]);
