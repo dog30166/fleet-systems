@@ -190,7 +190,7 @@ c152:{cr:[3.9,100,26,5.4], // hours, true airspeed, gallons, gallons an hour: ha
  o:[['Known ice','Not allowed','2-7'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-7'],['Usable fuel','24.5 of 26 gal, or 37.5 of 39 with long-range tanks','2-7'],['Least fuel shown for takeoff','2 gal, 1 in each tank','2-7'],['Fuel','100LL or 100','2-7']],
  c:{bag:'120 lb',cg:'32.65 to 36.5 in',rpm:'2,550',oilt:'245°F',oilp:'25 to 100 psi',g:'4.4 g',fuel:'24.5 gal',ice:'Not allowed'}},
 
-warrior:{cr:[4.8,102,50,7.5], // hours, true airspeed, gallons, gallons an hour: 65% economy at about 6,000 ft, 5-24, about 490 nautical miles with a 45-minute reserve, less 7 knots because neither one has wheel fairings
+warrior:{cr:[5.4,102,50,7.5], // hours, true airspeed, gallons, gallons an hour: 65% economy at about 6,000 ft, 5-24, less 7 knots because neither one has wheel fairings. Economy range chart 5-28: about 595 nautical miles with a 45-minute reserve, less 7% for no fairings, is about 550
  name:'Piper Warrior II',book:'Warrior II handbook, report VB-880',scale:[30,180],look:'low',
  white:[44,103],green:[50,126],yellow:[126,160],red:[160],blue:[],
  flaps:[[103,'Any flap setting is fine.']],va:111,start:79,
@@ -230,7 +230,7 @@ warrior:{cr:[4.8,102,50,7.5], // hours, true airspeed, gallons, gallons an hour:
  c:{bag:'200 lb',cg:'87.0 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
 
 arrow:{cr:[6.1,133,77,10.4], // hours, true airspeed, gallons, gallons an hour: 65% best power at 6,000 ft, and the 807 nautical miles with a 45-minute reserve on page 5-25
- name:'Piper Arrow IV',book:'Arrow IV handbook, report VB-930',scale:[40,220],look:'low',
+ name:'Piper Arrow IV',book:'1979 Arrow IV handbook, report VB-930',scale:[40,220],look:'low',
  white:[53,108],green:[58,149],yellow:[149,190],red:[190],blue:[],
  flaps:[[108,'Any flap setting is fine.']],gear:[109,130],va:121,start:87,
  v:[
@@ -260,7 +260,7 @@ arrow:{cr:[6.1,133,77,10.4], // hours, true airspeed, gallons, gallons an hour: 
  w:{max:2750,fwd:[[1700,85.5],[2400,85.5],[2750,90]],aft:[[1700,93],[2750,93]],cg:'2-5',datum:'78.4 in ahead of the wing’s front edge',from:'The handbook’s table starts at 2,400 lb. Below that this uses the same front limit.',va:[[1863,96],[2750,121]],
   rows:[['Max takeoff and landing','2,750 lb','1-5, 2-5'],['Baggage','200 lb','1-5, 2-5'],['Balance point at 2,750 lb','90.0 to 93.0 in','2-5'],['Balance point at 2,400 lb','85.5 to 93.0 in','2-5'],['When the wheels come up','The balance shifts back a little: 819 inch-pounds','6-9']]},
  e:[
-  {n:'Engine rpm',lo:0,hi:3000,g:[[500,2700]],r:[2700],t:'Normal 500 to 2,700. Red line 2,700.',s:'2-3, 2-4'},
+  {n:'Engine rpm',lo:0,hi:3000,g:[[500,2650]],y:[[2650,2700]],r:[2700],t:'Up to 2,650 for as long as you like. 2,650 to 2,700 is for takeoff, 5 minutes at most. Red line 2,700.',s:'FAA data sheet 2A13'},
   {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[75,245]],r:[245],t:'Normal 75 to 245. Red line 245.',s:'2-4'},
   {n:'Oil pressure',u:'psi',lo:0,hi:110,g:[[60,90]],y:[[25,60]],r:[25,100],t:'Normal 60 to 90, 25 to 60 at idle. Red lines 25 and 100.',s:'2-4'},
   {n:'Fuel pressure',u:'psi',lo:0,hi:50,g:[[14,45]],r:[14,45],t:'Normal 14 to 45. Red lines at both ends.',s:'2-4'},
@@ -269,7 +269,7 @@ arrow:{cr:[6.1,133,77,10.4], // hours, true airspeed, gallons, gallons an hour: 
  g:{up:[null,3.8],s:'2-6',vs:58},
  l:[['Most load','3.8 g','2-6'],['Upside down','Not approved','2-6'],['Aerobatics and spins','Not allowed','2-5']],
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','72 of 77 gal, 36 a side','2-6'],['Fuel you can’t use','2.5 gal each side','2-6'],['Fuel','100 or 100LL','1-4, 7-12'],['If it still has the backup gear extender','The wheels can drop by themselves below about 95 knots with the power off, or 75 at full power','7-6']],
- c:{bag:'200 lb',cg:'90.0 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g',fuel:'72 gal',ice:'Not approved'}},
+ c:{bag:'200 lb',cg:'90.0 to 93.0 in',rpm:'2,700 for 5 minutes, then 2,650',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g',fuel:'72 gal',ice:'Not approved'}},
 
 dakota:{cr:[5.4,128,77,11.8], // hours, true airspeed, gallons, gallons an hour: 65% best power, 6,000 ft standard day, read off the chart on 5-22. 72 usable at 11.8 gph, less 45 minutes. Worked out
  name:'Piper Dakota',book:'Dakota handbook, report VB-910',scale:[40,200],look:'low',
@@ -501,7 +501,7 @@ const LIMIT_AC={
  N95787:{reg:'N95787',t:'c152',own:[['N95787, empty','1,187 lb'],['N95787, useful load','488 lb']],when:'May 2018',note:'These numbers come from a 1978 Cessna 152 handbook. N95787 is a 1985 model, so its own handbook may give different ones. Check it.'},
  N2159Q:{reg:'N2159Q',t:'warrior',own:[['N2159Q, empty','1,503 lb'],['N2159Q, useful load','822 lb']],when:'August 2018'},
  N80968:{reg:'N80968',t:'warrior',own:[['N80968, empty','1,445 lb'],['N80968, useful load','880 lb']],when:'June 2019'},
- N82821:{reg:'N82821',t:'arrow',own:[['N82821, empty','1,826 lb'],['N82821, useful load','924 lb']],when:'June 2020'},
+ N82821:{reg:'N82821',t:'arrow',own:[['N82821, empty','1,826 lb'],['N82821, useful load','924 lb']],when:'June 2020',note:'The page numbers come from the 1979 Arrow handbook, VB-930. N82821 comes under a later one, VB-1130, so check them against it. The FAA data sheet shows the same airspeed, maximum weight and balance limits for both. The engine speed limits here are from that sheet.'},
  N2853Z:{reg:'N2853Z',t:'dakota',own:[['N2853Z, empty','1,798 lb'],['N2853Z, useful load','1,214 lb']],when:'May 2019'},
  G:{reg:'N2885G',t:'archer2',own:[['N2885G, empty','1,567 lb'],['N2885G, useful load','991 lb']],when:'January 2024'},
  N8262S:{reg:'N8262S',t:'archer2',own:[['N8262S, empty','1,566 lb'],['N8262S, useful load','992 lb']],when:'January 2026'},

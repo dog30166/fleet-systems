@@ -13,7 +13,7 @@ A.NUM={
 "bottom":[["Stroke","4.375 in","1-3"],["Speed at full power","2,400 rpm, 40 turns a second","calc"],["Firing order","1, 4, 5, 2, 3, 6","*"]],
 "valves":[["Camshaft speed","Half of crankshaft speed","*"],["At 2,400 rpm","Each valve opens 20 times a second","calc"]],
 "induct":[["Intake pipes","6","*"]],
-"ign":[["Magnetos","2","*"],["Spark plugs","12, two in each cylinder","*"],["Run-up speed","2,000 rpm","4-18"],["Largest rpm drop at run-up","175","4-7, 4-18"],["Largest difference between them","50 rpm","4-7, 4-18"]],
+"ign":[["Magnetos","2, in one body","*"],["Spark plugs","12, two in each cylinder","*"],["Run-up speed","2,000 rpm","4-18"],["Largest rpm drop at run-up","175","4-7, 4-18"],["Largest difference between them","50 rpm","4-7, 4-18"]],
 "oil":[["Oil","12 qt","1-4"],["Oil pressure","60 to 90 psi normal, 25 minimum","2-2, 2-3"],["Oil temperature","75 to 245°F","2-2, 2-3"]],
 "prop":[["Maker","Hartzell, HC-F2YR-1","1-3"],["Blades","2, angle changes in flight","1-3"],["Diameter","80 in, 78 at least","1-3"],["Blade angle","16¼ to 32 degrees","2-3"],["Largest drop when you test it","500 rpm","4-18"]],
 "p_prop":[["Maker","Hartzell, HC-F2YR-1","1-3"],["Blades","2, angle changes in flight","1-3"],["Diameter","80 in, 78 at least","1-3"],["Blade angle","16¼ to 32 degrees","2-3"],["Largest drop when you test it","500 rpm","4-18"]],

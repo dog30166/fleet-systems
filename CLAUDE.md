@@ -59,7 +59,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N708ES:** order of the warning lights and switches (only OIL was readable); whether the round backup screen has its own battery; which bus feeds each new screen; where the ice fluid tank, pump and lines sit.
 - **N80968:** a placard calls for a different handbook at 2,440 lb, but the school's weight sheet uses 2,325.
 - **N2159Q:** the standby vacuum type is worked out from its label.
-- **N82821:** whether the backup gear extender is active or disabled.
+- **N82821:** whether the backup gear extender is active or disabled. Its serial number comes under handbook VB-1130, but the pages used are from VB-930 (1979 Arrows), because no copy of VB-1130 has been found. Recheck the guide when one is, including the tachometer colors.
 - **N3421E:** whether a weight sheet newer than February 17, 2021 exists; the parts of the panel the control wheels hide in the photo (primer, master, ignition, avionics switch, ammeter, low voltage light, flap switch, cabin heat); whether the propeller is the original kind; whether it has a full-flow oil filter or an outside power plug; which unit sends ADS-B Out; whether it still flies without wheel fairings.
 - **N95787:** the engine version, and which radios are fitted now. The school page and the weight sheet disagree.
 
