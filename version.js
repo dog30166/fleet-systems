@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 24, 2026','Fixed the Seneca handbook page listed for the emergency gear knob’s 84 knot limit. It’s page 7-7.'],
  ['December 24, 2026','Fixed the Arrow N82821’s fuel amounts: 25 gallons a side at the tab, and about 2½ a side you can’t use. Added its engine speed limit: 2,700 rpm for 5 minutes, then 2,650. Its pages come from an earlier handbook, and the guide now says so.'],
  ['December 24, 2026','Fixed the colors and red line on the Dakota N2853Z’s backup airspeed dial. Its two magnetos are now shown in one body.'],
  ['December 24, 2026','Fixed the Warriors’ range. It now matches the speed and fuel burn beside it.'],

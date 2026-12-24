@@ -15,7 +15,7 @@ seneca:{cr:[5,166,128,20.5], // hours, true airspeed, gallons, gallons an hour: 
    ['vle','Vle','Gear down and locked','Fastest you can fly with the wheels hanging out.',129,'2-1'],
    ['vlo','Vlo','Gear going down','Slow to this before you lower the wheels.',129,'2-1'],
    ['vlor','Vlo','Gear going up','Bring the wheels up before you pass this.',107,'2-2'],
-   ['emg','','Emergency gear knob','Slow to this before you pull the knob that lets the wheels fall.',84,'7-6']]],
+   ['emg','','Emergency gear knob','Slow to this before you pull the knob that lets the wheels fall.',84,'7-7']]],
   ['One engine',[
    ['vmc','Vmc','Slowest you can steer on one','The lower red line. Below this, with one engine quit and the other at full power, the rudder can’t hold it straight.',66,'2-2'],
    ['vsse','Vsse','Slowest for a practice failure','Don’t shut one down on purpose below this.',76,'4-1'],
