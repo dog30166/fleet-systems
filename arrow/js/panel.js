@@ -90,7 +90,7 @@ A.drawAspen(null,true)}
  plate(-1.12,.385,.5,.05,['TAKEOFF CHECKLIST'],P,17,'#0f1215',LT);plate(-.34,.385,.5,.05,['LANDING CHECKLIST'],P,17,'#0f1215',LT);
  // two gauges for engine power: manifold pressure with fuel flow, and rpm
  {const id='pl.map',r=.108,aM=v=>-150+(v-10)*5.2,aF=v=>150-v*5.4,g=gauge(-.66,.19,r,q=>{for(let v=10;v<=35;v++)A.tick(q,aM(v),v%5?455:410,500,v%5?6:14);F(q,96);for(const v of [10,15,20,25,30])A.polar(q,v,aM(v),330);for(let v=0;v<=20;v+=5)A.tick(q,aF(v),410,500,12);F(q,80);for(const v of [5,10,15])A.polar(q,v,aF(v),320);F(q,62);q.fillText('MAN PRESS',0,-120);q.fillText('GAL/HR',0,190)},id);n.map=needle(g,r*.8,.009,w0(id));n.ff=needle(g,r*.72,.007,M(id,0xffd83d,.1,.5),.026);n.aM=aM;n.aF=aF}
- K.tach(-.4,.19,true);plate(-.4,.045,.2,.05,['AVOID 1,500 TO 1,950 RPM','BELOW 15 IN HG'],'pl.tach',12,BK,LT);
+ K.tach(-.4,.19,false);plate(-.4,.045,.2,.05,['AVOID 1,500 TO 1,950 RPM','BELOW 15 IN HG'],'pl.tach',12,BK,LT);
  // landing gear lever with a wheel-shaped knob, three green lights, and the light below it
  {const id='pl.gearsw';box(.13,.27,.014,M(id,0x2a2d30,.2,.6),[-.2,.19,FZ-.004],Q);const h=n.gear=G(Q,[-.2,.24,FZ+.02]);box(.016,.05,.09,chr(id),[0,0,.04],h);cyl(.045,.045,.03,M(id,0xc4c8c4,.1,.5),[0,0,.1],h,'x',28);plate(-.2,.312,.12,.024,['GEAR UP'],id,13,BK,LT);A.gLt=[[0,.132],[-.032,.104],[.032,.104]].map(([x,y])=>{const m=M(id,0x16301f,.1,.35,{emissive:0});m.userData.fixed=1;cyl(.013,.013,.02,m,[-.2+x,y,FZ+.012],Q,'z',16);return m});A.gAuto=M('pl.auto',0x9a5a1e,.1,.4,{emissive:0});A.gAuto.userData.fixed=1;box(.05,.045,.03,A.gAuto,[-.2,.068,FZ+.012],Q)}
  K.quad(.02);

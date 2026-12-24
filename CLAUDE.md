@@ -59,8 +59,10 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N708ES:** order of the warning lights and switches (only OIL was readable); whether the round backup screen has its own battery; which bus feeds each new screen; where the ice fluid tank, pump and lines sit.
 - **N80968:** a placard calls for a different handbook at 2,440 lb, but the school's weight sheet uses 2,325.
 - **N2159Q:** the standby vacuum type is worked out from its label.
-- **N82821:** whether the backup gear extender is active or disabled.
+- **N82821:** whether the backup gear extender is active or disabled. Its serial number comes under handbook VB-1130, but the pages used are from VB-930 (1979 Arrows), because no copy of VB-1130 has been found. The owner agreed on December 24, 2026 to use VB-930 for now. Recheck the guide when one is, including the tachometer colors.
 - **N3421E:** whether a weight sheet newer than February 17, 2021 exists; the parts of the panel the control wheels hide in the photo (primer, master, ignition, avionics switch, ammeter, low voltage light, flap switch, cabin heat); whether the propeller is the original kind; whether it has a full-flow oil filter or an outside power plug; which unit sends ADS-B Out; whether it still flies without wheel fairings.
+- **N78RC:** its own SR20 handbook, 11934-002, is still to come from the owner. The numbers were checked against 11934-003, which is N168SR's. Check the guide against 11934-002 when it arrives.
+- **N6146Q, N91HL, N95787:** the fastest speed with windows open. The site uses 143 knots from an earlier 1978 handbook; one dated July 1, 1978 says 149 (page 2-3). Check each aircraft's own handbook.
 - **N95787:** the engine version, and which radios are fitted now. The school page and the weight sheet disagree.
 
 Comments from visitors go to a Tally form linked from the pages.
