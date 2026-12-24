@@ -18,7 +18,7 @@ button{font:500 16px/1.2 Barlow,Arial,sans-serif;min-height:44px;padding:8px 13p
 /* one card per type, with a menu for the tail number: its picture on a color from its paint, and how far, how fast and how much fuel */
 body:has(#home:not([hidden])){background:light-dark(#e6ebf0,#0f1d2f)}
 #home{--soft:light-dark(#3d4c5a,#b9c8d7);--card:light-dark(#fff,#1b2d42);--C:"Barlow Condensed","Barlow Semi Condensed","Arial Narrow",sans-serif;max-width:1500px;margin:auto;padding:30px clamp(16px,3.4vw,48px) 22px;font-size:17px;line-height:1.4}
-#hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px;padding-bottom:24px}#homeh{font:700 clamp(44px,4.6vw,60px)/1 var(--C);outline:0}#hd p{margin:6px 0 0;font-size:19px;color:var(--soft)}
+#hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px;padding-bottom:24px}#homeh{font:700 clamp(44px,4.6vw,60px)/1 var(--C);outline:0}#hd p{margin:6px 0 0;font-size:19px;color:var(--soft)}#hd #nf{margin-top:12px;padding:6px 12px;border-radius:6px;background:#ffe9ae;color:#10202f;font-size:17px}#nf b{font:inherit;font-weight:600}
 #home :is(#sug,#rest a){color:inherit;text-underline-offset:6px}#sug{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:18px;text-decoration-thickness:2px}
 #ready{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
 #ready>*{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:var(--card);color:inherit;text-decoration:none;transition:box-shadow .2s}#ready>:hover{box-shadow:0 10px 28px light-dark(#14202c33,#0009)}
@@ -40,10 +40,10 @@ body:has(#home:not([hidden])){background:light-dark(#e6ebf0,#0f1d2f)}
 .types ul{list-style:none;margin:3px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}.types li li.hit{background:#ffe9ae;color:#10202f;border-radius:3px;padding:0 5px}
 summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}@media(prefers-reduced-motion:reduce){#ready *{transition:none}}
 </style>
-<div id="hd"><div><h1 id="homeh" tabindex="-1">Pick a plane</h1><p>See how each one works, in 3D.</p></div><a id="sug" href="https://tally.so/r/M156Z0?page=Home%20page" target="_blank" rel="noopener">Suggest something</a></div>
+<div id="hd"><div><h1 id="homeh" tabindex="-1">Pick a plane</h1><p>See how each one works, in 3D.</p><p id="nf"><b>For learning, not for flight.</b> Use the handbook and weight sheet in the aircraft.</p></div><a id="sug" href="https://tally.so/r/M156Z0?page=Home%20page" target="_blank" rel="noopener">Suggest something</a></div>
 <div id="ready"></div>
 <footer id="ft"><details id="rest"><summary><span id="count"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><ul class="types" id="types"></ul><p>From the <a href="https://www.wisconsinaviation.com/flight-school-rentals/rental-fleet">school’s rental fleet page</a>, December 23, 2026.</p></details>
-<span>Range, TAS and fuel burn are approximate, at 65% power with 45 minutes of fuel in reserve. For learning, not for flight.</span></footer>
+<span>Range, TAS and fuel burn are approximate, at 65% power with 45 minutes of fuel in reserve.</span></footer>
 </div>
 <style>
 #view{position:fixed;inset:0;height:100dvh;background:var(--bg)}#view iframe{display:block;width:100%;height:100%;border:0}

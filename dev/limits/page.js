@@ -35,6 +35,7 @@ const CSS=`
 #lim .strip{position:relative;height:46px;margin:6px 14px 0}#lim .strip i{position:absolute;top:8px;height:12px;background:var(--line)}#lim .strip .t{left:0;right:0;border-radius:3px;background:light-dark(#e3e9ee,#2a3d52)}#lim .strip .gr{background:var(--ok)}#lim .strip .ye{background:var(--warn)}#lim .strip .re{width:4px;margin-left:-2px;top:2px;height:24px;background:var(--bad);border-radius:1px}#lim .strip .now{width:4px;margin-left:-2px;top:-2px;height:32px;background:var(--ink);border-radius:2px;outline:2px solid var(--bg)}#lim .strip span{position:absolute;top:27px;transform:translateX(-50%);font-size:13.5px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}#lim .strip span.rd{color:var(--ink);font-weight:600}
 #lim .big{display:flex;gap:28px;margin:8px 0 0}#lim .big div{flex:1}#lim .big dt{font-size:15px;color:var(--soft)}#lim .big dd{margin:0;font:600 32px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
 #lim .cap{margin:6px 0 0;font-weight:600}
+#lim .doubt{margin:10px 0;padding:10px 14px;border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);max-width:78ch}
 #lim .foot{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;max-width:78ch}
 @media(max-width:600px){#lim .v td:first-child{width:46px;padding-left:4px}#lim .v td:nth-child(3){width:104px;font-size:18px}#lim .v td:nth-child(3) small{font-size:13px}#lim .v td:last-child{width:44px;font-size:13px;white-space:normal}#lim h2{font-size:25px}}
 `;
@@ -102,6 +103,7 @@ let quiz=false;
 const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object.keys(LIMIT_AC).filter(k=>HERE.includes(k));root.textContent='';
  const w=h('div',{className:'w'});root.append(w);
  w.append(h('header',{},h('div',{},h('h1',{},NAME),h('p',{},`${AC.reg}, ${T.name}. For learning, not for flight.`)),mates.length>1?h('div',{className:'pick',role:'group','aria-label':'Which aircraft'},mates.map(k=>{const b=h('button',{textContent:LIMIT_AC[k].reg,onclick:()=>swap(k)});b.setAttribute('aria-pressed',k===key);b.dataset.k=k;return b})):null));
+ if(AC.note)w.append(h('p',{className:'doubt'},AC.note));
  const SEC=[['speeds','V speeds'],['weight','Weight and balance'],['engine','Engine'],['loads','Loads and turns'],['other','Other limits']];
  w.append(h('nav',{className:'jump','aria-label':'On this page'},SEC.map(([i,n])=>h('button',{textContent:n,onclick:()=>jump(i)}))));
  const sec=(i,t,p,...k)=>{const s=h('section',{id:'lim-'+i},h('h2',{},t),p?h('p',{},p):null,...k);w.append(s);return s};
@@ -119,7 +121,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
    if(W.land&&v>W.land)o.push(['w',`Too heavy to land. Burn off ${num(v-W.land)} lb of fuel first.`]);
    if(v>=W.va[0][0])o.push(['i',`${row(T,'va')[1]}, maneuvering speed, is about ${Math.round(va)} knots.`]);say(ul,o)});
   let drag=false;E.el.addEventListener('pointerdown',e=>{drag=true;sl.set(Math.round(E.weightAt(e)/10)*10)});E.el.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse'&&e.buttons)sl.set(Math.round(E.weightAt(e)/10)*10)});for(const x of ['pointerup','pointerleave','pointercancel'])E.el.addEventListener(x,()=>drag=false);
-  sec('weight','Weight and balance',`The balance point has to stay inside the shape. It’s measured back from the datum, ${W.datum}.${W.from?' '+W.from:''}`,h('div',{className:'two2'},h('div',{className:'stick'},E.el,sl.el,ul),h('div',{className:'tab'},h('h3',{},'The limits'),kv(W.rows),AC.own.length?[h('h3',{},'This aircraft'),kv(AC.own.map(r=>[...r,'w'])),h('p',{style:'margin:8px 0 0;font-size:15px;color:var(--soft)'},`From its ${AC.when} weight sheet. Use the newest sheet in the aircraft.`)]:null)));sl.run()}
+  sec('weight','Weight and balance',`The balance point has to stay inside the shape. It’s measured back from the datum, ${W.datum}.${W.from?' '+W.from:''}`,h('div',{className:'two2'},h('div',{className:'stick'},E.el,sl.el,ul),h('div',{className:'tab'},h('h3',{},'The limits'),kv(W.rows),AC.own.length?[h('h3',{},'This aircraft'),kv(AC.own.map(r=>[...r,'w'])),h('p',{style:'margin:8px 0 0;font-size:15px;color:var(--soft)'},`From its ${AC.when} weight sheet. Use the newest sheet in the aircraft.`),AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null]:null)));sl.run()}
  // engine
  sec('engine','Engine','Green is normal, yellow is caution, red is a limit.',T.e.map(G=>h('div',{className:'g'},h('div',{},h('b',{},G.n+(G.u?', '+G.u:'')),h('p',{},G.t)),strip(G),h('small',{},G.s))),T.en.length?[h('h3',{},'Also'),kv(T.en)]:null);
  // loads
@@ -172,5 +174,5 @@ const COMPARE=[['V speeds, in knots',[['vne','Never exceed','Vne'],['vno','Top o
 window.compareLimits=root=>{const ts=Object.keys(LIMITS).filter(t=>!LIMITS[t].like),cell=(T,k)=>k[0]!=='='?(row(T,k)?kt(row(T,k)[4]):'–'):k==='=w'?num(T.w.max)+' lb':k==='=l'?num(T.w.land||T.w.max)+' lb':T.c[k.slice(1)]||'–';
  const head=h('tr',{},h('th',{scope:'col'},''),ts.map(t=>h('th',{scope:'col'},h('b',{},LIMITS[t].name.replace(/^\S+ /,'')),Object.keys(LIMIT_AC).filter(k=>[LIMIT_AC[k].t,LIMITS[LIMIT_AC[k].t].like].includes(t)).map(k=>h('a',{href:'#'+LIMIT_AC[k].reg.toLowerCase()+'-limits'},LIMIT_AC[k].reg)))));
  root.append(h('div',{className:'scr',tabIndex:0,role:'region','aria-label':'Speeds and limits, side by side'},h('table',{},h('thead',{},head),COMPARE.map(([g,rs])=>h('tbody',{},h('tr',{className:'grp'},h('th',{colSpan:ts.length+1,scope:'colgroup'},h('span',{},g))),rs.map(([k,n,c])=>h('tr',{},h('th',{scope:'row'},n,c?h('small',{},c):null),ts.map(t=>h('td',{},cell(LIMITS[t],k))))))))),
-  h('p',{},'A dash means that aircraft doesn’t have one, or its handbook pages I read don’t give one. The Seneca’s best climb rate is the same with one engine or two.'))};
+  h('p',{},'A dash means that aircraft doesn’t have one, or its handbook pages I read don’t give one. The Seneca’s best climb rate is the same with one engine or two. The Cessna 152 numbers come from a 1978 handbook, and N6146Q, N91HL and N95787 are newer, so theirs may differ.'))};
 }
