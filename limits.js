@@ -102,6 +102,49 @@ c172s:{cr:[4.9,117,56,8.9], // hours, true airspeed, gallons, gallons an hour: a
  o:[['Known ice','Not allowed','2-10'],['Fuel selector','BOTH for takeoff and landing','2-11'],['Slip or skid with one tank dry','30 seconds at most','2-11'],['On the left or right tank','Level flight only','2-11'],['Usable fuel','53 of 56 gal','2-11'],['Fuel','100LL or 100','2-11'],['Flaps for takeoff','0 to 10°','2-11'],['Flaps for landing','0 to 30°','2-11'],['Kinds of flying','Day visual as delivered. Night and instrument if equipped.','2-10']],
  c:{bag:'120 lb',cg:'41.0 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'20 to 115 psi',g:'3.8 g, 4.4 utility',fuel:'53 gal',ice:'Not allowed'}},
 
+c152:{cr:[3.9,100,26,5.4], // hours, true airspeed, gallons, gallons an hour: handbook 5-13 (6,000 ft, 2,400 rpm, 67%) and 5-16 (5,500 ft, 65%, 45 minutes held back)
+ name:'Cessna 152',book:'1978 Cessna 152 handbook',scale:[30,165],look:'high',
+ white:[35,85],green:[40,111],yellow:[111,149],red:[149],blue:[],
+ flaps:[[85,'Any flap setting is fine.']],va:104,start:67,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',149,'2-3'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',111,'2-3'],
+   ['va','Va','Maneuvering','Above this, full or sudden control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',104,'2-3',['at 1,670 lb','98 at 1,500 lb','93 at 1,350 lb']],
+   ['vfe','Vfe','Flaps down','Any flap setting. Top of the white arc.',85,'2-3'],
+   ['win','','Windows open','Shut them before you go faster than this.',143,'2-3']]],
+  ['Stalls',[
+   ['vs1','Vs','Stall, flaps up','Full weight, power off, forward balance. 36 with the balance point aft.',40,'5-9'],
+   ['vs0','Vso','Stall, flaps 30°','31 with the balance point aft.',35,'5-9']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose','Normal takeoff.',50,'4-7'],
+   ['sf','','Short field, flaps 10°','Hold this to 50 feet.',54,'4-3'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',55,'4-3'],
+   ['vy','Vy','Best climb rate','Most height for the time.',67,'4-3',['at sea level','61 at 10,000 ft']],
+   ['cc','','Climb on the way','Better view and cooling.',[70,80],'4-3']]],
+  ['Approach and landing',[
+   ['ref0','','Approach, flaps up','',[60,70],'4-3'],
+   ['ref','Vref','Approach, flaps 30°','',[55,65],'4-3'],
+   ['sfl','','Short field, flaps 30°','',54,'4-3'],
+   ['ga','','Going around, flaps 20°','Full power. It climbs poorly with 30°.',55,'4-3'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',12,'4-3']]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Goes the farthest.',60,'3-3'],
+   ['ef','','Just after takeoff','',60,'3-3'],
+   ['el','','Landing without power','60 with flaps down.',65,'3-3']]]],
+ w:{max:1670,fwd:[[1000,31],[1350,31],[1670,32.65]],aft:[[1000,36.5],[1670,36.5]],cg:'2-6',datum:'the front face of the firewall',va:[[1350,93],[1500,98],[1670,104]],
+  rows:[['Max takeoff and landing','1,670 lb','1-7'],['Baggage area 1','120 lb','1-7'],['Baggage area 2','40 lb','1-7'],['Both areas together','120 lb','1-7'],['Balance point at 1,670 lb','32.65 to 36.5 in','2-6'],['Balance point at 1,350 lb or less','31.0 to 36.5 in','2-6']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[1900,2550]],r:[2550],t:'Normal 1,900 to 2,550. Red line 2,550.',s:'2-5'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[100,245]],r:[245],t:'Normal 100 to 245. Red line 245.',s:'2-5'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:115,g:[[60,90]],r:[25,100],t:'Normal 60 to 90. Red lines 25 and 100.',s:'2-5'},
+  {n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.6,5.4]],r:[],t:'Normal 4.6 to 5.4.',s:'7-28'}],
+ en:[['Full throttle, standing still','2,280 to 2,380 rpm','2-5'],['Oil','Never below 4 of 6 quarts','7-15']],
+ g:{up:[-1.76,4.4],s:'2-7',vs:40},
+ l:[['Flaps up','+4.4 to −1.76 g','2-7'],['Flaps down','+3.5 g','2-7'],['Category','Utility','2-6'],['Steep turns, lazy eights, chandelles','Start at 95 knots or less','2-6'],['Spins','Allowed with flaps up and no baggage','2-6, 4-16'],['Stalls','Slow down gradually. No whip stalls.','2-6']],
+ o:[['Known ice','Not allowed','2-7'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-7'],['Usable fuel','24.5 of 26 gal, or 37.5 of 39 with long-range tanks','2-7'],['Least fuel shown for takeoff','2 gal, 1 in each tank','2-7'],['Fuel','100LL or 100','2-7']],
+ c:{bag:'120 lb',cg:'32.65 to 36.5 in',rpm:'2,550',oilt:'245°F',oilp:'25 to 100 psi',g:'4.4 g',fuel:'24.5 gal',ice:'Not allowed'}},
+
 archer2:{cr:[4,117,50,9.5], // hours, true airspeed, gallons, gallons an hour: taken from the Archer III, which has the same engine, wing and fuel
  name:'Piper Archer II',book:'Archer II handbook, report VB-1120',scale:[30,180],look:'low',
  white:[49,102],green:[55,125],yellow:[125,154],red:[154],blue:[],
@@ -241,6 +284,10 @@ const LIMIT_AC={
  H:{reg:'N8076H',t:'seneca',own:[['N8076H, empty','3,257 lb'],['N8076H, useful load','1,313 lb']],when:'September 2005'},
  C:{reg:'N6878C',t:'seneca',own:[['N6878C, empty','3,234 lb'],['N6878C, useful load','1,336 lb']],when:'August 2022'},
  N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020'},
+ N49439:{reg:'N49439',t:'c152',own:[['N49439, empty','1,165 lb'],['N49439, useful load','505 lb']],when:'November 2018'},
+ N6146Q:{reg:'N6146Q',t:'c152',own:[['N6146Q, empty','1,199 lb'],['N6146Q, useful load','476 lb']],when:'December 2018'},
+ N91HL:{reg:'N91HL',t:'c152',own:[['N91HL, empty','1,180 lb'],['N91HL, useful load','495 lb']],when:'May 2010'},
+ N95787:{reg:'N95787',t:'c152',own:[['N95787, empty','1,187 lb'],['N95787, useful load','488 lb']],when:'May 2018'},
  G:{reg:'N2885G',t:'archer2',own:[['N2885G, empty','1,567 lb'],['N2885G, useful load','991 lb']],when:'January 2024'},
  Q:{reg:'N4142Q',t:'archer3',own:[['N4142Q, empty','1,676 lb'],['N4142Q, useful load','874 lb']],when:'April 2018'},
  N168SR:{reg:'N168SR',t:'sr20',own:[],when:''},
@@ -362,7 +409,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
    for(const [g,rs] of T.v)tabs.append(h('h3',{},g),h('table',{className:'v'},h('tbody',{},rs.map(r=>tr[r[0]]=h('tr',{onclick:()=>pick(r)},h('td',{},r[1]),h('td',{},h('b',{},r[2]),r[3]&&!(quiz&&/\d\d/.test(r[3]))?h('small',{},r[3]):null),val(r),h('td',{},r[5]))))))};
   fill();sec('speeds','V speeds','Indicated airspeed in knots, at full weight unless it says otherwise. Move the slider, or tap a speed in the list.',h('div',{className:'two2'},h('div',{className:'stick'},D.el,sl.el,ul),tabs));sl.run()}
  // weight and balance
- {const E=envelope(T),ul=h('ul',{className:'say','aria-live':'polite'}),W=T.w,sl=slide('Weight',E.lo,E.hi,10,E.hi,v=>num(v)+' lb',v=>{const [f,a]=E.set(v),va=mid(W.va,v),o=[['g',`The balance point has to be between ${f.toFixed(1)} and ${a.toFixed(1)} inches.`]];
+ {const E=envelope(T),ul=h('ul',{className:'say','aria-live':'polite'}),W=T.w,sl=slide('Weight',E.lo,E.hi,10,E.hi,v=>num(v)+' lb',v=>{const [f,a]=E.set(v),va=mid(W.va,v),o=[['g',`The balance point has to be between ${(Math.ceil(f*10-1e-6)/10).toFixed(1)} and ${(Math.floor(a*10+1e-6)/10).toFixed(1)} inches.`]];
    if(W.ut)o.push(v<=W.ut.max?['i',`In the utility category, between ${mid(W.ut.fwd,v).toFixed(1)} and ${mid(W.ut.aft,v).toFixed(1)}.`]:['n',`Too heavy for the utility category, which stops at ${num(W.ut.max)} lb.`]);
    if(W.land&&v>W.land)o.push(['w',`Too heavy to land. Burn off ${num(v-W.land)} lb of fuel first.`]);
    if(v>=W.va[0][0])o.push(['i',`${row(T,'va')[1]}, maneuvering speed, is about ${Math.round(va)} knots.`]);say(ul,o)});
@@ -381,7 +428,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
 const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 
 /* ---------------- as a tab in a plane's own site ---------------- */
-const KEYS={seneca:['H','C'],c172s:['N484ER'],archer:['G','Q'],sr20:['N168SR','N78RC']},HERE=KEYS[here]||[];
+const KEYS={seneca:['H','C'],c172s:['N484ER'],c152:['N49439','N6146Q','N91HL','N95787'],archer:['G','Q'],sr20:['N168SR','N78RC']},HERE=KEYS[here]||[];
 if(HERE.length){
  const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
  document.head.append(h('style',{textContent:TABCSS}));

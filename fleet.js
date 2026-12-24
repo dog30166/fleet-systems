@@ -6,7 +6,7 @@ const BASES={MSN:'Madison',UNU:'Juneau',RYV:'Watertown'};
 const FLEET=[
  {name:'Piper Seneca II',site:'seneca/index.html',tails:[['N8076H',1979,'UNU','H','#8f1f25'],['N6878C',1978,'MSN','C','#1a2b55']]},
  {name:'Cessna 172S',site:'c172s/index.html',tails:[['N484ER',2001,'MSN','N484ER','#17539c']]},
- {name:'Cessna 152',tails:[['N49288',1977,'RYV'],['N49439',1978,'MSN'],['N6146Q',1981,'MSN'],['N65561',1978,'UNU'],['N91HL',1982,'MSN'],['N94429',1982,'RYV'],['N95787',1985,'MSN']]},
+ {name:'Cessna 152',site:'c152/index.html',tails:[['N49288',1977,'RYV'],['N49439',1978,'MSN','N49439','#94713a'],['N6146Q',1981,'MSN','N6146Q','#4a3530'],['N65561',1978,'UNU'],['N91HL',1982,'MSN','N91HL','#a02a24'],['N94429',1982,'RYV'],['N95787',1985,'MSN','N95787','#74243a']]},
  {name:'Cessna 172',tails:[['N3421E',1979,'MSN'],['N9002E',1979,'RYV']]},
  {name:'Piper Warrior',tails:[['N2159Q',1979,'MSN'],['N80968',1980,'RYV'],['N8323A',1981,'UNU']]},
  {name:'Piper Archer',site:'archer/index.html',tails:[['N2380M',1977,'RYV'],['N229DM',1978,'UNU'],['N2885G',1979,'MSN','G','#3b80bb'],['N8262S',1981,'MSN'],['N4142Q',1999,'MSN','Q','#45308a']]},
