@@ -1,6 +1,6 @@
 # Fleet systems: read this first
 
-3D guides to how a flight school's training aircraft work, for students. Seventeen aircraft, nine guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+3D guides to how a flight school's training aircraft work, for students. Eighteen aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
 
 ## Where it is published
 1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
@@ -30,19 +30,19 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - `index.html`: home page. `fleet.js`: list of aircraft, with notes on adding one. `img/`: home page pictures, 1280 x 542 webp, see-through background.
 - `version.js`: the version number, date and list of recent changes at the bottom of every page. The version number is the number of lines in its list.
 - `limits.js`: every speed, weight and limit, for the V speeds tab and the home page table. **Built file.** Edit `dev/limits/data.js` (numbers) or `dev/limits/page.js` (how it draws), then run `bash dev/limits/build.sh`.
-- One folder per type: `seneca c172s c152 archer warrior arrow dakota sr20 sr22`. In each `js/`:
+- One folder per type: `seneca c172s c172n c152 archer warrior arrow dakota sr20 sr22`. In each `js/`:
   - `kit.js` drawing helpers (same file everywhere except the Seneca), `home.js` link back to the home page (same file everywhere)
   - `plane.js` body and paint, `frame.js` structure, `panel.js` instrument panel (`cockpit.js` in the SR20)
   - `engine.js`, `lever.js` (propeller or throttle parts), `fuelelec.js`, `instruments.js`, and `gear.js`, `heat.js`, `ice.js` where fitted
   - `efis.js`, `efisunit.js` glass screens, the same in the Archer, Dakota and SR22
   - `data.js` every page's words and numbers, `guide.js` tabs and chapters, `tour.js` tours, `search.js`, `yours.js` what differs per tail number
   - `app.js` the page itself: camera, controls and flight simulation
-- 3D uses three.js r147, kept in `lib/three/` with its MIT license (`LICENSE.txt`) and shared by all nine guides. The files are unchanged copies from the npm package `three@0.147.0`; don't edit them, and keep the license with them. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
+- 3D uses three.js r147, kept in `lib/three/` with its MIT license (`LICENSE.txt`) and shared by all ten guides. The files are unchanged copies from the npm package `three@0.147.0`; don't edit them, and keep the license with them. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
 - `dev/notes/`: facts gathered per aircraft, with handbook page numbers. Read the one for your type before changing it. The Seneca, 172S, SR20 and the first two Archers have none, so their facts are in their `data.js` and in `dev/limits/data.js`.
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all seventeen aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/check.py` opens all eighteen aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 
 ## Adding an aircraft
@@ -60,6 +60,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N80968:** a placard calls for a different handbook at 2,440 lb, but the school's weight sheet uses 2,325.
 - **N2159Q:** the standby vacuum type is worked out from its label.
 - **N82821:** whether the backup gear extender is active or disabled.
+- **N3421E:** whether a weight sheet newer than February 17, 2021 exists; the parts of the panel the control wheels hide in the photo (primer, master, ignition, avionics switch, ammeter, low voltage light, flap switch, cabin heat); whether the propeller is the original kind; whether it has a full-flow oil filter or an outside power plug; which unit sends ADS-B Out; whether it still flies without wheel fairings.
 - **N95787:** the engine version, and which radios are fitted now. The school page and the weight sheet disagree.
 
 Comments from visitors go to a Tally form linked from the pages.

@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 24, 2026','Added the Cessna 172N N3421E, with its own guide, home page card, and V speeds and limits.'],
  ['December 24, 2026','Added this version number, date and list of changes to the bottom of the home page and every guide.'],
  ['December 24, 2026','The 3D views no longer depend on an outside website to load.'],
  ['December 24, 2026','The home page graph compares cruise speeds.'],

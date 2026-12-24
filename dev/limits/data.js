@@ -102,6 +102,51 @@ c172s:{cr:[4.9,117,56,8.9], // hours, true airspeed, gallons, gallons an hour: a
  o:[['Known ice','Not allowed','2-10'],['Fuel selector','BOTH for takeoff and landing','2-11'],['Slip or skid with one tank dry','30 seconds at most','2-11'],['On the left or right tank','Level flight only','2-11'],['Usable fuel','53 of 56 gal','2-11'],['Fuel','100LL or 100','2-11'],['Flaps for takeoff','0 to 10°','2-11'],['Flaps for landing','0 to 30°','2-11'],['Kinds of flying','Day visual as delivered. Night and instrument if equipped.','2-10']],
  c:{bag:'120 lb',cg:'41.0 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'20 to 115 psi',g:'3.8 g, 4.4 utility',fuel:'53 gal',ice:'Not allowed'}},
 
+c172n:{cr:[4.6,114,40,7.2], // hours, true airspeed, gallons, gallons an hour: handbook 5-16 (8,000 ft, 2,500 rpm, 64%) and 5-19 (45 minutes held back)
+ name:'Cessna 172N',book:'1979 Cessna 172N handbook',scale:[30,180],look:'high',
+ white:[41,85],green:[47,128],yellow:[128,160],red:[160],blue:[],
+ flaps:[[85,'Any flap setting is fine.'],[110,'Flaps to 10° only.']],va:97,start:73,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',160,'2-4'],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',128,'2-4'],
+   ['va','Va','Maneuvering','Above this, full or sudden control movement can overstress it. Slow to this in rough air. It drops as the plane gets lighter.',97,'2-4',['at 2,300 lb','89 at 1,950 lb','80 at 1,600 lb']],
+   ['vfe10','Vfe','Flaps to 10°','The first notch.',110,'2-4'],
+   ['vfe','Vfe','Flaps past 10°','Top of the white arc.',85,'2-4'],
+   ['win','','Windows open','You can open them at any speed up to the red line.',160,'2-4']]],
+  ['Stalls',[
+   ['vs1','Vs','Stall, flaps up','Full weight, power off, forward balance. 42 with the balance point aft.',47,'5-11'],
+   ['vs10','','Stall, flaps 10°','38 with the balance point aft.',44,'5-11'],
+   ['vs0','Vso','Stall, flaps 40°','36 with the balance point aft.',41,'5-11']]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose','Normal takeoff.',55,'4-8'],
+   ['sf','','Short field, flaps up','Hold this to 50 feet.',59,'4-3'],
+   ['vx','Vx','Best climb angle','Most height for the distance. Clears obstacles.',59,'4-3',['at sea level','61 at 10,000 ft']],
+   ['vy','Vy','Best climb rate','Most height for the time.',73,'4-3',['at sea level','68 at 10,000 ft']],
+   ['cc','','Climb on the way','Better view and cooling. 70 to 80 at 10,000 ft.',[75,85],'4-3']]],
+  ['Approach and landing',[
+   ['ref0','','Approach, flaps up','',[60,70],'4-3'],
+   ['ref','Vref','Approach, flaps 40°','',[55,65],'4-3'],
+   ['sfl','','Short field, flaps 40°','',60,'4-3'],
+   ['ga','','Going around, flaps 20°','Full power. It climbs poorly with 40°.',55,'4-3'],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',15,'4-3']]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Goes the farthest.',65,'3-3'],
+   ['ef','','Just after takeoff','60 with flaps down.',65,'3-3'],
+   ['el','','Landing without power','60 with flaps down.',65,'3-3']]]],
+ w:{max:2300,fwd:[[1500,35],[1950,35],[2300,38.5]],aft:[[1500,47.3],[2300,47.3]],cg:'2-7',datum:'the lower front face of the firewall',va:[[1600,80],[1950,89],[2300,97]],
+  rows:[['Max ramp','2,307 lb','2-6'],['Max takeoff and landing','2,300 lb','2-6'],['Utility category','2,000 lb, back seat and baggage empty','2-7'],['Baggage area 1','120 lb','2-6'],['Baggage area 2','50 lb','2-6'],['Both areas together','120 lb','2-6'],['Balance point at 2,300 lb','38.5 to 47.3 in','2-7'],['Balance point at 1,950 lb or less','35.0 to 47.3 in','2-7'],['Utility, at 2,000 lb','35.5 to 40.5 in','2-7']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[2100,2450]],r:[2700],t:'Normal 2,100 to 2,450 at sea level. The top of the green moves up to 2,575 at 5,000 ft and 2,700 at 10,000. Red line 2,700.',s:'2-6'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[100,245]],r:[245],t:'Normal 100 to 245. Red line 245.',s:'2-6'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:115,g:[[60,90]],r:[25,100],t:'Normal 60 to 90. Red lines 25 and 100.',s:'2-6'},
+  {n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.5,5.4]],r:[],t:'Normal 4.5 to 5.4.',s:'2-6'}],
+ en:[['Full throttle, standing still','2,280 to 2,400 rpm','2-5'],['Oil','Never below 4 of 6 quarts','7-18']],
+ g:{up:[-1.52,3.8],s:'2-8',ut:[-1.76,4.4],vs:47,bank:60},
+ l:[['Normal, flaps up','+3.8 to −1.52 g','2-8'],['Utility, flaps up','+4.4 to −1.76 g','2-8'],['Flaps down','+3.0 g','2-8'],['Normal category','No aerobatics or spins. Bank 60° or less.','2-7'],['Utility: chandelles, lazy eights','Start at 105 knots','2-8'],['Utility: steep turns','Start at 95 knots','2-8'],['Utility: spins and stalls','Slow down gradually. Flaps up for spins.','2-8']],
+ o:[['Known ice','Not allowed','2-9'],['Fuel selector','BOTH for takeoff and landing','2-9'],['On the left or right tank','Level flight only','2-10'],['Usable fuel','40 of 43 gal','2-9'],['Fuel','100LL or 100','2-9'],['Flaps for takeoff','0 to 10°','2-9'],['Flaps for landing','0 to 40°','2-9'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-9']],
+ c:{bag:'120 lb',cg:'38.5 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g, 4.4 utility',fuel:'40 gal',ice:'Not allowed'}},
+
 c152:{cr:[3.9,100,26,5.4], // hours, true airspeed, gallons, gallons an hour: handbook 5-13 (6,000 ft, 2,400 rpm, 67%) and 5-16 (5,500 ft, 65%, 45 minutes held back)
  name:'Cessna 152',book:'1978 Cessna 152 handbook',scale:[30,165],look:'high',
  white:[35,85],green:[40,111],yellow:[111,149],red:[149],blue:[],
@@ -449,6 +494,7 @@ const LIMIT_AC={
  H:{reg:'N8076H',t:'seneca',own:[['N8076H, empty','3,257 lb'],['N8076H, useful load','1,313 lb']],when:'September 2005'},
  C:{reg:'N6878C',t:'seneca',own:[['N6878C, empty','3,234 lb'],['N6878C, useful load','1,336 lb']],when:'August 2022'},
  N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020'},
+ N3421E:{reg:'N3421E',t:'c172n',own:[['N3421E, empty','1,492 lb'],['N3421E, useful load','815 lb']],when:'February 2021'},
  N49439:{reg:'N49439',t:'c152',own:[['N49439, empty','1,165 lb'],['N49439, useful load','505 lb']],when:'November 2018'},
  N6146Q:{reg:'N6146Q',t:'c152',own:[['N6146Q, empty','1,199 lb'],['N6146Q, useful load','476 lb']],when:'December 2018'},
  N91HL:{reg:'N91HL',t:'c152',own:[['N91HL, empty','1,180 lb'],['N91HL, useful load','495 lb']],when:'May 2010'},
