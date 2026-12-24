@@ -21,3 +21,6 @@ const $=i=>document.getElementById(i),FORM='https://tally.so/r/M156Z0',link=(id,
 const top=link('sugb','<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9.5H9L5.5 16.8V13.5H3z"/></svg><span>Suggestions</span>');top.className='fl';top.setAttribute('aria-label','Suggestions, opens a form in a new tab');top.title='Suggestions';$('top').append(top);
 $('side').querySelector(':scope>details').before(link('sugl','<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v9.5H9L5.5 16.8V13.5H3z"/></svg><span>Suggest a change or leave a comment</span>'));
 }
+
+// The version line at the bottom, the same one the home page shows.
+document.body.append(Object.assign(document.createElement('script'),{src:'../version.js'}));

@@ -7,6 +7,8 @@
 2. **The artifact "Fleet systems"** on claude.ai, which is public: https://claude.ai/code/artifact/9c9aa641-64dc-4132-bd32-b3f8054b01bd. It holds the same files at the same paths, without `dev/`, `README.md`, `CLAUDE.md` and `.nojekyll`. Update that same artifact, never make a second one. It has many files, so publish only the ones that changed and leave the rest alone. If your tools can't update a many-file artifact, say so and leave it as it is: never replace it with a single page.
 3. **GitHub Pages** (https://dog30166.github.io/fleet-systems/) was not switched on as of December 24, 2026. The owner has to do it: Settings, Pages, Deploy from a branch, `main`, `/ (root)`.
 
+**Every change visitors can see gets a line in `version.js`**: add one at the top of its list with the date and what changed, in plain words. That one line updates the version number and date at the bottom of the home page and every guide. The person uses it to tell that an update has gone live, so put it in the same commit as the change, and publish `version.js` to the artifact along with it.
+
 After a change, commit to `main` if the person agrees to that, then update the artifact so the two stay the same.
 
 ## What the person wants
@@ -26,6 +28,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 
 ## Layout
 - `index.html`: home page. `fleet.js`: list of aircraft, with notes on adding one. `img/`: home page pictures, 1280 x 542 webp, see-through background.
+- `version.js`: the version number, date and list of recent changes at the bottom of every page. The version number is the number of lines in its list.
 - `limits.js`: every speed, weight and limit, for the V speeds tab and the home page table. **Built file.** Edit `dev/limits/data.js` (numbers) or `dev/limits/page.js` (how it draws), then run `bash dev/limits/build.sh`.
 - One folder per type: `seneca c172s c152 archer warrior arrow dakota sr20 sr22`. In each `js/`:
   - `kit.js` drawing helpers (same file everywhere except the Seneca), `home.js` link back to the home page (same file everywhere)
