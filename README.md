@@ -20,6 +20,8 @@ Website: https://dog30166.github.io/fleet-systems/
 
 The home page is `index.html`. The list of aircraft, with notes on adding one, is in `fleet.js`. The files here are the site. Only `limits.js` is built, from `dev/limits/`.
 
+The 3D is drawn by [three.js](https://threejs.org), version 0.147.0, kept in `lib/three/` under its MIT license.
+
 For learning, not for flight. Use your own aircraft's handbook for limits and procedures.
 
 Working on this with Claude Code? Start with `CLAUDE.md`. Notes, tests and the source of `limits.js` are in `dev/`.
