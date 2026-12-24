@@ -7,6 +7,7 @@ button{font:500 16px/1.2 Barlow,Arial,sans-serif;min-height:44px;padding:8px 13p
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
 button.on,button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
 #top{display:flex;align-items:center;background:#123a6c}#tabs{flex:1;display:flex;gap:4px;overflow-x:auto;padding:6px max(10px,1vw)}
+#top{flex-wrap:wrap}#nf{order:9;flex:0 0 100%;margin:0;padding:5px 12px;background:#ffe9ae;color:#10202f;font-size:15px;line-height:1.35;text-align:center}
 #tabs button{flex:none;color:#fff;border-color:transparent}#tabs button:hover{background:#1b4f8f}#tabs [aria-current=page]{background:#fff;color:#123a6c}
 #stage{position:relative;height:clamp(360px,56vh,640px);background:#1b4f8f;color:#fff;overflow:hidden}
 #stage canvas{position:absolute;inset:0;display:block;cursor:grab}#stage canvas:active{cursor:grabbing}
