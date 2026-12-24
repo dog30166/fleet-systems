@@ -1,0 +1,27 @@
+// The version line at the bottom of the home page and every guide. This is the only place to change it.
+// For each update to the site, add one line at the TOP of the list: the date, then what changed, in plain words a student can follow.
+// The version number is the number of lines, so never delete an old line. The date shown is the top line's.
+{
+const UPDATES=[
+ ['December 24, 2026','Added this version number, date and list of changes to the bottom of the home page and every guide.'],
+ ['December 24, 2026','The 3D views no longer depend on an outside website to load.'],
+ ['December 24, 2026','The home page graph compares cruise speeds.'],
+ ['December 24, 2026','Added the Archer N8262S, the Dakota N2853Z and the SR22 N708ES. Took out the videos.'],
+ ['December 24, 2026','Added the Warriors N2159Q and N80968 and the Arrow N82821.'],
+ ['December 23, 2026','Added four Cessna 152s: N49439, N6146Q, N91HL and N95787. Aircraft of one type now share a home page card.'],
+ ['December 23, 2026','New home page, with range, speed and fuel for each aircraft.'],
+ ['December 23, 2026','Added the SR20 N78RC.'],
+ ['December 23, 2026','Added a V speeds and limits tab to every aircraft, and a side-by-side table.'],
+ ['December 23, 2026','Added the Archers N2885G and N4142Q.'],
+ ['December 23, 2026','First version, with the Senecas N8076H and N6878C, the Cessna 172S N484ER and the SR20 N168SR.'],
+];
+const SHOWN=10,el=(t,p,a={})=>{const e=Object.assign(document.createElement(t),a);p.append(e);return e};
+const at=document.getElementById('ft')||document.getElementById('side');     // the home page's footer, or a guide's text column
+el('style',document.head,{textContent:`#ver{flex-basis:100%;margin:0;font-size:15px;color:var(--soft)}#ver summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:500}#ver summary::-webkit-details-marker{display:none}
+#ver svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ver[open] svg{transform:rotate(180deg)}
+#ver ol{list-style:none;margin:0;padding:0 0 10px;max-width:78ch}#ver li{padding:8px 0;border-top:1px solid var(--line)}#ver b{display:block;font:600 15px/1.4 Barlow,Arial,sans-serif}`});
+const box=el('details',at,{id:'ver'}),top=el('summary',box),list=el('ol',box);
+el('span',top,{textContent:`Version ${UPDATES.length}, updated ${UPDATES[0][0]}`});
+top.insertAdjacentHTML('beforeend','<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>');
+UPDATES.slice(0,SHOWN).forEach(([date,text],i)=>{const li=el('li',list);el('b',li,{textContent:`Version ${UPDATES.length-i}, ${date}`});li.append(text)});
+}
