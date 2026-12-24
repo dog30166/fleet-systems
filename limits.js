@@ -2,7 +2,7 @@
 // Every value carries the handbook page it came from. Speeds are indicated knots.
 // v rows: [key, code, name, what it means, value or [low, high], page, extra lines]
 const LIMITS={
-seneca:{cr:[5,166,128], // hours, true airspeed, gallons: 65% at 10,000 ft. Piper spec sheet, 128-gallon tanks: 830 nm with a 45-minute reserve
+seneca:{cr:[5,166,128,20.5], // hours, true airspeed, gallons, gallons an hour: 65% at 10,000 ft. Piper spec sheet, 128-gallon tanks: 830 nm with a 45-minute reserve
  name:'Piper Seneca II',book:'Seneca II handbook, report VB-850',scale:[40,220],look:'twin',
  white:[61,107],green:[63,163],yellow:[163,195],red:[195,66],blue:[89],
  flaps:[[107,'Any flap setting is fine.']],gear:[107,129],va:136,start:89,
@@ -56,7 +56,7 @@ seneca:{cr:[5,166,128], // hours, true airspeed, gallons: 65% at 10,000 ft. Pipe
  o:[['Highest altitude','25,000 ft, with oxygen','2-6'],['Cabin heater','Not above 25,000 ft','2-6'],['Known ice','Only with all of it fitted: boots, heated propellers, heated windshield plate, heated pitot, wing light, heated stall sensors and spinners','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-5'],['Usable fuel','123 gal with the larger tanks, 93 with the standard ones','2-6'],['Fuel you can’t use','2.5 gal each side','2-6'],['Fuel','100 or 100LL','2-2'],['Air conditioner','Off for takeoff, landing and one engine','9-19']],
  c:{bag:'100 lb nose, 100 lb rear',cg:'90.6 to 94.6 in',rpm:'2,575',mp:'40 in Hg',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'123 gal',alt:'25,000 ft',ice:'Only if fully equipped'}},
 
-c172s:{cr:[4.9,117,56], // hours, true airspeed, gallons: about 65% at 8,000 ft, 8.9 gph, handbook 5-5 to 5-7. 53 usable, less start, climb and 45 minutes. Worked out
+c172s:{cr:[4.9,117,56,8.9], // hours, true airspeed, gallons, gallons an hour: about 65% at 8,000 ft, 8.9 gph, handbook 5-5 to 5-7. 53 usable, less start, climb and 45 minutes. Worked out
  name:'Cessna 172S',book:'172S handbook, 172SPHUS05 revision 5',scale:[30,180],look:'high',
  white:[40,85],green:[48,129],yellow:[129,163],red:[163],blue:[],
  flaps:[[85,'Any flap setting is fine.'],[110,'Flaps to 10° only.']],va:105,start:74,
@@ -102,7 +102,7 @@ c172s:{cr:[4.9,117,56], // hours, true airspeed, gallons: about 65% at 8,000 ft,
  o:[['Known ice','Not allowed','2-10'],['Fuel selector','BOTH for takeoff and landing','2-11'],['Slip or skid with one tank dry','30 seconds at most','2-11'],['On the left or right tank','Level flight only','2-11'],['Usable fuel','53 of 56 gal','2-11'],['Fuel','100LL or 100','2-11'],['Flaps for takeoff','0 to 10°','2-11'],['Flaps for landing','0 to 30°','2-11'],['Kinds of flying','Day visual as delivered. Night and instrument if equipped.','2-10']],
  c:{bag:'120 lb',cg:'41.0 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'20 to 115 psi',g:'3.8 g, 4.4 utility',fuel:'53 gal',ice:'Not allowed'}},
 
-archer2:{cr:[4,117,50], // hours, true airspeed, gallons: taken from the Archer III, which has the same engine, wing and fuel
+archer2:{cr:[4,117,50,9.5], // hours, true airspeed, gallons, gallons an hour: taken from the Archer III, which has the same engine, wing and fuel
  name:'Piper Archer II',book:'Archer II handbook, report VB-1120',scale:[30,180],look:'low',
  white:[49,102],green:[55,125],yellow:[125,154],red:[154],blue:[],
  flaps:[[102,'Any flap setting is fine.']],va:113,start:76,
@@ -141,7 +141,7 @@ archer2:{cr:[4,117,50], // hours, true airspeed, gallons: taken from the Archer 
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','48 of 50 gal, 24 a side','2-6'],['Fuel you can’t use','1 gal each side','2-6']],
  c:{bag:'200 lb',cg:'88.6 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 90 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
 
-archer3:{cr:[4,117,50], // hours, true airspeed, gallons: 65%, 9.5 gph. Endurance chart example of 4.7 hours at 6,000 ft, less 45 minutes
+archer3:{cr:[4,117,50,9.5], // hours, true airspeed, gallons, gallons an hour: 65%, 9.5 gph. Endurance chart example of 4.7 hours at 6,000 ft, less 45 minutes
  name:'Piper Archer III',book:'Archer III handbook, report VB-1611',scale:[30,180],look:'low',
  white:[45,102],green:[50,125],yellow:[125,154],red:[154],blue:[],
  flaps:[[102,'Any flap setting is fine.']],va:113,start:76,
@@ -180,7 +180,7 @@ archer3:{cr:[4,117,50], // hours, true airspeed, gallons: 65%, 9.5 gph. Enduranc
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','48 of 50 gal, 24 a side','2-6'],['Fuel you can’t use','1 gal each side','2-6']],
  c:{bag:'200 lb',cg:'88.6 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 115 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
 
-sr20:{cr:[4.4,145,60.5], // hours, true airspeed, gallons: 65% at 8,000 ft, handbook 5-30, 45-minute reserve
+sr20:{cr:[4.4,145,60.5,10.5], // hours, true airspeed, gallons, gallons an hour: 65% at 8,000 ft, handbook 5-30, 45-minute reserve
  name:'Cirrus SR20',book:'SR20 handbook, 11934-003, for serials 1268 and up',scale:[40,220],look:'low',
  white:[56,100],green:[65,165],yellow:[165,200],red:[200],blue:[],
  flaps:[[100,'Any flap setting is fine.'],[120,'Flaps to 50% only.']],va:131,chute:135,start:96,
