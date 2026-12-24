@@ -444,15 +444,15 @@ sr22:{cr:[4.4,172,84,15.8], // hours, true airspeed, gallons, gallons an hour: 6
  for(const r of T.l)r[2]=/parachute/.test(r[0])?'3-19':'2-10';
  at(T.o,2,{'Highest altitude':'2-15','Known ice':'2-14','Most the tanks may differ':'2-15','Flaps for takeoff':'2-17','Flaps for landing':'2-17','Kinds of flying':'2-11'});T.o.splice(1,0,['Highest takeoff altitude','10,000 ft','2-15']);
  T.e.push({n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.5,5.4]],r:[],t:'Normal 4.5 to 5.4.',s:'7-64'});LIMITS.sr20v=T}
-// which type each aircraft is, and what its own weight sheet says
+// which type each aircraft is, and what its own weight sheet says. note: a doubt about all its numbers, shown at the top. ownNote: a doubt about its weights, shown beside them
 const LIMIT_AC={
- H:{reg:'N8076H',t:'seneca',own:[['N8076H, empty','3,257 lb'],['N8076H, useful load','1,313 lb']],when:'September 2005'},
+ H:{reg:'N8076H',t:'seneca',own:[['N8076H, empty','3,257 lb'],['N8076H, useful load','1,313 lb']],when:'September 2005',ownNote:'Two empty weights turn up in its papers. The 2005 sheet says 3,257 lb, but 3,170 lb is written by hand on a handbook page scanned with it. Ask the school which is current before you use either.'},
  C:{reg:'N6878C',t:'seneca',own:[['N6878C, empty','3,234 lb'],['N6878C, useful load','1,336 lb']],when:'August 2022'},
  N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020'},
  N49439:{reg:'N49439',t:'c152',own:[['N49439, empty','1,165 lb'],['N49439, useful load','505 lb']],when:'November 2018'},
- N6146Q:{reg:'N6146Q',t:'c152',own:[['N6146Q, empty','1,199 lb'],['N6146Q, useful load','476 lb']],when:'December 2018'},
- N91HL:{reg:'N91HL',t:'c152',own:[['N91HL, empty','1,180 lb'],['N91HL, useful load','495 lb']],when:'May 2010'},
- N95787:{reg:'N95787',t:'c152',own:[['N95787, empty','1,187 lb'],['N95787, useful load','488 lb']],when:'May 2018'},
+ N6146Q:{reg:'N6146Q',t:'c152',own:[['N6146Q, empty','1,199 lb'],['N6146Q, useful load','476 lb']],when:'December 2018',note:'These numbers come from a 1978 Cessna 152 handbook. N6146Q is a 1981 model, so its own handbook may give different ones. Check it.'},
+ N91HL:{reg:'N91HL',t:'c152',own:[['N91HL, empty','1,180 lb'],['N91HL, useful load','495 lb']],when:'May 2010',note:'These numbers come from a 1978 Cessna 152 handbook. N91HL is a 1982 model, so its own handbook may give different ones. Check it.'},
+ N95787:{reg:'N95787',t:'c152',own:[['N95787, empty','1,187 lb'],['N95787, useful load','488 lb']],when:'May 2018',note:'These numbers come from a 1978 Cessna 152 handbook. N95787 is a 1985 model, so its own handbook may give different ones. Check it.'},
  N2159Q:{reg:'N2159Q',t:'warrior',own:[['N2159Q, empty','1,503 lb'],['N2159Q, useful load','822 lb']],when:'August 2018'},
  N80968:{reg:'N80968',t:'warrior',own:[['N80968, empty','1,445 lb'],['N80968, useful load','880 lb']],when:'June 2019'},
  N82821:{reg:'N82821',t:'arrow',own:[['N82821, empty','1,826 lb'],['N82821, useful load','924 lb']],when:'June 2020'},

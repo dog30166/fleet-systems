@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 24, 2026','The “not for flight” warning is now at the top of every page. Doubts about N8076H’s empty weight and three Cessna 152s’ numbers are shown beside those numbers.'],
  ['December 24, 2026','Added this version number, date and list of changes to the bottom of the home page and every guide.'],
  ['December 24, 2026','The 3D views no longer depend on an outside website to load.'],
  ['December 24, 2026','The home page graph compares cruise speeds.'],
