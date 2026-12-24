@@ -16,8 +16,10 @@ Website: https://dog30166.github.io/fleet-systems/
 | Cirrus SR20, N168SR and N78RC | `sr20/` |
 | Cirrus SR22, N708ES | `sr22/` |
 
-`limits.js` holds the V speeds, weights, balance limits and engine limits for every type, with handbook pages. Each aircraft's "V speeds and limits" tab and the side-by-side table on the home page are both drawn from it, so a number only has to be changed there.
+`limits.js` holds the V speeds, weights, balance limits and engine limits for every type, with handbook pages. Each aircraft's "V speeds and limits" tab and the side-by-side table on the home page are both drawn from it, so a number only has to be changed once, in `dev/limits/data.js`.
 
-The home page is `index.html`. The list of aircraft, with notes on adding one, is in `fleet.js`. There is no build step: the files here are the site.
+The home page is `index.html`. The list of aircraft, with notes on adding one, is in `fleet.js`. The files here are the site. Only `limits.js` is built, from `dev/limits/`.
 
 For learning, not for flight. Use your own aircraft's handbook for limits and procedures.
+
+Working on this with Claude Code? Start with `CLAUDE.md`. Notes, tests and the source of `limits.js` are in `dev/`.

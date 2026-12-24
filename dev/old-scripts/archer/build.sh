@@ -1,0 +1,3 @@
+#!/bin/bash
+# rebuild every generated file
+cd /home/claude/archer/tools && python3 mk_fuel.py >/dev/null && python3 mk_engine.py >/dev/null && python3 mk_misc.py >/dev/null && python3 mk_app.py && node mk_data.js >/dev/null && node mk_text.js >/dev/null && python3 mk_search.py && python3 mk_index.py && sed 's/\[data-k=H\]/[data-k=G]/g;s/\[data-k=C\]/[data-k=Q]/g' ../../seneca/app.css > ../app.css && echo '#tocl [aria-current] small{color:inherit;opacity:.85}' >> ../app.css && python3 /home/claude/limits/hooks.py /home/claude/archer archer && python3 mk_third.py && cp ../../shared/efis.js ../../shared/efisunit.js ../js/ && for f in ../js/*.js;do node -e "new Function(require('fs').readFileSync('$f','utf8'))" || echo BAD $f;done

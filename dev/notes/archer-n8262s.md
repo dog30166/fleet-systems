@@ -1,0 +1,5 @@
+# Archer II N8262S (S/N 28-8190035, 1981 on the school page, 1980 in the registry), MSN
+School page: 125 kt, 500 nm. G5 attitude indicator, dual KX-155 (nav 1 glideslope), KN-64 DME, GTX 345 ADS-B in/out, KMA-24 audio, 4-place Sigtronics intercom, heading indicator with bug.
+Weight sheet 26 Jan 2026: 1,565.67 lb, arm 88.6145, moment 138,741.04, useful 992.33 (ramp 2,558). New ELT 345.
+Panel photo 2026 (small): black panel. Suction? small dial far upper left, airspeed, G5 square, altimeter, course dial (nav 1) top row; lower row: clock/small, turn coordinator, heading indicator (orange card?), VSI, course dial (nav 2). Right: annunciator/KMA 24, two KX-155 stacked, KN 64/GTX 345 beneath; suction gauge at far right upper; hour meter below it; white rocker switches; primer?; blue knob; magnetic compass on center post; two-lever quadrant.
+Exterior: white top, navy blue lower body with 3 thin gray/navy pinstripes at the split; N-number white on navy aft; upper third of fin + rudder navy with two pinstripes; outer third of wing navy with pinstripes; white spinner; no wheel fairings; plain struts; short tapered nose bowl of Archer II.

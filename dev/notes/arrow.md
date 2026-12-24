@@ -1,0 +1,21 @@
+# Arrow N82821 (1981, MSN) – PA-28RT-201 Arrow IV, S/N 28R-8118014 (sheet writes 28R-81182014)
+Handbook: report VB-930 (Nov 30 1978, revs to 1987). Copies: inflightpilottraining.com PA28RT-201-POH.pdf, bricksite.com section 2.
+Weight sheet 8 Jun 2020: 1,826.40 lb, arm 88.22, moment 161,120.74, max 2,750, useful 923.60.
+School page: checkout instructor + 150 h total; speed 135, range 700; Aspen PFD 1000, Garmin 430W, Collins VHF 251E com 2, Collins VIR 351 nav 2, Collins DME w/ GPS-Nav, GTX 335 ADS-B Out, "Sigtronics autopilot" (Sigtronics makes intercoms), Sigtronics intercom, King KMA audio, JPI EDM 700, backup electric AI, backup vacuum AI, backup HSI.
+Panel photo Mar 2020: gray-tan panel. EFIS MASTER, ASI (yellow 149–190), Aspen tall center-left, electric AI lower left, altimeter, VSI, vacuum AI upper right (blue/brown), course dial w/ card = NAV #2, EDM 700 switch, ELEC AI ON/OFF. Two banks of 3 small gauges. MP/fuel flow dial, tach, gear lever with orange light just under it, quadrant black/blue/red, ALT AIR lever, EDM round display right of it, breakers, KMA 24, 430W, Collins pair, small breaker row, DME readout, GTX 335, gyro suction, hours.
+ Orange light under gear lever = where handbook puts AUTO EXT OFF, fitted only with the backup gear extender (7-4, 7-6). Tell the pilot to confirm whether the extender is active.
+ Exterior: cream, maroon + red stripes, N-number cream outline on maroon band, three stripes near wingtip, T-tail maroon panels.
+VB-930: IO-360-C1C6 200 hp 2,700, 361 cu in, 8.5:1 (1-3); props McCauley B2D34C213/90DHA-16 73–74 in or Hartzell HC-C2YK-1()F/F7666A-2R 72–74 (1-3,1-4). Fuel 77/72 (1-4). Oil 8.
+ Max 2,750 T/O & landing, bags 200, area 170 (1-5,1-2). Span 35'5", length 27.0, height 8'3", stab 10'10", track 10'5.6", wheelbase 7'10.3", turn radius 31 (1-2).
+ Vne 190 Vno 149 Va 121@2750 96@1863 Vfe 108 gear down 130 gear up 109 Vle 130 (2-1,2-2); arcs white 53–108, green 58–149, yellow 149–190. Oil 75–245°F; 60–90 psi, 25–100; fuel 14–45 psi (2-4). McCauley: avoid 1,500–1,950 rpm below 15 in (2-3,2-4).
+ CG 2750 90.0–93.0; 2400 85.5–93.0 (2-5) (lowest weights 85.5?). +3.8, no spins. Noise 75.5.
+ Vy 87 gear up / 76 gear down; Vx 77 / 70; turb 121; final flaps 40 74; crosswind 17 (4-1). Enroute climb 104 (4-20). Glide 79 (3-3). Rotate 65–75 (4-19). short 50–60. Stall 53 / +6 (4-24).
+ Runup 2,000: 175/50, vac 4.8–5.1, prop drop max 500 (4-18).
+ Cruise 65% best economy, 6,000 ft: 126 kt, 9.2 gph (5-24a). 75%: ~133 @10.2. Best power 65% 133 kt 10.4. Climb SL std ~830 gear up at 87 (5-17). Range 65% best econ… Chart to 20,000; ~100 fpm near 17,000.
+ Power 65% 2,400 rpm: 22.9 SL, 21.5 @6,000; 2,100 rpm 25.9 SL (5-21).
+ Gear: electric reversible hydraulic pump, about 7 s; extend <130, retract <109; no uplocks, held by pressure; free fall w/ emergency lever between seats held down; nose spring help; 3 green, red WARNING GEAR UNSAFE; horn 90/min beep: gear not down & below ~14 in MP; or selector up on ground; w/out extender also flaps >10; squat switch left; reservoir/pump; extender: below ~95 KIAS power off, 75 full power; mast left side; override lever up + pin -> yellow flashes (7-6 to 7-10). Emergency: below 87 KIAS (3-6,3-15); lever up locked before 105 for gear-up landing.
+ Tires 6.00x6 six ply mains, 5.00x5 nose; 30 / 27 psi. Struts 2.75 nose 2.5 main (7-8).
+ Induction Bendix RSA-5AD1, alternate air auto door + lever right of quadrant (7-3,7-5). Mixture lock. Oil cooler forward lower right of firewall? (7-2). Exhaust crossover w/ dual mufflers.
+ Tanks 38.5 each, 36 usable (7-12), tab 25. Vent tube each tank rear inboard. Strainer left lower firewall. Selector L/R/OFF.
+ 14 V 60 A alt, 12 V 25 Ah battery (7-15..7-18) forward right side of firewall (sec 8). ALT/VAC/OIL lights. Pump breaker 25 A, control 5 A (7-9).
+ Gear retraction moment +819 in-lb. Arms 80.5/118.1/95/142.8. TBO 1600.

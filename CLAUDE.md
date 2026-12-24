@@ -1,0 +1,62 @@
+# Fleet systems: read this first
+
+3D guides to how a flight school's training aircraft work, for students. Seventeen aircraft, nine guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+
+## Where it is published
+1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
+2. **The artifact "Fleet systems"** on claude.ai, which is public: https://claude.ai/code/artifact/9c9aa641-64dc-4132-bd32-b3f8054b01bd. It holds the same files at the same paths, without `dev/`, `README.md`, `CLAUDE.md` and `.nojekyll`. Update that same artifact, never make a second one. It has many files, so publish only the ones that changed and leave the rest alone. If your tools can't update a many-file artifact, say so and leave it as it is: never replace it with a single page.
+3. **GitHub Pages** (https://dog30166.github.io/fleet-systems/) was not switched on as of December 24, 2026. The owner has to do it: Settings, Pages, Deploy from a branch, `main`, `/ (root)`.
+
+After a change, commit to `main` if the person agrees to that, then update the artifact so the two stay the same.
+
+## What the person wants
+- **No videos.** They were removed on December 24, 2026 to save space. Don't add video files or a player.
+- Clean, uncluttered pages. Plain short sentences a student can follow.
+- Parts in the right place, on the right side, matching photos of the real aircraft.
+- Each aircraft matched to its own tail number: paint, panel, radios, weights.
+- Aircraft of one type share one guide and one home page card, with a dropdown to pick the tail number.
+- An altitude control that stops at the service ceiling (the SR20 guide has none yet), search, step-by-step tours, and a V speeds and limits tab.
+
+## Rules
+- Every number needs a source, normally the pilot's handbook with its page. Never guess a limit. If something isn't confirmed, say so on the page and tell the person.
+- It is for learning, not for flight. Keep that notice.
+- Don't name or describe owners, instructors or people who signed paperwork. This project is public.
+- Don't draw brand logos. Don't copy handbook text; put it in your own words.
+- Don't touch the person's separate private SR20 artifact.
+
+## Layout
+- `index.html`: home page. `fleet.js`: list of aircraft, with notes on adding one. `img/`: home page pictures, 1280 x 542 webp, see-through background.
+- `limits.js`: every speed, weight and limit, for the V speeds tab and the home page table. **Built file.** Edit `dev/limits/data.js` (numbers) or `dev/limits/page.js` (how it draws), then run `bash dev/limits/build.sh`.
+- One folder per type: `seneca c172s c152 archer warrior arrow dakota sr20 sr22`. In each `js/`:
+  - `kit.js` drawing helpers (same file everywhere except the Seneca), `home.js` link back to the home page (same file everywhere)
+  - `plane.js` body and paint, `frame.js` structure, `panel.js` instrument panel (`cockpit.js` in the SR20)
+  - `engine.js`, `lever.js` (propeller or throttle parts), `fuelelec.js`, `instruments.js`, and `gear.js`, `heat.js`, `ice.js` where fitted
+  - `efis.js`, `efisunit.js` glass screens, the same in the Archer, Dakota and SR22
+  - `data.js` every page's words and numbers, `guide.js` tabs and chapters, `tour.js` tours, `search.js`, `yours.js` what differs per tail number
+  - `app.js` the page itself: camera, controls and flight simulation
+- 3D uses three.js r147 from jsdelivr. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
+- `dev/notes/`: facts gathered per aircraft, with handbook page numbers. Read the one for your type before changing it. The Seneca, 172S, SR20 and the first two Archers have none, so their facts are in their `data.js` and in `dev/limits/data.js`.
+- `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
+
+## Checking your work
+- `python3 dev/test/check.py` opens all seventeen aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet because `mini3.js` stands in for three.js, so shading looks simpler than the real thing.
+- Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
+
+## Adding an aircraft
+1. **Same type as a finished one** (for example N8323A, a Warrior): add its entry to that guide's `yours.js`, its paint in `plane.js`, its panel differences in `panel.js`, and its row in `dev/limits/data.js`. Follow how the existing tail numbers do it: the switch key is used in `app.js` too.
+2. **New type:** copy the closest guide's folder and change it part by part. Get the type's handbook first, and note facts and pages in `dev/notes/`.
+3. Add a picture to `img/` and a key and color to its row in `fleet.js`. Update the table and count in `README.md`, and the list in `index.html`'s search text.
+4. Run the check, look at pictures, publish.
+
+Aircraft not built yet are the rows in `fleet.js` with no key.
+
+## Still to confirm with the real aircraft
+- **N8262S:** the school says 1981, the registry 1980 (the site uses 1981). The panel photo was small, so check the dials at the left edge and the switch order.
+- **N2853Z:** what the red light, the lower round dial and the white knob on the left are; switch order; muffler layout. Cruise and climb numbers are read off handbook charts.
+- **N708ES:** order of the warning lights and switches (only OIL was readable); whether the round backup screen has its own battery; which bus feeds each new screen; where the ice fluid tank, pump and lines sit.
+- **N80968:** a placard calls for a different handbook at 2,440 lb, but the school's weight sheet uses 2,325.
+- **N2159Q:** the standby vacuum type is worked out from its label.
+- **N82821:** whether the backup gear extender is active or disabled.
+- **N95787:** the engine version, and which radios are fitted now. The school page and the weight sheet disagree.
+
+Comments from visitors go to a Tally form linked from the pages.

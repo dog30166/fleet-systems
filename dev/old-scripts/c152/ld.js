@@ -1,0 +1,1 @@
+global.load=(site,files)=>{const fs=require('fs');global.A={FONT:'',only:{},units:{}};global.document={createElement:()=>({getContext:()=>({})}),body:{dataset:{}},getElementById:()=>null};global.window=global;for(const f of files){try{(0,eval)(fs.readFileSync(`/home/claude/${site}/js/${f}.js`,'utf8'))}catch(e){console.error(site,f,e.message)}}return global.A};
