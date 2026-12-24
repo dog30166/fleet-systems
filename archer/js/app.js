@@ -136,7 +136,7 @@ const nav=(sys,unit=null,part=null,snap)=>{if(part?.startsWith('@')){const [a,b]
  const hs=unit?sys+'-'+unit:sys;if(location.hash.slice(1)!==hs)try{location.hash=hs}catch(e){}
  tourUI(change);controls();if(change||snap||calm)jump();else go=goal();$('side').scrollTop=0};
 /* guided tours: each step opens a page, sets the controls and replaces the text */
-let TR=null;const KEYS=['bv','thr','slow','mix','pit','turn','flap','sel','boost','hand','start','L','R','apart','layer','alone','play','cold','cheat','cair','cdef','land','nav','strobe','bcn',...Object.keys(FRESH)];
+let TR=null;const KEYS=['bv','thr','slow','mix','pit','turn','flap','sel','boost','hand','start','L','R','apart','layer','alone','play','tail','cold','cheat','cair','cdef','land','nav','strobe','bcn',...Object.keys(FRESH)];
 const startTour=k=>{$('vid').querySelector('video').pause();if(!A.TOURS[k])return;endTour();const base={};for(const q of KEYS)base[q]=S[q];TR={k,i:0,base,on:true};step(0)};
 const endTour=()=>{if(TR){Object.assign(S,TR.base,{start:false,cold:false});if(S.tail!==A.tail)swap(S.tail)}TR=null;s.c1=1;s.cice=0};
 const step=i=>{const [u,p,,,set]=A.TOURS[TR.k].steps[i];TR.i=i;TR.on=true;Object.assign(S,TR.base,FRESH,LEVEL,{hand:null,start:false,cold:false,boost:false,flap:0,mix:90,thr:75,sel:'L',alone:true,play:!calm},set?.pit?{altx:null}:{},set||{});if(!(S.L>4))S.L=22;if(!(S.R>4))S.R=22;s.c1=1;s.cice=set?.icing&&set?.cbh?.8:0;TR.go=true;TR.t0=s.clock;TR.cy=-1;nav(A.TOURS[TR.k].sys||TR.k,u,p);TR.go=false;if($('tour').getBoundingClientRect().top<0)$('stage').scrollIntoView()};

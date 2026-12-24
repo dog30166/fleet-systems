@@ -166,7 +166,7 @@ fuel:{name:"How fuel gets to the engine",steps:[
 ]},
 elec:{name:"How the electricity works",steps:[
 ["bat1",null,"The battery wakes it up","You turn on BAT. It’s the only power there is until the engine runs.",{"cold":true,"alt1":false,"thr":0}],
-["relay","relay.master","A small switch works a big one","Your switch only powers a little coil. The coil pulls a heavy contact shut, and that carries the real current.",{"cold":true,"alt1":false,"thr":0,"cycle":[{"bat1":true},{"bat1":false}]}],
+["relay","relay.master","A small switch works a big one","Your switch only powers a little coil. The coil pulls a heavy contact shut, and that carries the real current.",{"cold":true,"alt1":false,"thr":0,"cycle":[{"bat1":false},{"bat1":true}]}],
 ["wires","wires.battery","A long way to go","The battery is in the back and the starter is up front. This thick cable runs the whole length under the floor.",{"cold":true,"alt1":false,"thr":0}],
 ["start",null,"The starter takes a big gulp","Battery power spins this motor, which turns the engine.",{"cold":true,"alt1":false,"start":true,"thr":0}],
 ["alt1",null,"The alternator takes over","Now the engine turns this belt. The alternator makes a higher voltage than the battery, so it runs everything and recharges the battery."],
