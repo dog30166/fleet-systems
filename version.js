@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 28, 2026','Added the Cessna 152 N49288. It shares a guide with the other four 152s, and has its own paint, panel, radio and weights. Also fixed the big 152 on N49439’s right side, which was partly hidden.'],
  ['December 28, 2026','N9002E now shows its Horton STOL kit: a drooped front edge on the wing and drooped wingtips. Its Wing page explains what they do.'],
  ['December 28, 2026','Added the Arrow N300KR, a 1976 Arrow II. It shares a guide with N82821, and has its own shape, paint, panel, radios, weights and handbook pages. Its speeds are in miles an hour, like its own dial, with knots beside them.'],
  ['December 28, 2026','Added the Archer N2380M. It shares a guide with the other three Archers, and has its own paint, panel, radios, weights and handbook pages.'],

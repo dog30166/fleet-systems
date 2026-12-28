@@ -1,9 +1,15 @@
-// The four aircraft this site is matched to. Paint and trim follow the photos on the school's website.
+// The five aircraft this site is matched to. Paint and trim follow the photos on the school's website.
 {
-const GOLD='#a9843f',BRN='#2b1f1c',RED='#9c1f1c',MAR='#6d1a2b',W='#f5f6f7';
+const GOLD='#a9843f',GOLD2='#b08a48',BRN='#2b1f1c',RED='#9c1f1c',MAR='#6d1a2b',W='#f5f6f7';
 // side view of the body: P(points, color) fills a shape, L(points, color, width) draws a stripe. Points are [distance behind the prop shaft's zero, height]
+// m78: built to the 1978 handbook, with one HIGH VOLTAGE light. sky: SkyBeacon on the left wingtip. big: outlined 152 on the fin
 A.AC={
-N49439:{reg:'N49439',year:1978,type:'152',amp:110,panel:'tan',trim:[0xb39a72,0x9a835e,0x4a3323,0xd8c79c],
+N49288:{reg:'N49288',year:1977,type:'152',m78:1,amp:110,panel:'brown',trim:[0xb39a72,0x9a835e,0x4e3a26,0xd6b878],
+ paint:{base:W,wing:[0xf5f6f7,0xeceff2],tail:[0xf5f6f7,0xeceff2],spin:[0xb08a48,.3,.28],tip:0xf5f6f7,prop:0x1c1b1b,
+  body:(P,L)=>{P([[-8,3.3],[-1.05,3.3],[-1.05,2.3],[1.86,2.3],[2.02,1.02],[8,.8],[14.4,.86],[14.4,-.5],[9,-1.0],[4,-.75],[-3.3,-.5],[-5.4,-.42],[-6.5,-.2],[-8,0]],GOLD2);L([[-5.2,.42],[-3.3,.4],[1.9,.42]],W,.05);L([[-3.55,-.28],[-3.25,.02],[2,.1],[9.6,.3]],W,.055);L([[-5.2,.42],[-5.95,.4],[-5.7,-.1]],W,.05);P([[-5.75,.34],[-4.75,.33],[-4.5,-.02],[-5.5,-.06]],'#a89272');L([[-4.75,.4],[-4.45,-.08]],W,.05)},
+  fin:(P,L)=>{P([[8,.3],[18.4,.3],[18.4,1.42],[16.2,1.42]],GOLD2);P([[13,4.3],[21,4.3],[21,6],[13,6]],GOLD2);L([[13,4.42],[21,4.42]],W,.06)},big:1,
+  reg:{at:[9.85,11.7,.12,.42,.18,.5],fill:W,edge:W,lw:2}}},
+N49439:{reg:'N49439',year:1978,type:'152',m78:1,amp:110,panel:'tan',trim:[0xb39a72,0x9a835e,0x4a3323,0xd8c79c],
  paint:{base:W,wing:[0xf5f6f7,0xeceff2],tail:[0xf5f6f7,0xeceff2],spin:[0xf4f5f6,.15,.25],tip:0xf5f6f7,prop:0x2c2624,
   body:(P,L)=>{P([[-8,3.3],[-1.0,3.3],[-1.0,1.16],[3.6,1.16],[5.2,1.0],[8,.8],[14.4,.86],[14.4,-.5],[9,-1.2],[4,-.92],[-3.3,-.62],[-5.4,-.5],[-6.5,-.2],[-8,0]],GOLD);L([[-4.1,.36],[-3.3,.26],[2,.2],[8.6,.36]],W,.05);L([[-6.0,.42],[-5.7,.12],[-4.6,-.02],[2,-.12],[9.4,.2]],W,.055);P([[-5.75,.34],[-4.75,.3],[-4.5,.04],[-5.45,.08]],'#7d4a34')},
   fin:(P,L)=>{P([[8,.3],[18,.3],[18,1.42],[16.2,1.42]],GOLD);L([[14,4.32],[20,4.32]],GOLD,.1);L([[14,4.5],[20,4.5]],GOLD,.05);L([[14,4.12],[20,4.12]],GOLD,.05)},big:1,
