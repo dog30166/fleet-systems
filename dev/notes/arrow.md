@@ -20,3 +20,4 @@ VB-930: IO-360-C1C6 200 hp 2,700, 361 cu in, 8.5:1 (1-3); props McCauley B2D34C2
  Tanks 38.5 each, 36 usable (7-12), tab 25. Vent tube each tank rear inboard. Strainer left lower firewall. Selector L/R/OFF.
  14 V 60 A alt, 12 V 25 Ah battery (7-15..7-18) forward right side of firewall (sec 8). ALT/VAC/OIL lights. Pump breaker 25 A, control 5 A (7-9).
  Gear retraction moment +819 in-lb. Arms 80.5/118.1/95/142.8. TBO 1600.
+ 75% best power: about 142 kt at 6,000 ft standard, 11.6 gph (5-23); range about 773 nm with 45 min reserve, between the 756 and 790 rows (5-24b); manifold 25.5 in SL at 2,400 rpm (5-21). Used for the home page.

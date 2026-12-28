@@ -20,3 +20,4 @@ VB-880 numbers: engine O-320-D2A or D3G 160 hp 2,700, bore 5.125 stroke 3.875 31
  Primer to 3 cylinders (7-11 drawing). Gear: nose 5.00x5, mains 6.00x6; struts 3.25 / 4.50 (7-5). Tires 30/24 psi. Oil cooler left rear of engine; dual mufflers; carb scoop lower right cowl (7-3).
  Pages: airframe 7-1, engine 7-3, gear 7-5, controls 7-7, quadrant 7-8, fuel 7-10 7-11, elec 7-12 7-13 7-14, vacuum 7-15, panel 7-16 7-17, pitot 7-18 7-19, heat 7-21, stall/bags 7-22. Arms 80.5/118.1/95/142.8 (6-9).
 Standby vacuum: pull-knob type normally = Precise Flight SVS: borrows suction from the intake manifold; needs about 4 inHg difference, works best throttled back / below 8,000 ft (maker's manual, AVweb). Inferred from the label, not confirmed.
+VB-1180, 75% economy: 8.5 gph, 118 kt at 5,000 ft and 16C, about 117 at 6,000 standard (5-22); range 567 nm at 5,000 ft (5-24); endurance 4.85 h (5-25). Less 7 kt and up to 7% range without fairings. Used for the home page.

@@ -66,6 +66,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N6146Q, N91HL, N95787:** the fastest speed with windows open. The site uses 143 knots from an earlier 1978 handbook; one dated July 1, 1978 says 149 (page 2-3). Check each aircraft's own handbook.
 - **N95787:** the engine version, and which radios are fitted now. The school page and the weight sheet disagree.
 
+- **N2853Z, cruise at 75% power:** the altitude that goes with 138 knots and its 75% range (handbook VB-910, 5-22 and 5-23): the range on the site is worked out from fuel burn.
 - **GPS trainer:** the key spots, colors and page looks were done by eye from the guides. Compare with photos of N4142Q's 530W and N2885G's 430W. Also check which letter the real unit starts on when you spell a name (the trainer uses K), and the order of the 530W's NAV pages.
 
 Comments from visitors go to a Tally form linked from the pages.
