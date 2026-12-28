@@ -13,7 +13,7 @@ A.TABS=[
 {"id":"inst","name":"Instruments","sub":"How each one knows what it knows","home":["plane","p_panel"],"tours":["pitot","gyro"],"groups":[["The cockpit",["plane/p_panel","plane/p_radio","plane/p_gages","plane/p_console","plane/p_radar"]],["Air pressure",["pitot/","plane/p_pitot","pitot/tube","plane/p_port","pitot/port","pitot/plines","pitot/asi","pitot/alt","pitot/vsi","pitot/altv"]],["Spinning wheels",["gyro/","gyro/ai","gyro/hi","gyro/tc"]],["What spins them",["gyro/vpump","gyro/filter","gyro/reg","gyro/inline","gyro/manifold","gyro/gauge","gyro/lines","gyro/bus"]]]}
 ];
 A.CHNAME={
-"engine/":"Build the engine, layer by layer",
+"engine/":"The whole engine",
 "fuel/":"The whole fuel system",
 "elec/":"The whole electrical system",
 "gear/":"The whole gear system",
