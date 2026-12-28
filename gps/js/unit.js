@@ -37,7 +37,7 @@ G.Unit=class{
   if(this.obs){crs=w(this.obs.crs-this.mv(to));from=null}
   return {to,from,crs:crs!=null?crs:N.leg(from,to,p)}}
  // the hold at the end of the approach: h is its magnetic inbound course, which way it turns, and its leg in miles
- hold(){const to=this.apr&&this.fpl[this.at('hold')],h=this.apr?.p.h;return to?{to,in:w(h[0]-this.mv(to)),turn:h[1]==='L'?-1:1,leg:h[2]}:null}
+ hold(){const to=this.apr&&this.fpl[this.at('hold')],h=this.apr?.p.h;return to?{to,in:w(h[0]-this.mv(to)),turn:h[1]==='L'?-1:1,leg:h[2]||this.sim.cruise/60}:null}
  mv(to){return to?.v??N.VAR}
  final(){const f=this.fpl[this.at('faf')],m=this.fpl[this.at('map')];return N.brg(f,m)}
  dest(){const L=this.fpl;if(this.apr)return G.WP[this.apr.p.apt];if(this.dto&&!L.length)return this.dto.wp;return L[L.length-1]||this.dto?.wp}

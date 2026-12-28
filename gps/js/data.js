@@ -24,9 +24,9 @@ G.FIX=[fix('OZMIX',43.04453,-89.34586),fix('PACOV',42.89496,-89.35268),fix('CUKR
  {id:'RW36',kind:'rwy',name:'RUNWAY 36',lat:43.12440,lon:-89.34220},{id:'RW26',kind:'rwy',name:'RUNWAY 26',lat:43.42741,lon:-88.69782}];
 G.WP=Object.fromEntries([...G.APT,...G.NAVAID,...G.FIX].map(w=>[w.id,w]));G.IDS=Object.keys(G.WP).filter(i=>G.WP[i].kind!=='rwy').sort();
 // Approaches. crs and v: the course on the FAA chart, and the magnetic variation that goes with it. da is as low as the practice plane goes.
-// h is the hold at the end of the missed approach, off the plate: inbound course, R or L turns, miles. The ILS hold has no miles on the plate, so it is one minute at 110 knots.
+// h is the hold at the end of the missed approach, off the plate: inbound course, R or L turns, miles. The ILS hold has no miles on its plate, so 0 here means one minute.
 G.APR=[
- {id:'ILS 36',apt:'KMSN',ils:true,crs:5,v:3,freq:110.1,ident:'I-MSN',ant:[43.1491,-89.3410],trans:{JVL:['JVL','PACOV','CUKRA']},faf:'OZMIX',map:'RW36',hold:'DECAL',gp:920,da:1062,start:2500,up:2700,h:[179,'R',1.8],plate:'msn-ils-36'},
+ {id:'ILS 36',apt:'KMSN',ils:true,crs:5,v:3,freq:110.1,ident:'I-MSN',ant:[43.1491,-89.3410],trans:{JVL:['JVL','PACOV','CUKRA']},faf:'OZMIX',map:'RW36',hold:'DECAL',gp:920,da:1062,start:2500,up:2700,h:[179,'R',0],plate:'msn-ils-36'},
  {id:'RNAV 36',apt:'KMSN',svc:'LPV',crs:5,v:3,trans:{DEKEY:['DEKEY']},faf:'OZMIX',map:'RW36',hold:'AYECO',gp:920,da:1062,start:2500,up:3000,h:[185,'R',4],plate:'msn-rnav-36'},
  {id:'RNAV 26',apt:'KUNU',svc:'LNAV',crs:261,v:1,trans:{CORIR:['CORIR']},faf:'DODGE',map:'RW26',hold:'PEBIY',da:1320,start:2700,up:3000,h:[81,'R',5],plate:'unu-rnav-26'}];
 G.PLATES={valid:'December 24, 2026 to January 21, 2027',until:'2027-01-21'};   // change these when the pictures in plates/ change
