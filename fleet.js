@@ -10,7 +10,7 @@ const FLEET=[
  {name:'Cessna 172',site:'c172n/index.html',tails:[['N3421E',1979,'MSN','N3421E','#7d1a22'],['N9002E',1979,'RYV','N9002E','#6b4630']]},
  {name:'Piper Warrior',site:'warrior/index.html',tails:[['N2159Q',1979,'MSN','N2159Q','#b8453d'],['N80968',1980,'RYV','N80968','#1f55a8'],['N8323A',1981,'UNU']]},
  {name:'Piper Archer',site:'archer/index.html',tails:[['N2380M',1977,'RYV'],['N229DM',1978,'UNU'],['N2885G',1979,'MSN','G','#3b80bb'],['N8262S',1981,'MSN','N8262S','#2a3566'],['N4142Q',1999,'MSN','Q','#45308a']]},
- {name:'Piper Arrow',site:'arrow/index.html',tails:[['N300KR',1976,'RYV'],['N82821',1981,'MSN','N82821','#7a2030']]},
+ {name:'Piper Arrow',site:'arrow/index.html',tails:[['N300KR',1976,'RYV','N300KR','#1f2f66'],['N82821',1981,'MSN','N82821','#7a2030']]},
  {name:'Piper Dakota',site:'dakota/index.html',tails:[['N2853Z',1979,'MSN','N2853Z','#7d3626']]},
  {name:'Citabria',tails:[['N515KG',1998,'RYV']]},
  {name:'Cirrus SR20',site:'sr20/index.html',tails:[['N168SR',2006,'MSN','N168SR','#454d57'],['N78RC',2002,'MSN','N78RC','#2a5f56'],['N924JT',2022,'UNU']]},
