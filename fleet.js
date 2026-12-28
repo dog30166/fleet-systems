@@ -1,7 +1,7 @@
 // The training fleet, from the school's rental fleet page, December 23, 2026.
 // To add a finished aircraft: put its site in a folder, give the type a `site`, and give the aircraft's row a key.
 // Tail rows are [tail number, year, base, key the type's own site uses for that aircraft]. No key means not built yet.
-// A finished aircraft's row ends with a color from its paint, used behind its picture.
+// A finished aircraft's row ends with a color from its paint, used behind its picture in the Change plane list. The home page cards are all Wisconsin Aviation blue.
 const BASES={MSN:'Madison',UNU:'Juneau',RYV:'Watertown'};
 const FLEET=[
  {name:'Piper Seneca II',site:'seneca/index.html',tails:[['N8076H',1979,'UNU','H','#8f1f25'],['N6878C',1978,'MSN','C','#1a2b55']]},
