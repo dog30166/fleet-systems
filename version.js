@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 28, 2026','Cruise speed, range and fuel burn are now at 75% power instead of about 65%, on the home page and in the guides. The Archer II now uses its own handbook instead of the Archer III’s.'],
  ['December 28, 2026','Fixed the big right knob on the GPS trainer. It now stops at NAV all the way left and at NRST all the way right, as on the real unit.'],
  ['December 28, 2026','Added Free play to the GPS trainer. Start at any of 12 airports, pick a speed, press anything, or try nine challenges.'],
  ['December 28, 2026','The GPS trainer now draws the hold after a missed approach and flies it. The FAA approach plate shows beside each approach, and tapping it makes it bigger.'],

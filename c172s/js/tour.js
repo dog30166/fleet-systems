@@ -42,7 +42,7 @@ reg:[["Normal suction","4.5 to 5.5 in Hg","2-6"]],
 vacs:[["Normal suction","4.5 to 5.5 in Hg","2-6"],["L VAC or VAC R light","Below 3 in Hg","7-46"],["Pumps","2, turned by the engine","7-43"]],
 gyro:[["Normal suction","4.5 to 5.5 in Hg","2-6"],["L VAC or VAC R light","Below 3 in Hg","7-46"],["Pumps","2, turned by the engine","7-43"]],
 };
-A.EXTRA=[["Rate of climb at 10,000 ft","240 to 300 ft a minute, 2,550 lb","5-17"],["Cruise at 8,000 ft, 2,600 rpm","117 knots true, 8.9 gph","5-5 to 5-7"],["Range at 8,500 ft, 75% power","518 nautical miles","iii"],["Takeoff over a 50 ft obstacle","1,630 ft","iii"],["Landing over a 50 ft obstacle","1,335 ft","iii"],["Max ramp weight","2,558 lb","1-6"],["Baggage","120 lb","1-7"],["Displacement","361 cubic inches","*"]];
+A.EXTRA=[["Rate of climb at 10,000 ft","240 to 300 ft a minute, 2,550 lb","5-17"],["Cruise at 8,000 ft, 75% power","124 knots true, about 10.2 gph","4-27"],["Range at 8,500 ft, 75% power","518 nautical miles","iii"],["Takeoff over a 50 ft obstacle","1,630 ft","iii"],["Landing over a 50 ft obstacle","1,335 ft","iii"],["Max ramp weight","2,558 lb","1-6"],["Baggage","120 lb","1-7"],["Displacement","361 cubic inches","*"]];
 /* Guided tours. step = [page, part, title, text, settings]. The page is null for the whole system. */
 A.TOURS={
 plane:{name:"How the aircraft works",steps:[

@@ -2,7 +2,7 @@
 // Every value carries the handbook page it came from. Speeds are indicated knots.
 // v rows: [key, code, name, what it means, value or [low, high], page, extra lines]
 const LIMITS={
-seneca:{cr:[5,166,128,20.5], // hours, true airspeed, gallons, gallons an hour: 65% at 10,000 ft. Piper spec sheet, 128-gallon tanks: 830 nm with a 45-minute reserve
+seneca:{cr:[4.4,176,128,23.6], // hours, true airspeed, gallons, gallons an hour: 75% at 10,000 ft, standard day. Handbook VB-850: speed chart 5-27, 23.6 gph on 5-23, range chart 5-26a: about 770 nautical miles with a 45-minute reserve on 123 usable
  name:'Piper Seneca II',book:'Seneca II handbook, report VB-850',scale:[40,220],look:'twin',
  white:[61,107],green:[63,163],yellow:[163,195],red:[195,66],blue:[89],
  flaps:[[107,'Any flap setting is fine.']],gear:[107,129],va:136,start:89,
@@ -56,7 +56,7 @@ seneca:{cr:[5,166,128,20.5], // hours, true airspeed, gallons, gallons an hour: 
  o:[['Highest altitude','25,000 ft, with oxygen','2-6'],['Cabin heater','Not above 25,000 ft','2-6'],['Known ice','Only with all of it fitted: boots, heated propellers, heated windshield plate, heated pitot, wing light, heated stall sensors and spinners','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-5'],['Usable fuel','123 gal with the larger tanks, 93 with the standard ones','2-6'],['Fuel you can’t use','2.5 gal each side','2-6'],['Fuel','100 or 100LL','2-2'],['Air conditioner','Off for takeoff, landing and one engine','9-19']],
  c:{bag:'100 lb nose, 100 lb rear',cg:'90.6 to 94.6 in',rpm:'2,575',mp:'40 in Hg',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'123 gal',alt:'25,000 ft',ice:'Only if fully equipped'}},
 
-c172s:{cr:[4.9,117,56,8.9], // hours, true airspeed, gallons, gallons an hour: about 65% at 8,000 ft, 8.9 gph, handbook 5-5 to 5-7. 53 usable, less start, climb and 45 minutes. Worked out
+c172s:{cr:[4.3,124,56,10.2], // hours, true airspeed, gallons, gallons an hour: 75% at 8,000 ft: 124 knots and 12.2 nautical miles a gallon, handbook 4-27, which is 10.2 gph. 4.26 hours with a 45-minute reserve, page ii. Speeds are with wheel fairings
  name:'Cessna 172S',book:'172S handbook, 172SPHUS05 revision 5',scale:[30,180],look:'high',
  white:[40,85],green:[48,129],yellow:[129,163],red:[163],blue:[],
  flaps:[[85,'Any flap setting is fine.'],[110,'Flaps to 10° only.']],va:105,start:74,
@@ -102,7 +102,7 @@ c172s:{cr:[4.9,117,56,8.9], // hours, true airspeed, gallons, gallons an hour: a
  o:[['Known ice','Not allowed','2-10'],['Fuel selector','BOTH for takeoff and landing','2-11'],['Slip or skid with one tank dry','30 seconds at most','2-11'],['On the left or right tank','Level flight only','2-11'],['Usable fuel','53 of 56 gal','2-11'],['Fuel','100LL or 100','2-11'],['Flaps for takeoff','0 to 10°','2-11'],['Flaps for landing','0 to 30°','2-11'],['Kinds of flying','Day visual as delivered. Night and instrument if equipped.','2-10']],
  c:{bag:'120 lb',cg:'41.0 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'20 to 115 psi',g:'3.8 g, 4.4 utility',fuel:'53 gal',ice:'Not allowed'}},
 
-c172n:{cr:[4.6,114,40,7.2], // hours, true airspeed, gallons, gallons an hour: handbook 5-16 (8,000 ft, 2,500 rpm, 64%) and 5-19 (45 minutes held back)
+c172n:{cr:[4.1,120,43,8.4], // hours, true airspeed, gallons, gallons an hour: 75% at 8,000 ft, 2,650 rpm: handbook 5-16 says 122 with wheel fairings, less about 2 knots because N3421E's photo shows none. 4.1 hours with a 45-minute reserve, page ii
  name:'Cessna 172N',book:'1979 Cessna 172N handbook',scale:[30,180],look:'high',
  white:[41,85],green:[47,128],yellow:[128,160],red:[160],blue:[],
  flaps:[[85,'Any flap setting is fine.'],[110,'Flaps to 10° only.']],va:97,start:73,
@@ -147,7 +147,7 @@ c172n:{cr:[4.6,114,40,7.2], // hours, true airspeed, gallons, gallons an hour: h
  o:[['Known ice','Not allowed','2-9'],['Fuel selector','BOTH for takeoff and landing','2-9'],['On the left or right tank','Level flight only','2-10'],['Usable fuel','40 of 43 gal','2-9'],['Fuel','100LL or 100','2-9'],['Flaps for takeoff','0 to 10°','2-9'],['Flaps for landing','0 to 40°','2-9'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-9']],
  c:{bag:'120 lb',cg:'38.5 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g, 4.4 utility',fuel:'40 gal',ice:'Not allowed'}},
 
-c152:{cr:[3.9,100,26,5.4], // hours, true airspeed, gallons, gallons an hour: handbook 5-13 (6,000 ft, 2,400 rpm, 67%) and 5-16 (5,500 ft, 65%, 45 minutes held back)
+c152:{cr:[3.4,105,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75% at 6,000 ft, 2,500 rpm: handbook 5-13. 3.4 hours with a 45-minute reserve from the 1979 handbook, pages ii and 5-17. Speeds are with wheel fairings
  name:'Cessna 152',book:'1978 Cessna 152 handbook',scale:[30,165],look:'high',
  white:[35,85],green:[40,111],yellow:[111,149],red:[149],blue:[],
  flaps:[[85,'Any flap setting is fine.']],va:104,start:67,
@@ -190,7 +190,7 @@ c152:{cr:[3.9,100,26,5.4], // hours, true airspeed, gallons, gallons an hour: ha
  o:[['Known ice','Not allowed','2-7'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-7'],['Usable fuel','24.5 of 26 gal, or 37.5 of 39 with long-range tanks','2-7'],['Least fuel shown for takeoff','2 gal, 1 in each tank','2-7'],['Fuel','100LL or 100','2-7']],
  c:{bag:'120 lb',cg:'32.65 to 36.5 in',rpm:'2,550',oilt:'245°F',oilp:'25 to 100 psi',g:'4.4 g',fuel:'24.5 gal',ice:'Not allowed'}},
 
-warrior:{cr:[5.4,102,50,7.5], // hours, true airspeed, gallons, gallons an hour: 65% economy at about 6,000 ft, 5-24, less 7 knots because neither one has wheel fairings. Economy range chart 5-28: about 595 nautical miles with a 45-minute reserve, less 7% for no fairings, is about 550
+warrior:{cr:[4.8,110,50,8.5], // hours, true airspeed, gallons, gallons an hour: 75% economy at 6,000 ft: about 117 knots, VB-1180 page 5-22, less 7 because neither one has wheel fairings. Endurance chart 5-25: 4.85 hours at 5,000 ft with a 45-minute reserve
  name:'Piper Warrior II',book:'Warrior II handbook, report VB-880',scale:[30,180],look:'low',
  white:[44,103],green:[50,126],yellow:[126,160],red:[160],blue:[],
  flaps:[[103,'Any flap setting is fine.']],va:111,start:79,
@@ -229,7 +229,7 @@ warrior:{cr:[5.4,102,50,7.5], // hours, true airspeed, gallons, gallons an hour:
  o:[['Ice','Not approved for icing','2-5'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-5'],['Usable fuel','48 of 50 gal, 24 a side','2-5'],['Fuel you can’t use','1 gal each side','2-5']],
  c:{bag:'200 lb',cg:'87.0 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
 
-arrow:{cr:[6.1,133,77,10.4], // hours, true airspeed, gallons, gallons an hour: 65% best power at 6,000 ft, and the 807 nautical miles with a 45-minute reserve on page 5-25
+arrow:{cr:[5.4,142,77,11.6], // hours, true airspeed, gallons, gallons an hour: 75% best power at 6,000 ft, standard day: speed chart 5-23. Range table 5-24b: about 773 nautical miles with a 45-minute reserve
  name:'Piper Arrow IV',book:'1979 Arrow IV handbook, report VB-930',scale:[40,220],look:'low',
  white:[53,108],green:[58,149],yellow:[149,190],red:[190],blue:[],
  flaps:[[108,'Any flap setting is fine.']],gear:[109,130],va:121,start:87,
@@ -271,7 +271,7 @@ arrow:{cr:[6.1,133,77,10.4], // hours, true airspeed, gallons, gallons an hour: 
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','72 of 77 gal, 36 a side','2-6'],['Fuel you can’t use','2.5 gal each side','2-6'],['Fuel','100 or 100LL','1-4, 7-12'],['If it still has the backup gear extender','The wheels can drop by themselves below about 95 knots with the power off, or 75 at full power','7-6']],
  c:{bag:'200 lb',cg:'90.0 to 93.0 in',rpm:'2,700 for 5 minutes, then 2,650',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g',fuel:'72 gal',ice:'Not approved'}},
 
-dakota:{cr:[5.4,128,77,11.8], // hours, true airspeed, gallons, gallons an hour: 65% best power, 6,000 ft standard day, read off the chart on 5-22. 72 usable at 11.8 gph, less 45 minutes. Worked out
+dakota:{cr:[4.5,138,77,13.6], // hours, true airspeed, gallons, gallons an hour: 75% best power, speed chart 5-22. 72 usable at 13.6 gph, less 45 minutes. Worked out
  name:'Piper Dakota',book:'Dakota handbook, report VB-910',scale:[40,200],look:'low',
  white:[56,102],green:[65,137],yellow:[137,173],red:[173],blue:[],
  flaps:[[102,'Any flap setting is fine.']],va:124,start:85,
@@ -309,7 +309,7 @@ dakota:{cr:[5.4,128,77,11.8], // hours, true airspeed, gallons, gallons an hour:
  o:[['Ice','Not approved for icing','2-4'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-4'],['Usable fuel','72 of 77 gal, 36 a side','2-5'],['Fuel you can’t use','2.5 gal each side','2-5'],['Fuel','100 or 100LL','1-3']],
  c:{bag:'200 lb',cg:'88.5 to 92.0 in',rpm:'2,400',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g',fuel:'72 gal',ice:'Not approved'}},
 
-archer2:{cr:[4,117,50,9.5], // hours, true airspeed, gallons, gallons an hour: taken from the Archer III, which has the same engine, wing and fuel
+archer2:{cr:[4.8,115,50,8.8], // hours, true airspeed, gallons, gallons an hour: 75% economy at 6,000 ft, standard day. Handbook VB-790: about 123 knots on 5-24, less 8 because N8262S has no wheel fairings, 8.8 gph on 5-20, 4.8 hours with a 45-minute reserve on 5-29
  name:'Piper Archer II',book:'Archer II handbook, report VB-1120',scale:[30,180],look:'low',
  white:[49,102],green:[55,125],yellow:[125,154],red:[154],blue:[],
  flaps:[[102,'Any flap setting is fine.']],va:113,start:76,
@@ -348,7 +348,7 @@ archer2:{cr:[4,117,50,9.5], // hours, true airspeed, gallons, gallons an hour: t
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','48 of 50 gal, 24 a side','2-6'],['Fuel you can’t use','1 gal each side','2-6']],
  c:{bag:'200 lb',cg:'88.6 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 90 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
 
-archer3:{cr:[4,117,50,9.5], // hours, true airspeed, gallons, gallons an hour: 65%, 9.5 gph. Endurance chart example of 4.7 hours at 6,000 ft, less 45 minutes
+archer3:{cr:[3.4,126,50,11], // hours, true airspeed, gallons, gallons an hour: 75% economy at 6,000 ft: halfway between the table's 125 and 128 knots, 11.0 gph, handbook 5-23. Endurance chart 5-29: about 4.15 hours at 6,000 ft, less 45 minutes. Speeds are with wheel fairings
  name:'Piper Archer III',book:'Archer III handbook, report VB-1611',scale:[30,180],look:'low',
  white:[45,102],green:[50,125],yellow:[125,154],red:[154],blue:[],
  flaps:[[102,'Any flap setting is fine.']],va:113,start:76,
@@ -387,7 +387,7 @@ archer3:{cr:[4,117,50,9.5], // hours, true airspeed, gallons, gallons an hour: 6
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','48 of 50 gal, 24 a side','2-6'],['Fuel you can’t use','1 gal each side','2-6']],
  c:{bag:'200 lb',cg:'88.6 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 115 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
 
-sr20:{cr:[4.4,145,60.5,10.5], // hours, true airspeed, gallons, gallons an hour: 65% at 8,000 ft, handbook 5-30, 45-minute reserve
+sr20:{cr:[4,155,60.5,11.6], // hours, true airspeed, gallons, gallons an hour: 75% at 8,000 ft, handbook 5-29 (5-23 in revision A10), 45-minute reserve
  name:'Cirrus SR20',book:'SR20 handbook, 11934-003, for serials 1268 and up',scale:[40,220],look:'low',
  white:[56,100],green:[65,165],yellow:[165,200],red:[200],blue:[],
  flaps:[[100,'Any flap setting is fine.'],[120,'Flaps to 50% only.']],va:131,chute:135,start:96,
@@ -435,7 +435,7 @@ sr20:{cr:[4.4,145,60.5,10.5], // hours, true airspeed, gallons, gallons an hour:
  note:'Pages in Section 2 move between revisions of this handbook, so where I couldn’t confirm one for yours I’ve only given the section.',
  c:{bag:'130 lb',cg:'144.1 to 148.0 in',rpm:'2,700',mp:'35 in Hg, top of the yellow',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'56 gal',alt:'17,500 ft',ice:'Not allowed'}},
 
-sr22:{cr:[4.4,172,84,15.8], // hours, true airspeed, gallons, gallons an hour: 66% at 8,000 ft, 2,500 rpm, handbook 5-22. 81 usable at 15.8 gph, less 45 minutes. Worked out
+sr22:{cr:[3.8,180,84,17.8], // hours, true airspeed, gallons, gallons an hour: 75% at 8,000 ft, between the 71% and 78% rows on handbook 5-22. 81 usable at 17.8 gph, less 45 minutes. Worked out
  name:'Cirrus SR22',book:'SR22 handbook, 13772-001, revision A10',scale:[40,220],look:'low',
  white:[59,104],green:[70,178],yellow:[178,201],red:[201],blue:[],
  flaps:[[104,'Any flap setting is fine.'],[119,'Flaps to 50% only.']],va:133,chute:133,start:101,
