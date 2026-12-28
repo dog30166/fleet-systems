@@ -56,7 +56,7 @@ seneca:{cr:[4.4,176,128,23.6], // hours, true airspeed, gallons, gallons an hour
  o:[['Highest altitude','25,000 ft, with oxygen','2-6'],['Cabin heater','Not above 25,000 ft','2-6'],['Known ice','Only with all of it fitted: boots, heated propellers, heated windshield plate, heated pitot, wing light, heated stall sensors and spinners','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-5'],['Usable fuel','123 gal with the larger tanks, 93 with the standard ones','2-6'],['Fuel you can’t use','2.5 gal each side','2-6'],['Fuel','100 or 100LL','2-2'],['Air conditioner','Off for takeoff, landing and one engine','9-19']],
  c:{bag:'100 lb nose, 100 lb rear',cg:'90.6 to 94.6 in',rpm:'2,575',mp:'40 in Hg',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'123 gal',alt:'25,000 ft',ice:'Only if fully equipped'}},
 
-c172s:{cr:[4.3,124,56,10.2], // hours, true airspeed, gallons, gallons an hour: 75% at 8,000 ft: 124 knots and 12.2 nautical miles a gallon, handbook 4-27, which is 10.2 gph. 4.26 hours with a 45-minute reserve, page ii. Speeds are with wheel fairings
+c172s:{cr:[4.3,122,56,10.2], // hours, true airspeed, gallons, gallons an hour: 75% at 8,000 ft: 124 knots and 12.2 nautical miles a gallon, handbook 4-27, which is 10.2 gph. 4.26 hours with a 45-minute reserve, page ii. Less 2 knots, page iii, because N484ER has no wheel fairings
  name:'Cessna 172S',book:'172S handbook, 172SPHUS05 revision 5',scale:[30,180],look:'high',
  white:[40,85],green:[48,129],yellow:[129,163],red:[163],blue:[],
  flaps:[[85,'Any flap setting is fine.'],[110,'Flaps to 10° only.']],va:105,start:74,
@@ -147,7 +147,7 @@ c172n:{cr:[4.1,120,43,8.4], // hours, true airspeed, gallons, gallons an hour: 7
  o:[['Known ice','Not allowed','2-9'],['Fuel selector','BOTH for takeoff and landing','2-9'],['On the left or right tank','Level flight only','2-10'],['Usable fuel','40 of 43 gal','2-9'],['Fuel','100LL or 100','2-9'],['Flaps for takeoff','0 to 10°','2-9'],['Flaps for landing','0 to 40°','2-9'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-9']],
  c:{bag:'120 lb',cg:'38.5 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g, 4.4 utility',fuel:'40 gal',ice:'Not allowed'}},
 
-c152:{cr:[3.4,105,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75% at 6,000 ft, 2,500 rpm: handbook 5-13. 3.4 hours with a 45-minute reserve from the 1979 handbook, pages ii and 5-17. Speeds are with wheel fairings
+c152:{cr:[3.4,103,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75% at 6,000 ft, 2,500 rpm: handbook 5-13 says 105, less 2 because none of the four has wheel fairings. 3.4 hours with a 45-minute reserve from the 1979 handbook, pages ii and 5-17
  name:'Cessna 152',book:'1978 Cessna 152 handbook',scale:[30,165],look:'high',
  white:[35,85],green:[40,111],yellow:[111,149],red:[149],blue:[],
  flaps:[[85,'Any flap setting is fine.']],va:104,start:67,
@@ -348,7 +348,7 @@ archer2:{cr:[4.8,115,50,8.8], // hours, true airspeed, gallons, gallons an hour:
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','48 of 50 gal, 24 a side','2-6'],['Fuel you can’t use','1 gal each side','2-6']],
  c:{bag:'200 lb',cg:'88.6 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 90 psi',g:'3.8 g, 4.4 utility',fuel:'48 gal',ice:'Not approved'}},
 
-archer3:{cr:[3.4,126,50,11], // hours, true airspeed, gallons, gallons an hour: 75% economy at 6,000 ft: halfway between the table's 125 and 128 knots, 11.0 gph, handbook 5-23. Endurance chart 5-29: about 4.15 hours at 6,000 ft, less 45 minutes. Speeds are with wheel fairings
+archer3:{cr:[3.4,123,50,11], // hours, true airspeed, gallons, gallons an hour: 75% economy at 6,000 ft: halfway between the table's 125 and 128 knots, 11.0 gph, handbook 5-23. Endurance chart 5-29: about 4.15 hours at 6,000 ft, less 45 minutes. Speed is less 3 knots because N4142Q has no wheel fairings
  name:'Piper Archer III',book:'Archer III handbook, report VB-1611',scale:[30,180],look:'low',
  white:[45,102],green:[50,125],yellow:[125,154],red:[154],blue:[],
  flaps:[[102,'Any flap setting is fine.']],va:113,start:76,
