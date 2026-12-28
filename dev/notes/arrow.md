@@ -21,3 +21,20 @@ VB-930: IO-360-C1C6 200 hp 2,700, 361 cu in, 8.5:1 (1-3); props McCauley B2D34C2
  14 V 60 A alt, 12 V 25 Ah battery (7-15..7-18) forward right side of firewall (sec 8). ALT/VAC/OIL lights. Pump breaker 25 A, control 5 A (7-9).
  Gear retraction moment +819 in-lb. Arms 80.5/118.1/95/142.8. TBO 1600.
  75% best power: about 142 kt at 6,000 ft standard, 11.6 gph (5-23); range about 773 nm with 45 min reserve, between the 756 and 790 rows (5-24b); manifold 25.5 in SL at 2,400 rpm (5-21). Used for the home page.
+
+# Arrow N300KR (1976, RYV) - PA-28R-200 Arrow II, S/N 28R-7635210
+Handbook: report VB-560 (AFM approved May 14, 1973, serials 28R-7435001 and up; POH part 761 578). Online in chapters from Delaware State University: business.desu.edu/sites/business/files/document/11/arrow_200_chap_1_general_specifications.pdf, chap_2_airplane_and_systems, chap_3_airplane_flight_manual, chap_4_emergency_procedures, chap_7_operating_instructions.
+1969 Arrow 200 handbook (manuals.online/piper/tools/cherokee-arrow-200/user-guide/20psh), same engine: bore 5.125, stroke 4.375, 361 cu in, 8.7:1, battery aft of baggage. Marked `*` on the site. VB-560 doesn't give these.
+Weight sheet May 3, 2019: 1,805.88 lb, arm 87.03, moment 157,159.116, max 2,650, useful 844.12. Full 48 gal leaves about 556. GNS 430W, GTX 345 and GA 35 antenna fitted then.
+School page: checkout instructor + 150 h total; speed 135, range 700; Garmin 430, HSI, KY 197A com 2, KN 53 nav 2, DME, GTX 345, KR 87 ADF with RMI, KFC 200, radar altimeter, 4-place intercom.
+VB-560, all speeds in mph: IO-360-C1C 200 hp 2,700 rpm for all operations, no 5-minute limit; Hartzell HC-C2YK-1( )F/F7666A-2 or HC-C2HK-1/7666A-2, 72.5-74 in (3-1). Oil 8 qt (1-2). Tach green 500-2,000 and 2,350-2,700, red band 2,000-2,350, red line 2,700; oil temp 75-245; oil psi 60-90, yellow 25-60; fuel psi 14-45 (3-1).
+ **Its panel placard says 1,950 to 2,350 rpm below 15 in, not the handbook's 2,000.** The site quotes the placard.
+ Vne 214, Vno 170, Va 131 at 2,650, Vfe 125, gear down 150, gear up 125; arcs white 64-125, green 71-170, yellow 170-214 (3-2). Stall 71 / 64 (3-13). Rotate 60-70 (7-4). Vx 96 gear up, 85 down; Vy 100 up, 95 down; en route climb 110 (7-5). Approach about 90 (7-7). Crosswind 20 (3-3). Glide 105 (4-3). Emergency gear below 100 (3-11, 4-5).
+ Balance 2,650 87.3-93.0; 2,300 82.0-93.0; 1,800 80.0-93.0. +3.8, no spins (3-2). Baggage 200 (3-3). No loading arms found.
+ Climb 900 fpm, service ceiling 15,000, 75% at 6,600 ft 165 mph true, range 665 statute with no reserve (1-1). Fuel burn on the home page is worked out from these.
+ Span 32 ft 2.5, length 24 ft 7, height 8.0, area 170, stabilator 12 ft 10.5, tread 10.5; tires 5.00x5 and 6.00x6 four ply, 30 and 27 psi (1-3, 1-4).
+ Tanks 25 each, 24 usable, vent at rear OUTBOARD corner (2-9). Alternator 60 A, 12 V 25 Ah battery (2-11, 2-14). Suction 5.0 +/- .1 (2-14). Backup extender about 105 power off, 85 full power (2-3).
+ Pages: structure 2-1, engine 2-2, gear 2-3 to 2-7, controls 2-8, fuel 2-9, electrical 2-11 to 2-14, pitot-static 2-15, heat 2-18, cabin 2-20, stall horn 2-21, external power 2-23.
+Panel photo May 30, 2019: GT-50 clock, mph dial, flight director attitude dial, KFC 200, RMI, HSI, electric turn coordinator, nav 2 dial, KMA 24, EGT, two banks of three gauges. Air conditioning placarded INOP. White speed card: Vso 64, Vs1 71, Vx 85, Vref 90, Vy 95, Vg 105, Vlo 125, Vfe 125, Va 131, Vge 150 (Vx and Vy are the wheels-down ones).
+Exterior photo May 30, 2019: white, two navy stripes that turn up the fin, slanted navy number, black propeller blades, polished spinner, red beacon on the fin.
+Don't put the photos or weight sheet in this repository: the sheet has names and a signature.

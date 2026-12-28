@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 28, 2026','Added the Arrow N300KR, a 1976 Arrow II. It shares a guide with N82821, and has its own shape, paint, panel, radios, weights and handbook pages. Its speeds are in miles an hour, like its own dial, with knots beside them.'],
  ['December 28, 2026','Added the Archer N2380M. It shares a guide with the other three Archers, and has its own paint, panel, radios, weights and handbook pages.'],
  ['December 28, 2026','Added the Cessna 172N N9002E. It shares a guide with N3421E, with a switch between them, and has its own paint, panel, radios and weights.'],
  ['December 28, 2026','Cruise speed, range and fuel burn are now at 75% power instead of about 65%, on the home page and in the guides. The Archer II now uses its own handbook instead of the Archer III’s. Speeds for N4142Q, N484ER, N3421E and the 152s now allow for having no wheel fairings.'],
