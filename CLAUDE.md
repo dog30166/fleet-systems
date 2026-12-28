@@ -1,6 +1,6 @@
 # Fleet systems: read this first
 
-3D guides to how a flight school's training aircraft work, for students. Nineteen aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+3D guides to how a flight school's training aircraft work, for students. Twenty aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
 
 ## Where it is published
 1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
@@ -43,7 +43,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all nineteen aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/check.py` opens all twenty aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 
 ## Adding an aircraft
@@ -56,6 +56,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 
 ## Still to confirm with the real aircraft
 - **N8262S:** the school says 1981, the registry 1980 (the site uses 1981). The panel photo was small, so check the dials at the left edge and the switch order.
+- **N2380M:** whether a weight sheet newer than August 26, 2016 exists; the parts of the panel the left control wheel hides in the photo (key switch, S-TEC 50 autopilot box, a small dial at the far left, a round unit with a screen beside the tachometer, the left ends of both gauge strips); the seats' color was taken from the back seats; paint on the right side and under the tail. The school lists KX 155A radios, but their faces say KX 155.
 - **N2853Z:** what the red light, the lower round dial and the white knob on the left are; switch order; muffler layout. Cruise and climb numbers are read off handbook charts.
 - **N708ES:** order of the warning lights and switches (only OIL was readable); whether the round backup screen has its own battery; which bus feeds each new screen; where the ice fluid tank, pump and lines sit.
 - **N80968:** a placard calls for a different handbook at 2,440 lb, but the school's weight sheet uses 2,325.
