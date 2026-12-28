@@ -12,14 +12,14 @@ const jack=(id,par,P0,len)=>{const b=link(al(id+'.jack',0xd9a441),.085,par),r=li
 /* main legs: hinge under the wing, fold inward so the wheel lies in the wing next to the cabin */
 const mains=['L','R'].map(k=>{const u=A.unit('craft','gmain',null,k==='L'?A.root.craft:mir),PV=V(-4.92,-1.12,2.06),L=1.99,g=G(u,[PV.x,PV.y,PV.z]);cyl(.09,.09,.9,st('gmain.hinge',0x8d98a3),null,g,'z');strut('gmain',g,L);const w=wheel('gmain',g,[-.31,-L+.02,0],.71,.44);cyl(.06,.06,.4,st('gmain.wheel'),[-.15,-L+.02,0],g,'x');
  cyl(.34,.34,.04,st('gmain.brake',0xe08a4a),[-.04,-L+.02,0],g,'x',30);box(.14,.24,.2,al('gmain.brake',0x59636d),[-.04,-L+.3,-.12],g);
- const dr=box(.035,1.4,.95,M('gmain.door',0xe4dac0,.05,.3),[-.28,-.72,0],g);dr.rotation.z=-.03;
+ const dr=box(.035,1.4,.95,M('gmain.door',A.II?0xf5f6f7:0xe4dac0,.05,.3),[-.28,-.72,0],g);dr.rotation.z=-.03;
  const at1=V(0,0,0),J=jack('gmain',u,V(-2.35,-1.28,1.2),1.15),A0=V(-3.55,-1.32,2.06),B0=V(-4.92,-2.05,2.06),R=A0.distanceTo(B0),br=brace('gmain',u,A0,R*.5+.001,R*.5+.001,1,'z'),a=V(0,0,0),b=V(0,0,0);
  return p=>{const t=(1-p)*82*D;g.rotation.z=t;a.set(.45*Math.sin(t),-.45*Math.cos(t),0).add(PV);b.set(.93*Math.sin(t),-.93*Math.cos(t),0).add(PV);J(a);br(b,p>.995,(1-p)*1.82)}});
 A.root.craft.add(mir);
 /* nose leg: folds back and up under the engine. Two springs help push it down against the wind */
 const nose=(()=>{const u=A.unit('craft','gnose',null,A.root.craft),PV=V(0,-1.3,-5.8),L=1.92,g=G(u,[PV.x,PV.y,PV.z]);cyl(.09,.09,.95,st('gnose.hinge',0x8d98a3),null,g,'x');strut('gnose',g,L);const w=G(g,[0,-L+.02,0]);wheel('gnose',w,[0,0,.08],.6,.4);for(const e of [-1,1])rod([e*.23,.7,0],[e*.23,0,.08],.042,al('gnose.fork',0xaab3bd),w);box(.54,.1,.15,al('gnose.fork',0xaab3bd),[0,.7,0],w);
  const sg=G(g,[0,-.12,0]);box(.74,.05,.08,M('gnose.steer',0x9fd6ff,.6,.35),null,sg);const sr=[-1,1].map(e=>{const q=G(u,[PV.x,PV.y-.12,PV.z]);rod([e*.35,0,.05],[e*.42,.12,2.3],.02,M('gnose.steer',0x9fd6ff,.6,.35),q);return[e,q]});
- for(const e of [-1,1]){const q=G(u,[e*.32,-1.755,-4.62],[.15,0,0]);(A.noseDoors??=[]).push([e,q]);box(.32,.03,2.1,M('gnose.door',0xe4dac0,.05,.3),[-e*.16,0,0],q)}
+ for(const e of [-1,1]){const q=G(u,[e*.32,-1.755,-4.62],[.15,0,0]);(A.noseDoors??=[]).push([e,q]);box(.32,.03,2.1,M('gnose.door',A.II?0xf5f6f7:0xe4dac0,.05,.3),[-e*.16,0,0],q)}
  const sA=G(u,[-.22,-.98,-4.75]),sp=G(sA);A.spring(.075,1,11,.016,st('gnose.spring',0xffa14a),sp);
  const J=jack('gnose',u,V(.2,-.85,-4.15),.95),A0=V(0,-1.28,-4.55),B0=V(0,-2.12,-5.8),R=A0.distanceTo(B0),br=brace('gnose',u,A0,R*.5+.001,R*.5+.001,1,'x'),a=V(0,0,0),b=V(0,0,0);
  return(p,S,s)=>{const t=(1-p)*96*D;g.rotation.x=-t;w.rotation.y=sg.rotation.y=p>.99?-S.turn*4*D:0;for(const [e,q] of sr)q.position.z=PV.z-Math.sin(sg.rotation.y)*.35*e;a.set(0,-.45*Math.cos(t),.45*Math.sin(t)).add(PV);b.set(0,-.82*Math.cos(t),.82*Math.sin(t)).add(PV);J(a);br(b,p>.995);
@@ -36,7 +36,7 @@ const em=(()=>{const u=A.unit('craft','gemer',[-.2,-1.66,.55],A.root.craft);put(
  // the extender: air pressure on one side of a rubber disc, still air on the other
  const x=G(u,[-.62,.1,0]);for(const e of [-1,1])put(new T.SphereGeometry(.3,32,16,0,TAU,0,Math.PI*.42),M('gemer.ext',0x8fa3b5,.5,.4,{transparent:true,opacity:.42,side:T.DoubleSide}),[e*-.17,0,0],x).rotation.z=e*Math.PI/2;ring(.29,.025,M('gemer.ext',0xffa14a,.3,.4),x,'yz');const dm=G(x);cyl(.27,.27,.018,M('gemer.disc',0x22262b,.1,.7),null,dm,'x',36);cyl(.022,.022,.55,st('gemer.disc'),[.27,0,0],dm,'x');for(const e of [-1,1])cyl(.03,.03,.3,M('gemer.ext',e<0?A.col.pitot:A.col.stat,.3,.4),[e*.24,.2,0],x);
  // the mast that feels the airspeed, really on the left side of the body above the wing
- const ms=G(u,[-1.35,.62,0]);{const f=A.foil(.2);put(A.loft([0,1].map(k=>f.map(([q,h])=>[-k*.42,h*.3,(q-.4)*.3])),false),M('gemer.mast',0xe4dac0,.05,.3,{side:T.DoubleSide}),null,ms);cyl(.025,.025,.02,M('gemer.mast',0x111417,.1,.8),[-.3,0,-.13],ms,'z');box(.04,.5,.6,M('gemer.mast',0x9fb0c0,.3,.5,{transparent:true,opacity:.35}),[.02,0,0],ms)}
+ const ms=G(u,[-1.35,.62,0]);{const f=A.foil(.2);put(A.loft([0,1].map(k=>f.map(([q,h])=>[-k*.42,h*.3,(q-.4)*.3])),false),M('gemer.mast',A.II?0xf5f6f7:0xe4dac0,.05,.3,{side:T.DoubleSide}),null,ms);cyl(.025,.025,.02,M('gemer.mast',0x111417,.1,.8),[-.3,0,-.13],ms,'z');box(.04,.5,.6,M('gemer.mast',0x9fb0c0,.3,.5,{transparent:true,opacity:.35}),[.02,0,0],ms)}
  for(const [e,c] of [[-1,A.col.pitot],[1,A.col.stat]])rod([-1.33,.62,e*.05],[-.62+e*.24,.45,0],.02,M('gemer.ext',c,.3,.4),u);
  return{p,lv,dm}})();
 /* switches that tell the system where the legs are */

@@ -2,7 +2,7 @@
 {
 const {T,D,TAU}=A,cl=A.clamp,DS=T.DoubleSide;
 const h=(x,t)=>5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4),cam=x=>.035*4*x*(1-x)*.6;
-A.speedAt=a=>58*Math.sqrt(17/(cl(a,1,15)+2));
+A.speedAt=a=>(A.II?62:58)*Math.sqrt(17/(cl(a,1,15)+2));
 // how far the separated air has spread: inner panel, outer panel. Angles are typical, not from the handbook.
 A.stallIn=a=>A.sm(12.8,16.6,a);A.stallOut=(a,twist)=>twist?A.sm(16.2,20.2,a):A.sm(12.9,16.7,a);
 A.MAT={alum:[0x2f7fc4,'Aluminum'],steel:[0xf07a14,'Steel']};A.TWIST=3;
@@ -14,13 +14,13 @@ for(const s of [1,-1]){for(const z of [-1.0,1.5])tube([[s*A.sideAt(z,-1.5)*.95,-
  for(const f of [.13,.4,.77]){const w=wing(1.75),p=[s*1.75,w[1]+.03*w[3],w[2]+f*w[3]];ball(f===.4?.17:.12,am,p,cage);cyl(.05,.05,f===.4?.75:.5,am,p,cage)}}
 box(3.1,.08,6.6,M('fr.floor',0xc4ccd4,.6,.5),[0,-1.52,.4],cage);
 /* ---- air over the left wing: a colored skin and little tufts of yarn. Built on the right, then mirrored ---- */
-const tf=A.tuftG=G(R),N=70,F=[.02,.12,.25,.4,.55,.7,.85,1],top=[],xs=[];tf.scale.x=-1;for(let i=0;i<=N;i++)xs.push(1.9+(17.45-1.9)*i/N);
+const tf=A.tuftG=G(R),N=70,F=[.02,.12,.25,.4,.55,.7,.85,1],top=[],xs=[];tf.scale.x=-1;for(let i=0;i<=N;i++)xs.push(1.9+(A.tipX+.1-1.9)*i/N);
 const grid=xs.map(x=>{const [,y,z,c,t]=wing(x);return F.map(f=>[x,y+(cam(f)+h(f,t))*c+.022,z+f*c])}),geo=loft(grid,false),col=new Float32Array(xs.length*F.length*3);geo.setAttribute('color',new T.BufferAttribute(col,3));
 {const m=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.72,side:DS,toneMapped:false,depthWrite:false});m.userData.id='st.skin';put(geo,m,null,tf)}
-const tu=[];for(let x=2.2;x<17.3;x+=.62)for(const f of [.2,.42,.64,.86])tu.push([x+(f*10%2)*.12,f]);
+const tu=[];for(let x=2.2;x<A.tipX-.05;x+=.62)for(const f of [.2,.42,.64,.86])tu.push([x+(f*10%2)*.12,f]);
 const yarn=new T.InstancedMesh(new T.CylinderGeometry(.022,.034,.62,6).translate(0,.31,0),new T.MeshBasicMaterial({color:0xffffff}),tu.length);yarn.frustumCulled=false;yarn.raycast=()=>{};tf.add(yarn);tu.forEach((_,i)=>yarn.setColorAt(i,new T.Color(0x0d2747)));
 // two yellow lines show how the wing is twisted: each lies along the chord, and the outer one points lower
-const cuff=G(tf),tw=M('st.twist',0xffd83d,.1,.4);for(const [x,k] of [[2.6,0],[16.9,1]]){const [,y,z,c]=wing(x),g=G(cuff,[x,y+.1*c,z+.3*c]);const b=G(g,null,[k?-A.TWIST*2.2*D:0,0,0]);b.rotation.x=k?A.TWIST*2.2*D:0;box(.07,.07,c*1.9,tw,[0,.18,-.35*c],b);if(k)for(let i=0;i<9;i++)box(.04,.04,.18,M('st.twist',0xffffff,.1,.5),[0,.18,-.35*c-c*.95+i*c*.21],g)}
+const cuff=G(tf),tw=M('st.twist',0xffd83d,.1,.4);for(const [x,k] of [[2.6,0],[A.tipX-.45,1]]){const [,y,z,c]=wing(x),g=G(cuff,[x,y+.1*c,z+.3*c]);const b=G(g,null,[k?-A.TWIST*2.2*D:0,0,0]);b.rotation.x=k?A.TWIST*2.2*D:0;box(.07,.07,c*1.9,tw,[0,.18,-.35*c],b);if(k)for(let i=0;i<9;i++)box(.04,.04,.18,M('st.twist',0xffffff,.1,.5),[0,.18,-.35*c-c*.95+i*c*.21],g)}
 {const [,y,z,c]=wing(7.9);cyl(.13,.13,.04,M('st.horn',0x8d98a3,.7,.35),[7.9,y-.02*c,z-.0],tf,'z');box(.07,.04,.26,M('st.horn',0xe23b2e,.1,.4),[7.9,y-.02*c,z-.12],tf)}
 const o=new T.Object3D(),dir=new T.Vector3(),up=new T.Vector3(0,1,0),ca=new T.Color(),good=new T.Color(0x2fae62),bad=new T.Color(0xe23b2e),ink=new T.Color(0x0d2747),red=new T.Color(0xffffff);
 const gone=(x,f,a,cf)=>{const inn=A.stallIn(a),out=A.stallOut(a,cf);if(x<8.7){const e=(x-1.8)/6.9,k=cl(inn*2.3-e*1.15,0,1);return A.sm(1-k*1.1-.12,1-k*1.1+.12,f)*Math.min(1,k*6)}const e=(x-8.7)/9.2,k=cl(out*2-e*.8,0,1);return A.sm(1-k*1.1-.12,1-k*1.1+.12,f)*Math.min(1,k*6)};
