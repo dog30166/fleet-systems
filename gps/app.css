@@ -88,3 +88,11 @@ tr.hit td{background:light-dark(#ffe9ae,#5c4207)}tr.hit td:first-child{color:inh
 /* on a phone the lesson's step sits right under the unit, so it stays in sight while you press */
 #strip{display:none}@media(max-width:959px){.touring #strip{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:76px;background:#fff;color:#10202f}#strip p{flex:1;margin:0;font-weight:600;line-height:1.3}#strip button{flex:none;border-color:#1b4f8f;color:#1b4f8f}.won #strip{background:#c9f0d3}}
 .touring #tour{grid-template-columns:104px minmax(0,1fr) 104px}#tour button{white-space:nowrap}
+
+/* the six pack: left of the unit with room, as in a real panel, and under the buttons on a phone */
+#six{padding:6px 10px 14px;background:#0f2f58}#dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#dials button{padding:4px 2px;border-color:transparent;background:transparent;color:#fff;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:3px}#dials button:not([aria-pressed=true]):hover{background:#1b4f8f}#stage #dials button[aria-pressed=true]{background:#fff;color:#123a6c}
+#stage #dials canvas{position:static;width:100%;max-width:190px;aspect-ratio:1;cursor:pointer}#sixt{margin:8px 4px 0;min-height:3em;font-size:15px;line-height:1.4;color:#fff}
+@media(min-width:700px) and (max-width:959px){#dials{max-width:600px;margin:auto}#sixt{text-align:center}}
+@media(min-width:960px){#stage{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,39fr) minmax(0,61fr)}#view3{grid-area:1/2}#deck{grid-area:2/1/3/3}#six{grid-area:1/1;align-self:stretch;overflow-y:auto;background:none;padding:22px 0 10px 12px}#dials button:not([aria-pressed=true]):hover{background:#123a6c}#sixt{min-height:5.6em}}
+/* the list of lessons drops down from the side until the window is wide, to leave room for the dials */
+@media(min-width:1180px) and (max-width:1599px){body{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 380px}#top{grid-column:1/3}#stage,.touring #stage{grid-area:2/1/4/2}#toc{grid-area:2/2;display:block;border-right:0;border-bottom:1px solid var(--line)}#toct{display:block}#tocl{display:none}#toc.open #tocl{display:block;max-height:45vh;padding:0 max(16px,2vw) 14px}#side{grid-area:3/2}.touring #side{grid-area:2/2/4/3}}

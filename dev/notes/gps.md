@@ -18,6 +18,11 @@ DATA
 - Charts, valid December 24, 2026 to January 21, 2027 (aeronav.faa.gov/d-tpp/2613): KMSN ILS or LOC/DME 36 Amdt 2B (I-MSN 110.1, 005, TDZE 862, TCH 58, missed 2,700, hold DECAL), RNAV 36 Amdt 2E (LPV, hold AYECO at 3,000), KUNU RNAV 26 Amdt 1 (261, LNAV 1,320, hold PEBIY at 3,000). The text pulled from the charts was scrambled, so which fix does what was worked out from the positions: PACOV to CUKRA 6.0 (chart 13.6 and 7.6 DME), CUKRA to OZMIX 3.0 (7.6 and 4.6), OZMIX to ZIMIT 3.4, CORIR to DODGE 8.2 (chart 8.1). They fit. Step-down fixes ZIMIT and PARVE, and the other starting fixes, are left out.
 - The ILS minimum used, 1,062, is 200 ft above the touchdown zone, the same as the RNAV chart's LPV number.
 
+SIX PACK (`six.js`)
+- FAA Pilot's Handbook of Aeronautical Knowledge, chapter 8: https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf . 8-4 and 8-7 altimeter and 29.92; 8-8 vertical speed takes 6 to 9 seconds to settle; 8-9 true airspeed is higher than indicated, more so with height; 8-17 standard rate is 3 degrees a second; 8-19 bank marks.
+- The airplane holds 110 kt over the ground. Airspeed is that corrected for standard air. Bank is what 3 degrees a second needs at that speed, about 17 degrees. Nose angle is just the climb or descent angle, so a real airplane's nose would sit a little higher. Speed builds in a few seconds at takeoff, though the GPS shows 110 at once.
+- No colored speed ranges: the airplane isn't one of the fleet's, so it has no limits to show. The dial faces are general, not matched to one aircraft.
+
 SIMPLIFIED OR A GUESS: key spots and case size, colors, page looks, zoom steps, first letter K, hold turns to the right, one magnetic variation of 3 west (1 west on the Juneau approach, to match its chart), needle angle past the final fix, 110 kt and no wind.
 
 WHO HAS WHAT: 530W N4142Q, N6878C. 430W N2885G, N82821, N168SR, N78RC. Plain 430 N2159Q, N3421E. N484ER has a 400W, which has no radios. N8262S has no GPS.

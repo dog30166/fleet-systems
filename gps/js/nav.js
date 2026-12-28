@@ -12,9 +12,11 @@ N.leg=(a,b,p)=>{const d=N.dst(a,b);if(d<.05)return N.brg(p,b);const c=N.brg(a,b)
 G.clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 
 const CRUISE=110;
+// what the airspeed dial reads at a height, in standard air: lower than the true speed, because the air is thinner
+const ias=alt=>CRUISE*Math.sqrt((1-6.8756e-6*alt)**4.2559),near=(a,b,dt,s)=>a+(b-a)*(1-Math.exp(-dt/s));
 G.Sim=class{
  constructor(){this.put('KUNU')}
- put(where){const at=(p,alt,hdg)=>Object.assign(this,{lat:p.lat,lon:p.lon,alt,talt:alt,hdg:w(hdg),bug:w(hdg),gs:alt>1000?CRUISE:0,vs:0,follow:true,rate:1,hold:null,where});const {WP}=G;
+ put(where){const at=(p,alt,hdg)=>Object.assign(this,{lat:p.lat,lon:p.lon,alt,talt:alt,hdg:w(hdg),bug:w(hdg),gs:alt>1000?CRUISE:0,vs:0,follow:true,rate:1,hold:null,where,tr:0,bank:0,pitch:0,vsi:0,ias:alt>1000?ias(alt):0});const {WP}=G;
   if(where==='KUNU')at(WP.KUNU,934,262);
   else if(where==='air')at(N.off(WP.KUNU,190,6),3500,200);
   else if(where==='vect')at(N.off(WP.OZMIX,210,9.5),2500,32-3);
@@ -26,10 +28,13 @@ G.Sim=class{
   let want=this.bug;const s=this.follow&&u.steer();
   if(s){want=s.hold?this.holding(s,dt):w(s.crs+G.clamp(-s.xtk*(s.gain||40),-45,45));this.bug=want}else this.hold=null;
   let t=d180(want-this.hdg);if(this.hold&&this.hold.out&&Math.abs(t)>20&&t<0)t+=360;
-  this.hdg=w(this.hdg+G.clamp(t,-3*dt,3*dt));
+  // roll in and out of a standard rate turn, 3 degrees a second, over about 2 seconds
+  this.tr+=G.clamp(G.clamp(t*.6,-3,3)-this.tr,-1.5*dt,1.5*dt);this.hdg=w(this.hdg+this.tr*dt);
   Object.assign(this,N.off(this,this.hdg,this.gs*dt/3600));
   const f=this.follow&&u.fall();let to=this.talt,rate=600;if(f){if(f.gp!=null&&f.gp<=this.alt+40){to=Math.max(f.gp,f.da);rate=1100}else if(f.gp==null&&f.da){to=f.da;rate=700}this.talt=to}
-  const a=this.alt;this.alt+=G.clamp(to-a,-rate*dt/60,rate*dt/60);this.vs=(this.alt-a)/dt*60}
+  const a=this.alt;this.alt+=G.clamp(to-a,-rate*dt/60,rate*dt/60);this.vs=(this.alt-a)/dt*60;
+  // for the six pack: the bank this turn needs, the nose angle of this climb, a vertical speed dial that lags, and speed building after takeoff
+  this.bank=Math.atan(this.gs*1.6878*this.tr*D/32.174)/D;this.pitch=near(this.pitch,Math.atan(this.vs/(this.gs*101.27))/D,dt,.8);this.vsi=near(this.vsi,this.vs,dt,2.5);this.ias=near(this.ias,ias(this.alt),dt,3)}
  // a racetrack: turn right, fly away for a minute, turn back
  holding(s,dt){const h=this.hold??={out:true,t:0};h.t+=dt;if(h.out&&h.t>120)Object.assign(h,{out:false,t:0});if(!h.out&&h.t>20&&N.dst(this,s.to)<.4)Object.assign(h,{out:true,t:0});return h.out?w(s.crs+180):N.brg(this,s.to)}
 };

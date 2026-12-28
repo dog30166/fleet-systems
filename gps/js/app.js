@@ -40,6 +40,10 @@ fb.go=btn(fly,'Take off',()=>{sim.takeoff();live(true)});fb.fol=btn(fly,'Follow 
 const fp=(k,t,f)=>{const r=el('div',fly,{className:'pr'});for(const d of [-1,1]){const b=el('button',r,{type:'button',innerHTML:ARW[d<0?0:1]});b.setAttribute('aria-label',t+(d<0?' down or left':' up or right'));b.onclick=()=>{f(d);live(true)};if(d<0)fb[k]=el('span',r)}};
 fp('hdg','Heading',d=>{sim.follow=false;sim.hold=null;sim.bug=N.w(Math.round((sim.bug+3)/10)*10-3+d*10)});fp('alt','Altitude',d=>sim.talt=G.clamp(Math.round(sim.talt/500)*500+d*500,1500,10000));
 
+// ---- the six pack: tap a dial to read what it is for, tap it again to go back to what the airplane is doing
+let six=null;const dials=G.SIX.map(([k,nm,t,say])=>{const b=el('button',$('dials'),{type:'button'});b.setAttribute('aria-label',nm);const c=el('canvas',b);el('span',b,{textContent:t});b.onclick=()=>{six=six===k?null:k;dials.forEach(d=>d.b.setAttribute('aria-pressed',d.k===six));sixt()};b.setAttribute('aria-pressed',false);return {k,b,c,q:c.getContext('2d'),nm,say}});
+const sixt=()=>{const d=dials.find(d=>d.k===six),p=$('sixt'),t=d?d.nm+': '+d.say:G.flying(sim);if(p.textContent!==t)p.textContent=t};
+
 // ---- words at the side
 const TABS=[['use','Practice'],['keys','Keys and knobs'],['pages','Screen pages']];for(const [k,t] of TABS)btn($('tabs'),t,()=>go(k)).dataset.k=k;
 let routed=null;const go=h=>{if(location.hash.slice(1)!==h){routed=h;location.hash=h}route()};
@@ -57,7 +61,7 @@ const show=()=>{const s=S.lesson.steps[S.step];if(!queue.length)queue.push(...pl
 const redo=n=>{const L=S.lesson;begin(L.id);for(let i=0;i<n;i++){const s=L.steps[i];for(const t of plan(s[4])){let c=0;while(!one(t,s[3],true)&&c++<9000);}for(let c=0;c<9000&&!s[3](u,sim)&&!/\bW\b/.test(val(s[4]));c++){sim.step(.5,u);u.step(.5,.5);if(c>40)break}}sim.rate=1;S.step=n;draw()};
 G.lessonRun=id=>{const L=G.LESSONS.find(l=>l.id===id),bad=[];begin(id);L.steps.forEach((s,i)=>{if(s[3](u,sim))bad.push(i+1+' already done');for(const t of plan(s[4])){let c=0;while(!one(t,s[3],true)&&c++<9000);}if(!s[3](u,sim))bad.push(i+1+' not done: '+val(s[0]))});sim.rate=1;return bad};
 
-const toc=()=>{const p=$('tocl');p.textContent='';const add=(h,L)=>{el('h3',p,{textContent:h});const o=el('ol',p);for(const [t,hash,on,sm] of L){const b=btn(el('li',o),t,()=>{$('toc').classList.remove('open');$('toct').setAttribute('aria-expanded','false');go(hash)});if(sm)el('small',b,{textContent:sm});if(on)b.setAttribute('aria-current','page')}};
+const roomy=()=>innerWidth>=960;const toc=()=>{const p=$('tocl');p.textContent='';const add=(h,L)=>{el('h3',p,{textContent:h});const o=el('ol',p);for(const [t,hash,on,sm] of L){const b=btn(el('li',o),t,()=>{if(!roomy()){$('toc').classList.remove('open');$('toct').setAttribute('aria-expanded','false')}go(hash)});if(sm)el('small',b,{textContent:sm});if(on)b.setAttribute('aria-current','page')}};
  if(S.tab==='use')add('Lessons',G.LESSONS.map(l=>[l.t,'lesson-'+l.id,false]));
  else if(S.tab==='keys'){const k=(...a)=>a.filter(x=>x!=='VNAV'||model==='530').map(x=>[G.HELP[x][0],'keys-'+x,S.key===x]);add('Left side',k('CV','CF','VV','VF','L'));add('Right side',k('RNG','D','MENU','CLR','ENT','R'));add('Bottom row',k('CDI','OBS','MSG','FPL','VNAV','PROC'))}
  else for(const [g,L] of u.groups)add(g+' group',L.map(x=>[G.NAMES[x],'pages-'+x,S.page===x,G.STUB.includes(x)?'Not working here':'']));
@@ -76,13 +80,13 @@ const facts=()=>{const s=u.sol(),L=[],P=(t,c='')=>L.push([t,c]);if(u.pwr!=='on')
  P(u.src==='GPS'?'The course dial is following the GPS.':'The course dial is following the VLOC radio'+(u.vloc()?', tuned to '+u.vloc().id+'.':', but nothing is coming in on '+u.vl.a.toFixed(2)+'.'),u.src==='GPS'||u.vloc()?'':'b');
  if(!s)P('No route yet. Press direct-to or FPL to make one.','w');else{P(`Going to ${s.to.id}: ${s.dis.toFixed(1)} miles`+(s.ete?`, about ${Math.max(1,Math.round(s.ete/60))} min.`:'.'));const o=Math.abs(s.xtk);if(o>.1)P(`${o.toFixed(1)} miles ${s.xtk>0?'right':'left'} of course. Turn ${s.xtk>0?'left':'right'} to join it.`,'w');P({ENR:'ENR: the needle is at the edge when you’re 2 miles off course.',TERM:'TERM: near an airport, so the needle is at the edge at 1 mile.',LPV:'LPV: a GPS approach with a glidepath.',LNAV:u.apr?.p.ils?'On the final part of the ILS.':'LNAV: a GPS approach with no glidepath. Step down to the minimum altitude.',MAPR:'MAPR: flying the missed approach.'}[s.mode])}
  if(u.susp)P(u.missed?'SUSP: it’s staying on this fix while you hold.':'SUSP: it has stopped at this waypoint. Climb, then press OBS to go on to the missed approach.','w');if(u.obs)P('OBS is on. It won’t move to the next waypoint until you press OBS again.','w');if(u.ed)P('Spelling a name. ENT accepts it and CLR cancels.','w');else if(u.cur&&!u.over)P('The cursor is on. Push the small right knob to turn it off.','w');if(u.msgs.some(m=>!m.seen))P('There’s a message. Press MSG.','w');return L};
-let sig='';const live=force=>{const F=u?facts():[],k=JSON.stringify(F);if(k!==sig){sig=k;const n=$('now');n.textContent='';for(const [t,c] of F)el('li',n,{textContent:t,className:c})}
+let sig='';const live=force=>{sixt();const F=u?facts():[],k=JSON.stringify(F);if(k!==sig){sig=k;const n=$('now');n.textContent='';for(const [t,c] of F)el('li',n,{textContent:t,className:c})}
  for(const r of [1,5,20])fb['r'+r].setAttribute('aria-pressed',sim.rate===r);fb.go.hidden=!!sim.gs;fb.fol.hidden=!sim.gs;fb.fol.setAttribute('aria-pressed',sim.follow);fb.hdg.textContent='Heading '+G.deg(sim.follow?sim.hdg+3:sim.bug+3);fb.alt.textContent=Math.round(sim.alt/10)*10+' ft'+(Math.abs(sim.alt-sim.talt)>60?' → '+sim.talt.toFixed(0):'');
  const cs=$('crs').querySelector('span');cs.textContent='Course '+G.deg(u.crs)};
 const lit=()=>{const L=S.lesson;if(L)return S.step<L.steps.length&&!S.won?L.steps[S.step][2]:[];if(S.tab!=='keys'||!S.key)return [];return {L:['LB','LS'],R:['RB','RS'],RNG:['RU','RD']}[S.key]||[S.key]};
 
 // ---- every frame
-let last=performance.now(),acc=0,lv=0,qt=0,lk='';const dial=$('dial'),dq=dial.getContext('2d');
+let last=performance.now(),acc=0,six1=0,lv=0,qt=0,lk='';const dial=$('dial'),dq=dial.getContext('2d');
 const frame=now=>{requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(G.asleep||document.hidden)return;
  let left=dt*sim.rate;while(left>0){const s=Math.min(.5,left);sim.step(s,u);u.step(s,s/sim.rate);left-=s}
  if(queue.length&&(qt-=dt)<=0){qt=.13;const s=S.lesson?.steps[S.step];if(!s)queue.length=0;else if(one(queue[0],s[3]))queue.shift()}
@@ -90,9 +94,11 @@ const frame=now=>{requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1
   if((S.won-=dt)>0)return paint(now,dt);S.won=0;S.step+=S.ahead;document.body.classList.remove('won');draw()}}else document.body.classList.remove('won');
  paint(now,dt)};
 const paint=(now,dt)=>{const g=lit(),key=g.join();box.glow(g.map(k=>k==='CRS'?'':k),now/1000);if(key!==lk){lk=key;document.querySelectorAll('#deck [data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('lit',g.includes(k)||(k==='PWR'&&g.includes('CV')))})}
- if((acc+=dt)>.07){acc=0;G.draw(box.q,u);box.tex.needsUpdate=true;const w=Math.round(dial.clientWidth*Math.min(devicePixelRatio,2));if(w&&dial.width!==w)dial.width=dial.height=w;if(w)G.dial(dq,w,u)}if((lv+=dt)>.35){lv=0;live()}
+ if((acc+=dt)>.07){acc=0;G.draw(box.q,u);box.tex.needsUpdate=true;const w=Math.round(dial.clientWidth*Math.min(devicePixelRatio,2));if(w&&dial.width!==w)dial.width=dial.height=w;if(w)G.dial(dq,w,u)}
+ if(six1+=dt,six1>.04){six1=0;for(const d of dials){const w=Math.round(d.c.clientWidth*Math.min(devicePixelRatio,2));if(!w)continue;if(d.c.width!==w)d.c.width=d.c.height=w;G.six(d.k,d.q,w,sim)}}
+ if((lv+=dt)>.35){lv=0;live()}
  box.pose(dt);box.group.rotation.set(rot.x,rot.y,0);R.render(scene,cam)};
 $('toct').onclick=()=>$('toct').setAttribute('aria-expanded',$('toc').classList.toggle('open'));
-pick(model);sim.put('air');new ResizeObserver(fit).observe(view);addEventListener('hashchange',()=>{const h=location.hash.slice(1),same=h===routed;routed=null;if(!same)route()});if(!location.hash||location.hash==='#plane')history.replaceState(null,'','#use');route();requestAnimationFrame(frame)};
+if(roomy()){$('toc').classList.add('open');$('toct').setAttribute('aria-expanded',true)}pick(model);sim.put('air');new ResizeObserver(fit).observe(view);addEventListener('hashchange',()=>{const h=location.hash.slice(1),same=h===routed;routed=null;if(!same)route()});if(!location.hash||location.hash==='#plane')history.replaceState(null,'','#use');route();requestAnimationFrame(frame)};
 if(!T)fail('The 3D library could not be loaded. Check the connection and reload the page.');else start();
 }
