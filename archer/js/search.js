@@ -17,7 +17,7 @@ let IX=null,forTail='',vocab=null;
 const chapterOf=u=>{for(const t of A.TABS)for(const g of t.groups)for(const c of g[1])if(c.endsWith('/'+u))return[c.split('/')[0],t];const y=Object.keys(A.SYS).find(k=>A.SYS[k].units.includes(u));return[y,A.TABS.find(t=>t.home[0]===y)||A.TABS[0]]};
 const titleOf=(y,u)=>(u==='p_gear'?0:A.CHNAME[y+'/'+(u||'')])||(u?A.UNITS[u].name:A.SYS[y].name);
 const flat=m=>(m||[]).map(r=>r[1]).join(' ');
-const build=()=>{const L=[],K=A.tail,OT=A.KEYS3.filter(k=>k!==K),add=e=>{e.T=words(e.title);e.k=words(e.keys||'');e.X=words(e.text||'');L.push(e)};
+const build=()=>{const L=[],K=A.tail,OT=A.KEYS.filter(k=>k!==K),add=e=>{e.T=words(e.title);e.k=words(e.keys||'');e.X=words(e.text||'');L.push(e)};
  for(const t of A.TABS)add({kind:'tab',title:t.name,where:'Tab',keys:'',text:[t.sub,t.lead,flat(t.more)].filter(Boolean).join('. '),tab:t});
  for(const u in A.UNITS){const U=A.UNITS[u],[y,t]=chapterOf(u);if(!y)continue;const title=titleOf(y,u),page={sys:y,unit:u,tab:t};
   add({...page,kind:'page',title,where:t.name,only:U.only,text:U.text+' '+flat(A.MORE[u]),show:U.text,keys:(KEY[u]||'')+' '+U.name});
@@ -31,9 +31,9 @@ const build=()=>{const L=[],K=A.tail,OT=A.KEYS3.filter(k=>k!==K),add=e=>{e.T=wor
  for(const [a,b,s,sec,name,keys] of A.limitsIndex?.()||[]){seen.add(b+'|'+a.split(/[ ,]/).slice(0,2).join(' '));add({lim:sec,limRow:name,where:'V speeds and limits',kind:'num',title:a,value:b,src:s,text:b,keys:keys+' '+ALSO.filter(([x])=>x.test(a)).map(x=>x[1]).join(' ')})}
  for(const k of ['p_seat','p_stall','p_flap','p_gear','asi'])for(const r of A.NUM[k]||[])num(r,at(k));for(const r of A.SPECS)num(r,home);for(const r of A.EXTRA)num(r,home);
  for(const k in A.NUM){const page=A.UNITS[k]?at(k):A.SYS[k]?{sys:k,unit:null,tab:A.tabOf(k,null),where:titleOf(k)}:null;if(page)for(const r of A.NUM[k])num(r,page)}
- for(const [a,...v] of A.COMPARE)add({...home,where:'Your three aircraft',kind:'both',title:a,v,text:v.join(' '),keys:'n2885g n8262s n4142q compare difference'+(/weight|load|fuel/i.test(a)?' weight balance wb':'')});
+ for(const [a,...v] of A.COMPARE)add({...home,where:'Your four aircraft',kind:'both',title:a,v,text:v.join(' '),keys:'n2380m n2885g n8262s n4142q compare difference'+(/weight|load|fuel/i.test(a)?' weight balance wb':'')});
  for(const k in A.TOURS){const t=A.TOUR_FOR[K]?.[k]||A.TOURS[k];add({kind:'tour',tour:k,title:t.name,where:'Step-by-step tour',keys:({carb:'carburetor ice icing carb heat',gyro:'vacuum heading attitude',pitot:'static airspeed altimeter',lever:'throttle prop mixture power leaning',elec:'alternator battery failure',fuel:'pump selector',frame:'stall flaps structure'})[k]||'',text:t.steps.map(s=>s[2]+'. '+s[3]).join(' ')})}
- for(const k of A.KEYS3)add({kind:'ac',ac:k,title:(k===K?'You’re on ':'Switch to ')+A.AC[k].reg,keys:A.AC[k].type,where:'Changes the whole site to this aircraft'});
+ for(const k of A.KEYS)add({kind:'ac',ac:k,title:(k===K?'You’re on ':'Switch to ')+A.AC[k].reg,keys:A.AC[k].type,where:'Changes the whole site to this aircraft'});
  vocab=new Map;for(const e of L)for(const w of [...e.T,...e.k,...e.X])if(w.length>3)vocab.set(w,(vocab.get(w)||0)+1);IX=L;forTail=K};
 // how well one word matches a list of words
 const hit=(w,L,full,pre,sub)=>{let b=0;for(const x of L){if(x===w)return full;if(x.startsWith(w))b=Math.max(b,pre);else if(w.length>2&&x.includes(w))b=Math.max(b,sub)}return b};
@@ -62,7 +62,7 @@ A.buildSearch=({nav,startTour,goTab,leaveTour})=>{const $=i=>document.getElement
   if(e.kind==='num'||e.kind==='both')flash(e);else if(innerWidth<960)$('stage').scrollIntoView({block:'start'})};
  const draw=()=>{const q=I.value.trim();if(q===last&&L.children.length)return;last=q;L.textContent='';M.textContent='';$('fe').hidden=!!q;if(!q){res=[];return pick(-1)}
   const r=A.search(q);res=r.list;res.forEach((e,i)=>{const li=document.createElement('li'),h=document.createElement('b'),m=document.createElement('small');li.id='fr'+i;li.setAttribute('role','option');mark(h,e.title,r.Q);li.append(h);
-   if(e.kind==='num'){const v=document.createElement('span');v.className='val';v.textContent=e.value;li.append(v)}else if(e.kind==='both'){const v=document.createElement('p');for(const [k,x] of A.KEYS3.map((k,i)=>[A.AC[k].reg,e.v[i]])){const s=document.createElement('span');s.textContent=k+': '+x;v.append(s)}v.className='pair';li.append(v)}else{const s=document.createElement('p');mark(s,snip(e,r.Q),r.Q);if(s.textContent)li.append(s)}
+   if(e.kind==='num'){const v=document.createElement('span');v.className='val';v.textContent=e.value;li.append(v)}else if(e.kind==='both'){const v=document.createElement('p');for(const [k,x] of A.KEYS.map((k,i)=>[A.AC[k].reg,e.v[i]])){const s=document.createElement('span');s.textContent=k+': '+x;v.append(s)}v.className='pair';li.append(v)}else{const s=document.createElement('p');mark(s,snip(e,r.Q),r.Q);if(s.textContent)li.append(s)}
    m.textContent=[e.kind==='part'?'Part of '+e.where:e.where,e.kind==='num'&&/^(\d|iii)/.test(e.src||'')?'handbook page '+e.src:'',e.src==='w'?A.AC[A.tail].reg+'’s own weight sheet':'',e.only?'only on '+[].concat(e.only).map(k=>A.AC[k].reg).join(' and '):''].filter(Boolean).join(', ');li.append(m);li.onclick=()=>open(e);li.onpointermove=()=>{if(cur!==i)pickQuiet(i)};L.append(li)});
   M.textContent=!res.length?`Nothing found for “${q}”. Try a shorter word or another name for it.`:r.fixed?`Nothing for “${q}”, so here’s “${r.fixed}”.`:r.some?'Nothing has all of those words. These have some of them.':res.length===1?'1 result':res.length+(res.length>=40?'+':'')+' results';L.scrollTop=0;pick(res.length?0:-1)};
  const pickQuiet=i=>{cur=i;[...L.children].forEach((li,j)=>li.setAttribute('aria-selected',j===i));I.setAttribute('aria-activedescendant','fr'+i)};
