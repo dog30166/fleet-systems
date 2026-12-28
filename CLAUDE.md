@@ -1,6 +1,6 @@
 # Fleet systems: read this first
 
-3D guides to how a flight school's training aircraft work, for students. Twenty aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+3D guides to how a flight school's training aircraft work, for students. Twenty-one aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
 
 ## Where it is published
 1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
@@ -36,6 +36,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
   - `engine.js`, `lever.js` (propeller or throttle parts), `fuelelec.js`, `instruments.js`, and `gear.js`, `heat.js`, `ice.js` where fitted
   - `efis.js`, `efisunit.js` glass screens, the same in the Archer, Dakota and SR22
   - `data.js` every page's words and numbers, `guide.js` tabs and chapters, `tour.js` tours, `search.js`, `yours.js` what differs per tail number
+  - `arrow2.js` (Arrow only): every word, number and handbook page that differs for N300KR, an Arrow II. `data.js`, `tour.js` and `guide.js` are written for N82821, an Arrow IV, and this swaps them out. The two have different wings and tails, so `A.II` picks the shape in the drawing files, and changing tail number reloads the page.
   - `app.js` the page itself: camera, controls and flight simulation
 - `gps/`: the GPS trainer, a working GNS 430W and 530W. It opens from the home page like an aircraft (`#gns530`, `#gns430`; the `GPS` and `UNITS` lines in `index.html`), but it isn't in `fleet.js` or `limits.js`. In its `js/`: `data.js` airports, beacons and approaches, `nav.js` math and the small airplane, `unit.js` what every key does, `screen.js` draws the screen, `six.js` the six round flight instruments, `box.js` the 3D case, `lessons.js` lessons, free play challenges and page descriptions, `app.js` the page. Facts and sources are in `dev/notes/gps.md`. After changing `nav.js`, `unit.js` or `lessons.js`, run `python3 dev/test/gps.py`, which plays every lesson and challenge on both units. Its frequencies and approaches go out of date: the ones there are from December 24, 2026. `plates/` holds the FAA's plates for the three approaches, good until January 21, 2027. To renew them, follow `dev/notes/gps.md`.
 - 3D uses three.js r147, kept in `lib/three/` with its MIT license (`LICENSE.txt`) and shared by all ten guides and the GPS trainer. The files are unchanged copies from the npm package `three@0.147.0`; don't edit them, and keep the license with them. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
@@ -43,7 +44,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all twenty aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/check.py` opens all twenty-one aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 
 ## Adding an aircraft
@@ -61,6 +62,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N708ES:** order of the warning lights and switches (only OIL was readable); whether the round backup screen has its own battery; which bus feeds each new screen; where the ice fluid tank, pump and lines sit.
 - **N80968:** a placard calls for a different handbook at 2,440 lb, but the school's weight sheet uses 2,325.
 - **N2159Q:** the standby vacuum type is worked out from its label.
+- **N300KR:** what the label under the gear lever that ends in REMOVED says (it may be the backup gear extender); whether a weight sheet newer than May 3, 2019 exists; whether the DME and radar altimeter on the school's list are still fitted and where; which air conditioning parts are still aboard; where the battery, gear pump and tail light sit; whether it has an alternate static valve or outside power plug; which Hartzell propeller; seat color; the parts of the panel the control wheels hide in the photo (third switch, cabin heat levers).
 - **N82821:** whether the backup gear extender is active or disabled. Its serial number comes under handbook VB-1130, but the pages used are from VB-930 (1979 Arrows), because no copy of VB-1130 has been found. The owner agreed on December 24, 2026 to use VB-930 for now. Recheck the guide when one is, including the tachometer colors.
 - **N3421E:** whether a weight sheet newer than February 17, 2021 exists; the parts of the panel the control wheels hide in the photo (primer, master, ignition, avionics switch, ammeter, low voltage light, flap switch, cabin heat); whether the propeller is the original kind; whether it has a full-flow oil filter or an outside power plug; which unit sends ADS-B Out; whether it still flies without wheel fairings.
 - **N9002E:** the STOL kit's brand and whether its supplement changes any speeds, flaps or weights (the site uses standard 172N numbers with a warning); which O-320 version (the owner confirmed an O-320 and 40 gallons on December 28, 2026); whether a weight sheet newer than May 22, 2019 exists and whether the camera is fitted; propeller; oil filter; whether the round dial behind the left control wheel is a clock; whether an autopilot is fitted (a breaker names one); seat color.

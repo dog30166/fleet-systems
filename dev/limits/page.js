@@ -91,7 +91,7 @@ const strip=(G,now)=>{const pos=v=>(Math.max(G.lo,Math.min(G.hi,v))-G.lo)/(G.hi-
 const banked=T=>{const g=sv('g',{}),c='#f4f7fa',e='#123a6c',hi=T.look==='high';
  const wing=hi?'M40 88L200 80L360 88L360 93L200 90L40 93Z':'M40 96L200 114L360 96L360 101L200 122L40 101Z';
  if(hi)g.append(sv('path',{d:'M118 90L184 116M282 90L216 116',stroke:c,'stroke-width':3}));
- g.append(sv('path',{d:wing,fill:c}),sv('ellipse',{cx:200,cy:103,rx:22,ry:23,fill:c,stroke:e,'stroke-width':1.5}),sv('path',{d:'M200 34L203 92H197Z',fill:c}),sv('path',{d:T.name.includes('Arrow')?'M158 31H242V35H158Z':T.look==='twin'||/Archer|Warrior/.test(T.name)?'M146 84H254V88H146Z':'M150 86H250V90H150Z',fill:c,stroke:e,'stroke-width':.8}));
+ g.append(sv('path',{d:wing,fill:c}),sv('ellipse',{cx:200,cy:103,rx:22,ry:23,fill:c,stroke:e,'stroke-width':1.5}),sv('path',{d:'M200 34L203 92H197Z',fill:c}),sv('path',{d:T.name.includes('Arrow IV')?'M158 31H242V35H158Z':T.look==='twin'||/Archer|Warrior|Arrow/.test(T.name)?'M146 84H254V88H146Z':'M150 86H250V90H150Z',fill:c,stroke:e,'stroke-width':.8}));
  for(const x of [126,274])if(T.look==='twin')g.append(sv('ellipse',{cx:x,cy:105,rx:11,ry:10,fill:c,stroke:e,'stroke-width':1.5}));
  if(!T.gear)for(const x of [152,248])g.append(sv('path',{d:hi?`M${x<200?184:216} 120L${x} 140`:`M${x} 112V136`,stroke:c,'stroke-width':3.5}),sv('rect',{x:x-3.5,y:134,width:7,height:15,rx:3,fill:e}));
  const s=sv('svg',{viewBox:'0 0 400 210',class:'pic',style:'border-radius:8px;max-width:none',role:'img','aria-label':'The plane from behind, banked to match the slider'},sv('rect',{width:400,height:210,fill:'#5b9bd8'}),sv('rect',{y:128,width:400,height:82,fill:'#6f8f5a'}),sv('g',{transform:'translate(0 0)'},g));return{el:s,set:b=>g.setAttribute('transform',`rotate(${b} 200 105)`)}};
@@ -109,7 +109,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
  const sec=(i,t,p,...k)=>{const s=h('section',{id:'lim-'+i},h('h2',{},t),p?h('p',{},p):null,...k);w.append(s);return s};
  // V speeds
  {const D=dial(T),ul=h('ul',{className:'say','aria-live':'polite'}),tr={};let own=null,busy=false;
-  const sl=slide('Airspeed',T.scale[0],T.red[0]+7,1,T.start,v=>v+' knots',v=>{if(!busy)own=null;const r=own&&row(T,own);D.set(v,r?first(r[4]):null);say(ul,talk(T,v));for(const k in tr)tr[k].classList.toggle('cur',k===own)});
+  const sl=slide('Airspeed',T.scale[0],T.red[0]+7,1,T.start,v=>v+' knots'+(T.mph?`, ${Math.round(v*1.15078)} mph on the dial`:''),v=>{if(!busy)own=null;const r=own&&row(T,own);D.set(v,r?first(r[4]):null);say(ul,talk(T,v));for(const k in tr)tr[k].classList.toggle('cur',k===own)});
   const pick=r=>{if(r[0]==='xw')return;own=r[0];busy=true;sl.set(first(r[4]));busy=false;tr[r[0]].cells[2].querySelector('.q')?.click()};
   const val=r=>{const c=h('td',{}),show=()=>{c.textContent='';c.append(kt(r[4]),...(r[6]||[]).map(t=>h('small',{},t)))};if(quiz){c.append(h('button',{className:'q',textContent:'Show',onclick:e=>{e.stopPropagation();show();if(own!==r[0]&&r[0]!=='xw')pick(r)}}))}else show();return c};
   const tabs=h('div',{className:'tab'}),fill=()=>{tabs.textContent='';tabs.append(h('div',{className:'bar'},h('button',{textContent:quiz?'Show all the numbers':'Quiz me: hide the numbers',onclick:()=>{quiz=!quiz;own=null;fill();sl.run()}}),h('p',{},quiz?'Say the number, then tap Show.':'Tap a row to see it on the dial. The last column is the handbook page.')));
@@ -135,7 +135,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
 const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 
 /* ---------------- as a tab in a plane's own site ---------------- */
-const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968'],arrow:['N82821'],archer:['N2380M','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC'],sr22:['N708ES']},HERE=KEYS[here]||[];
+const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968'],arrow:['N300KR','N82821'],archer:['N2380M','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC'],sr22:['N708ES']},HERE=KEYS[here]||[];
 if(HERE.length){
  const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
  document.head.append(h('style',{textContent:TABCSS}));

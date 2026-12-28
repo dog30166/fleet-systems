@@ -271,6 +271,48 @@ arrow:{cr:[5.4,142,77,11.6], // hours, true airspeed, gallons, gallons an hour: 
  o:[['Ice','Not approved for icing','2-6'],['Kinds of flying','Day and night, visual and instrument, if equipped','2-6'],['Usable fuel','72 of 77 gal, 36 a side','2-6'],['Fuel you can’t use','2.5 gal each side','2-6'],['Fuel','100 or 100LL','1-4, 7-12'],['If it still has the backup gear extender','The wheels can drop by themselves below about 95 knots with the power off, or 75 at full power','7-6']],
  c:{bag:'200 lb',cg:'90.0 to 93.0 in',rpm:'2,700 for 5 minutes, then 2,650',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g',fuel:'72 gal',ice:'Not approved'}},
 
+arrow2:{cr:[3.3,143,50,11.9], // hours, true airspeed, gallons, gallons an hour: 75% best power at 6,600 ft: 165 mph and a range of 665 statute miles on 48 gallons with no reserve (1-1). Fuel burn and the 45-minute reserve are worked out from those
+ name:'Piper Arrow II',book:'Arrow II handbook, report VB-560',scale:[40,220],look:'low',mph:1,
+ white:[56,109],green:[62,148],yellow:[148,186],red:[186],blue:[],
+ flaps:[[109,'Any flap setting is fine.']],gear:[109,130],va:114,start:91,
+ v:[
+  ['Never go past these',[
+   ['vne','Vne','Never exceed','The red line. Not in any condition.',186,'3-2',['214 mph']],
+   ['vno','Vno','Top of normal cruising','Top of the green arc. Go faster only in smooth air, with care.',148,'3-2',['170 mph']],
+   ['va','Va','Maneuvering','Above this, full or sudden control movement can overstress it. Slow to this in rough air.',114,'3-2',['131 mph']],
+   ['vfe','Vfe','Flaps down','Any flap setting. Top of the white arc.',109,'3-2',['125 mph']],
+   ['vle','Vle','Gear down and locked','Fastest you can fly with the wheels hanging out.',130,'3-2',['150 mph']],
+   ['vlo','Vlo','Gear going down','Slow to this before you lower the wheels.',130,'3-2',['150 mph']],
+   ['vlor','Vlo','Gear going up','Bring the wheels up before you pass this.',109,'3-2',['125 mph']],
+   ['emg','','Emergency gear lever','If the wheels won’t lock, slow to this before you use the lever between the seats.',87,'3-11, 4-5',['100 mph']]]],
+  ['Stalls',[
+   ['vs1','Vs1','Stall, wheels and flaps up','Bottom of the green arc.',62,'3-13',['71 mph']],
+   ['vs0','Vso','Stall, wheels and flaps down','Bottom of the white arc.',56,'3-13',['64 mph']]]],
+  ['Takeoff and climb',[
+   ['vr','Vr','Lift the nose','Normal takeoff.',[52,61],'7-4',['60 to 70 mph']],
+   ['sf','','Short field, flaps 25°','Then climb at 74 until you’re over the trees, and 87 with the wheels up.',[52,56],'7-5',['60 to 65 mph','then 85 and 100 mph']],
+   ['vx','Vx','Best climb angle, wheels up','74 with the wheels down.',83,'7-5',['96 mph','85 mph wheels down']],
+   ['vy','Vy','Best climb rate, wheels up','83 with the wheels down.',87,'7-5',['100 mph','95 mph wheels down']],
+   ['cc','','Climb on the way','Better view and cooling.',96,'7-5',['110 mph']]]],
+  ['Approach and landing',[
+   ['ref','Vref','Final approach','The handbook says about this.',78,'7-7',['90 mph']],
+   ['xw','','Crosswind shown in testing','What it was tested in, not a limit.',17,'3-3',['20 mph']]]],
+  ['If the engine quits',[
+   ['vg','Vg','Best glide','Wheels and flaps up. Goes the farthest: about 1.6 miles for every 1,000 feet.',91,'4-3',['105 mph']]]]],
+ w:{max:2650,fwd:[[1800,80],[2300,82],[2650,87.3]],aft:[[1800,93],[2650,93]],cg:'3-2',datum:'78.4 in ahead of the wing’s front edge',va:[[2650,114]],
+  rows:[['Max takeoff and landing','2,650 lb','3-2'],['Baggage','200 lb','3-3'],['Balance point at 2,650 lb','87.3 to 93.0 in','3-2'],['Balance point at 2,300 lb','82.0 to 93.0 in','3-2'],['Balance point at 1,800 lb','80.0 to 93.0 in','3-2']]},
+ e:[
+  {n:'Engine rpm',lo:0,hi:3000,g:[[500,2000],[2350,2700]],r:[2000,2350,2700],t:'Normal up to 2,700. The tachometer has a red band from 2,000 to 2,350. Red line 2,700.',s:'3-1'},
+  {n:'Oil temperature',u:'°F',lo:50,hi:260,g:[[75,245]],r:[245],t:'Normal 75 to 245. Red line 245.',s:'3-1'},
+  {n:'Oil pressure',u:'psi',lo:0,hi:110,g:[[60,90]],y:[[25,60]],r:[25,90],t:'Normal 60 to 90, 25 to 60 at idle. Red lines 25 and 90.',s:'3-1'},
+  {n:'Fuel pressure',u:'psi',lo:0,hi:50,g:[[14,45]],r:[14,45],t:'Normal 14 to 45. Red lines at both ends.',s:'3-1'},
+  {n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.9,5.1]],r:[],t:'4.9 to 5.1 at 2,000 rpm.',s:'2-14'}],
+ en:[['Don’t hold','1,950 to 2,350 rpm below 15 in of manifold pressure. That’s the placard by N300KR’s tachometer. The handbook’s red band starts at 2,000.','Placard, 3-1'],['Magneto check at 2,000 rpm','No more than a 175 rpm drop, and 50 between the two','7-3']],
+ g:{up:[null,3.8],s:'3-2',vs:62},
+ l:[['Most load','3.8 g','3-2'],['Aerobatics and spins','Not allowed','3-2']],
+ o:[['Ice','Not approved for icing','3-3'],['Kinds of flying','Day and night, visual and instrument, if equipped','3-3'],['Usable fuel','48 of 50 gal, 24 a side','2-9'],['Fuel you can’t use','1 gal each side','2-9'],['If it still has the backup gear extender','The wheels can drop by themselves below about 91 knots (105 mph) with the power off, or 74 (85 mph) at full power','2-3, 2-4']],
+ c:{bag:'200 lb',cg:'87.3 to 93.0 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 90 psi',g:'3.8 g',fuel:'48 gal',ice:'Not approved'}},
+
 dakota:{cr:[4.5,138,77,13.6], // hours, true airspeed, gallons, gallons an hour: 75% best power, speed chart 5-22. 72 usable at 13.6 gph, less 45 minutes. Worked out
  name:'Piper Dakota',book:'Dakota handbook, report VB-910',scale:[40,200],look:'low',
  white:[56,102],green:[65,137],yellow:[137,173],red:[173],blue:[],
@@ -512,6 +554,7 @@ const LIMIT_AC={
  N2159Q:{reg:'N2159Q',t:'warrior',own:[['N2159Q, empty','1,503 lb'],['N2159Q, useful load','822 lb']],when:'August 2018'},
  N80968:{reg:'N80968',t:'warrior',own:[['N80968, empty','1,445 lb'],['N80968, useful load','880 lb']],when:'June 2019'},
  N82821:{reg:'N82821',t:'arrow',own:[['N82821, empty','1,826 lb'],['N82821, useful load','924 lb']],when:'June 2020',note:'The page numbers come from the 1979 Arrow handbook, VB-930. N82821 comes under a later one, VB-1130, so check them against it. The FAA data sheet shows the same airspeed, maximum weight and balance limits for both. The engine speed limits here are from that sheet.'},
+ N300KR:{reg:'N300KR',t:'arrow2',own:[['N300KR, empty','1,806 lb'],['N300KR, useful load','844 lb'],['Left after full fuel, 288 lb','556 lb']],when:'May 2019',note:'N300KR’s airspeed dial, placards and handbook are in miles an hour. This page shows knots, like the other aircraft here, with the number on its dial underneath.'},
  N2853Z:{reg:'N2853Z',t:'dakota',own:[['N2853Z, empty','1,798 lb'],['N2853Z, useful load','1,214 lb']],when:'May 2019'},
  N2380M:{reg:'N2380M',t:'archer2b',own:[['N2380M, empty','1,564 lb'],['N2380M, useful load','986 lb']],when:'August 2016',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check the one in the aircraft.'},
  G:{reg:'N2885G',t:'archer2',own:[['N2885G, empty','1,567 lb'],['N2885G, useful load','991 lb']],when:'January 2024'},
