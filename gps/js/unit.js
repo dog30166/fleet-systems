@@ -175,7 +175,7 @@ G.Unit=class{
    if(this.page==='map'){this.clr=(this.clr+1)%4;return}if(this.cur&&!['dto','proc','load','obs'].includes(this.over)){this.uncur();return}if(this.over){this.over=this.over==='load'?'proc':null;const p=this.over;this.uncur();if(p)this.show(p)}return}
   if(k==='RB'){if(this.ed){this.ed.pos=G.clamp(this.ed.pos+n,0,4);return}
    if(this.cur){this.ci=G.clamp(this.ci+n,0,this.fields().length-1);this.note='';if(this.over==='obs')F.turn(n*10);return}
-   if(this.over){if(this.over==='msg'||this.over==='vnav')this.over=null;return}const L=this.groups;this.grp=((this.grp+n)%L.length+L.length)%L.length;this.uncur();return}
+   if(this.over){if(this.over==='msg'||this.over==='vnav')this.over=null;return}this.grp=G.clamp(this.grp+n,0,this.groups.length-1);this.uncur();return}   // it stops at NAV and at NRST
   if(k==='RS'){if(this.cur&&F){if(F.id)for(let i=0;i<Math.abs(n);i++)this.spell(F,Math.sign(n));else if(F.turn)for(let i=0;i<Math.abs(n);i++)F.turn(Math.sign(n));else if(this.over==='proc'||this.over==='load')this.ci=G.clamp(this.ci+n,0,this.fields().length-1);return}
    if(this.over==='fpl'||this.over==='cat'){this.over=n>0?'cat':'fpl';this.uncur();return}if(this.over)return;const L=this.groups[this.grp][1];this.idx[this.grp]=G.clamp(this.idx[this.grp]+n,0,L.length-1);this.uncur()}}
  dkey(){this.pop=null;const F=this.field(),f=this.over;

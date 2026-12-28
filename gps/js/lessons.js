@@ -39,7 +39,7 @@ G.LESSONS=[
  ['Push the small right knob in.','A pointer shows up. The big ring moves it left and right and the small knob up and down.',['RS'],u=>!!u.pan,'RP'],
  ['Move the pointer about. Then push the small knob again to go back to your airplane.','Stop on an airport and its name shows at the top. From there you could press direct-to.',['RB','RS'],u=>!u.pan,'RB+4 RS+4 RP']]},
 {id:'near',t:'Find the nearest airport',ref:'18–19, 25, 137',set:(u,s)=>{s.put('air');u.com.a=119.15;u.com.s=121.9},end:'Practice this one until it’s quick. Fly the airplane first, then turn the knobs.',steps:[
- ['Your engine is running rough. Turn the big right ring left or right to NRST.','Going left from NAV gets you there in one click.',['RB'],u=>u.page==='napt','RB-1'],
+ ['Your engine is running rough. Turn the big right ring all the way right, to NRST.','It stops there, so you can do it without counting clicks. All the way left is NAV.',['RB'],u=>u.page==='napt','RB+3'],
  ['Push the small right knob for the cursor.','The closest airport is at the top, with its bearing, distance, frequency and longest runway.',['RS'],u=>u.cur&&u.page==='napt','RP'],
  ['Turn the big ring one click to the frequency, then press ENT.','The number jumps into the radio for you, in the waiting spot.',['RB','ENT'],u=>u.com.s===u.ctaf(u.near('apt')[0].x)[1],'RB+1 ENT'],
  ['Press the COM swap key.','Now you can talk on it.',['CF'],u=>u.com.a===u.ctaf(u.near('apt')[0].x)[1],'CF'],
@@ -102,7 +102,7 @@ G.LESSONS=[
 const see=t=>`Stuck? Try the lesson “${t}”, or press Show me.`,play=(id,t,say,help,set,ok,keys,end,plate)=>({id,t,play:true,plate,set,end,steps:[[say,see(help),[],ok,keys]]});
 G.PLAY=[
 play('dells','Take us to the Dells','Point the airplane at the Wisconsin Dells airport, KDLL, and go.','Fly direct to an airport',(u,s)=>s.put('air'),u=>u.dto?.wp.id==='KDLL','D T:KDLL ENT','You’re on your way to the Dells.'),
-play('oil','Oil pressure is dropping','Get to the closest airport, whatever it is. Quickly.','Find the nearest airport',(u,s)=>{s.put('near',G.WP.KHXF)},u=>!!u.dto&&u.dto.wp.id===u.near('apt')[0].x.id,'RB-1 RP D ENT ENT','You’re headed for the closest airport. In the real one: fly first, then turn the knobs.'),
+play('oil','Oil pressure is dropping','Get to the closest airport, whatever it is. Quickly.','Find the nearest airport',(u,s)=>{s.put('near',G.WP.KHXF)},u=>!!u.dto&&u.dto.wp.id===u.near('apt')[0].x.id,'RB+3 RP D ENT ENT','You’re headed for the closest airport. In the real one: fly first, then turn the knobs.'),
 play('awos','What’s the weather at Watertown?','Watertown is KRYV. Find its AWOS frequency and get it into the top COM window.','Tune the radios',(u,s)=>s.put('air'),u=>u.com.a===119.975,'LS+27 CF','119.975 is in use. You could have looked it up on the airport frequency page, too.'),
 play('trip','Plan a round trip','Build a flight plan from Madison to Janesville, then Monroe, then back to Madison: KMSN, KJVL, KEFT, KMSN.','Build a flight plan',(u,s)=>s.put('ground',G.WP.KMSN),u=>ids(u)==='KMSN KJVL KEFT KMSN','FPL RP T:KMSN T:KJVL T:KEFT T:KMSN','That’s the whole trip. Press Take off if you want to fly it.'),
 play('vor','Go the old way','Tune the Dells VOR, 117.00, and make the course dial follow it.','Tune the radios',(u,s)=>s.put('air'),u=>u.vl.a===117&&u.src==='VLOC','LP LB+7 LS-6 VF CDI','The needle is following the VOR now. The CDI key is what switches it.'),
