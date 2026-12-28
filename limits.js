@@ -495,6 +495,7 @@ const LIMIT_AC={
  C:{reg:'N6878C',t:'seneca',own:[['N6878C, empty','3,234 lb'],['N6878C, useful load','1,336 lb']],when:'August 2022'},
  N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020'},
  N3421E:{reg:'N3421E',t:'c172n',own:[['N3421E, empty','1,492 lb'],['N3421E, useful load','815 lb']],when:'February 2021',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check before you use these.'},
+ N9002E:{reg:'N9002E',t:'c172n',own:[],when:'',note:'N9002E has a STOL kit, which can change its stall, takeoff and landing speeds. These numbers are from a standard 1979 Cessna 172N handbook, without the kit. I also haven’t confirmed its exact engine. Use the handbook and supplements in the aircraft.'},
  N49439:{reg:'N49439',t:'c152',own:[['N49439, empty','1,165 lb'],['N49439, useful load','505 lb']],when:'November 2018'},
  N6146Q:{reg:'N6146Q',t:'c152',own:[['N6146Q, empty','1,199 lb'],['N6146Q, useful load','476 lb']],when:'December 2018',note:'These numbers come from a 1978 Cessna 152 handbook. N6146Q is a 1981 model, so its own handbook may give different ones. Check it.'},
  N91HL:{reg:'N91HL',t:'c152',own:[['N91HL, empty','1,180 lb'],['N91HL, useful load','495 lb']],when:'May 2010',note:'These numbers come from a 1978 Cessna 152 handbook. N91HL is a 1982 model, so its own handbook may give different ones. Check it.'},
@@ -647,7 +648,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
 const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 
 /* ---------------- as a tab in a plane's own site ---------------- */
-const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E'],c152:['N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968'],arrow:['N82821'],archer:['G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC'],sr22:['N708ES']},HERE=KEYS[here]||[];
+const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968'],arrow:['N82821'],archer:['G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC'],sr22:['N708ES']},HERE=KEYS[here]||[];
 if(HERE.length){
  const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
  document.head.append(h('style',{textContent:TABCSS}));

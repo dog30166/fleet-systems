@@ -11,6 +11,11 @@ N3421E:{reg:'N3421E',year:1979,type:'172N',trim:[0x747a80,0x5b6167,0x54202a,0x74
    P([[-4.05,.33],[1.5,.62],[8,.82],[14.6,.98],[14.6,.62],[8,.46],[1.5,.28],[-3.62,.03]],RED);P([[-3.54,-.03],[1.5,.18],[8,.3],[16.6,.5],[16.6,-.3],[8,-.24],[1.5,-.2],[-3.12,-.3]],RED)},
   // a red band at the foot of the fin that runs to a point along its front edge, and a red foot on the rudder
   fin:P=>{P([[9.9,1.12],[11.3,1.42],[12.9,1.72],[13.85,2.0],[19.6,2.2],[19.6,1.84],[13.9,1.74],[11.4,1.26]],RED);P([[16.2,.4],[19.6,.4],[19.6,1.2],[16.2,1.14]],RED)},
-  reg:{fin:1,at:[15.75,16.95,2.36,2.58],fill:GRAY,edge:GRAY,lw:2}}}};
+  reg:{fin:1,at:[15.75,16.95,2.36,2.58],fill:GRAY,edge:GRAY,lw:2}}},
+// N9002E: not matched to a photo yet, so it's plain white on purpose. Paint, trim and panel colors are still to come
+N9002E:{reg:'N9002E',year:1979,type:'172N',trim:[0x747a80,0x5b6167,0x3a3f45,0x4a4f55],
+ paint:{base:W,wing:[0xf5f6f7,0xeceff2],tail:[0xf5f6f7,0xeceff2],spin:[0xf4f5f6,.15,.25],tip:0xf5f6f7,prop:0x33373c,
+  body:()=>{},fin:()=>{},
+  reg:{at:[10.3,13.3,.3,.8,.4,.9],fill:GRAY,edge:GRAY,lw:2}}}};
 A.KEYS=Object.keys(A.AC);A.tail='N3421E';A.only={};for(const k of A.KEYS)A.only[k]=[];
 }
