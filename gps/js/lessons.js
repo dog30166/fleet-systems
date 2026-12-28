@@ -63,7 +63,7 @@ G.LESSONS=[
  ['Now go straight to Watertown: turn the ring to KRYV, press direct-to, then ENT twice.','',['RB','D','ENT'],u=>u.dto?.wp.id==='KRYV','RB-2 D ENT ENT'],
  ['Changed your mind? Press direct-to, then MENU.','',['D','MENU'],u=>u.over==='dto'&&!!u.pop,'D MENU'],
  ['“Cancel Direct-To NAV?” is lit. Press ENT.','You’re back on the flight plan, on the closest leg.',['ENT'],u=>!u.dto,'ENT']]},
-{id:'ils',t:'Fly an ILS with vectors',ref:'84–85, 104–107',set:(u,s)=>{s.put('vect');u.fpl=ap('KUNU','KMSN');u.legTo(1);u.vl.a=108.6;u.vl.s=109.3;s.follow=false},end:'On an ILS the GPS gets you there, but the needle has to say VLOC before you follow it down. Say it out loud: “VLOC, 110.1, 005.”',steps:[
+{id:'ils',plate:'ILS 36',t:'Fly an ILS with vectors',ref:'84–85, 104–107',set:(u,s)=>{s.put('vect');u.fpl=ap('KUNU','KMSN');u.legTo(1);u.vl.a=108.6;u.vl.s=109.3;s.follow=false},end:'On an ILS the GPS gets you there, but the needle has to say VLOC before you follow it down. Say it out loud: “VLOC, 110.1, 005.”',steps:[
  ['Madison is steering you to runway 36. Press PROC.','PROC is short for procedures.',['PROC'],u=>u.over==='proc','PROC'],
  ['Press ENT on “Select Approach?”.','It lists approaches for the airport at the end of your route.',['ENT'],u=>/APPROACH$/.test(u.pop?.title||''),'ENT'],
  ['ILS 36 is lit. Press ENT.','',['ENT'],u=>u.pop?.title==='TRANSITION','ENT'],
@@ -75,15 +75,16 @@ G.LESSONS=[
  ['Watch the word at the bottom of the screen change from GPS to VLOC.','The unit switches the needle as you join the final course. If it doesn’t, press CDI yourself.',['CDI'],u=>u.src==='VLOC','F W'],
  ['Fly to OZMIX, the final approach fix. The flat needle comes down to the middle.','That’s the glideslope. The practice airplane follows it down.',[],u=>u.active()?.to.role==='map','W'],
  ['Down to 200 feet above the runway.','Look up. If you see the runway, land. If not, it’s time to go around.',[],(u,s)=>s.alt<1070,'W']]},
-{id:'lpv',t:'Fly a GPS approach, then go missed',ref:'84–92 · quick 18–19',set:(u,s)=>{s.put('final');u.fpl=ap('KUNU','KMSN');u.legTo(1)},end:'When SUSP lights up, the unit has stopped at the missed approach point. Climb first. Then press OBS to get the next waypoint.',steps:[
- ['Press PROC, then ENT on “Select Approach?”.','',['PROC','ENT'],u=>/APPROACH$/.test(u.pop?.title||''),'PROC ENT'],
+{id:'lpv',plate:'RNAV 36',t:'Fly a GPS approach, then go missed',ref:'84–92 · quick 18–19',set:(u,s)=>{s.put('final');u.fpl=ap('KUNU','KMSN');u.legTo(1)},end:'When SUSP lights up, the unit has stopped at the missed approach point. Climb first. Then press OBS to get the next waypoint.',steps:[
+ ['Press PROC, then ENT on “Select Approach?”.','Read the plate first. Final is 005, and the missed approach climbs to 3,000 feet, direct AYECO, and holds.',['PROC','ENT'],u=>/APPROACH$/.test(u.pop?.title||''),'PROC ENT'],
  ['Turn a right knob to RNAV 36 and press ENT.','',['RS','ENT'],u=>u.pop?.title==='TRANSITION','RS+1 ENT'],
  ['Pick DEKEY and press ENT.','It’s straight ahead of us, so we’ll fly the whole approach.',['RS','ENT'],u=>u.over==='load'&&u.prc.tr==='DEKEY','RS+1 ENT'],
  ['Turn the big ring to “Activate?” and press ENT.','No warning this time. This approach is made for GPS.',['RB','ENT'],u=>!!u.apr?.active,'RB+1 ENT'],
  ['Fly until TERM changes to LPV at the bottom of the screen.','That happens 2 miles before the final approach fix. LPV means you have a glidepath. If it says something else, use the minimums for what it says.',[],u=>u.sol()?.mode==='LPV','W'],
  ['Follow it down until SUSP lights up.','You’ve reached the missed approach point and can’t see the runway. The unit stops here because it thinks you’re landing.',[],u=>u.susp,'W'],
  ['Full power, climb, clean up. Then press OBS.','Fly the airplane first. OBS lets the unit carry on to the missed approach.',['OBS'],u=>u.missed,'OBS'],
- ['Fly to AYECO and hold there.','SUSP comes back in the hold, so it won’t move on without you.',[],u=>u.missed&&u.susp,'W']]},
+ ['Fly to AYECO.','The oval past AYECO is the hold. SUSP comes back when you get there, so the unit won’t move on without you.',[],u=>u.missed&&u.susp,'W'],
+ ['Watch one lap of the hold.','Match it to the small box on the plate: right turns, 4-mile legs, and 185 inbound to AYECO. You get there going the other way, so the first trip out is the entry.',[],(u,s)=>s.hold?.laps>1,'W']]},
 {id:'obs',t:'Set your own course with OBS',ref:'4 · quick 18',set:(u,s)=>{s.put('air');u.go(G.WP.KUNU);s.put('air')},end:'OBS makes the GPS act like a VOR. Turn it off, or it will never move on to the next waypoint.',steps:[
  ['We’re going to Juneau, runway 8. Press OBS.','OBS stops the unit moving on, and lets you choose the course into a waypoint.',['OBS'],u=>!!u.obs,'OBS'],
  ['Set 081 with the right knobs.','Here the big ring moves 10 degrees and the small knob moves 1. In many airplanes you do this with the knob on the course dial.',['RB','RS'],u=>!!u.obs&&Math.abs(N.d180(u.obs.crs-81))<2,'C:81'],
