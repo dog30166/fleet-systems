@@ -13,7 +13,7 @@ N3421E:{reg:'N3421E',year:1979,type:'172N',trim:[0x747a80,0x5b6167,0x54202a,0x74
   fin:P=>{P([[9.9,1.12],[11.3,1.42],[12.9,1.72],[13.85,2.0],[19.6,2.2],[19.6,1.84],[13.9,1.74],[11.4,1.26]],RED);P([[16.2,.4],[19.6,.4],[19.6,1.2],[16.2,1.14]],RED)},
   reg:{fin:1,at:[15.75,16.95,2.36,2.58],fill:GRAY,edge:GRAY,lw:2}}},
 // the same factory stripes as N3421E, in brown and gold. The seat color is a guess: the photo shows only the sides and floor
-N9002E:{reg:'N9002E',year:1979,type:'172N',trim:[0x8d7459,0x75604a,0x123f3b,0x1a524c],
+N9002E:{reg:'N9002E',year:1979,type:'172N',stol:1,trim:[0x8d7459,0x75604a,0x123f3b,0x1a524c],
  paint:{base:W,wing:[0xf5f6f7,0xeceff2],tail:[0xf5f6f7,0xeceff2],spin:[0xf4f5f6,.15,.25],tip:0xf5f6f7,prop:0x2c2624,
   // gold cowl top, a brown nose band and a gold one behind it, then two brown bands that run to the tail
   body:P=>{P([[-6.6,.36],[-5,.52],[-3.3,.7],[-2.2,1.12],[-2.2,3.2],[-6.6,3.2]],GOLD);
