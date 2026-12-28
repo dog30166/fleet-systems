@@ -29,7 +29,7 @@ G.draw=(q,u)=>{const big=u.model==='530',[W,H,S]=G.SIZE[u.model],FS=big?12.5:10.
   if(lv<2)for(const n of G.NAVAID){const [i,j]=P(n);q.strokeStyle=C.gr;q.lineWidth=1;q.beginPath();if(n.kind==='vor')for(let e=0;e<6;e++)q[e?'lineTo':'moveTo'](i+3.6*Math.cos(e*1.0472),j+3.6*Math.sin(e*1.0472));else q.arc(i,j,3,0,7);q.closePath();q.stroke();if(rng<=50)T(n.id,i+5,j+4,{s:FS*.68,c:C.gr})}
   if(lv<3)for(const p of G.APT){const [i,j]=P(p);q.fillStyle=p.fr.some(f=>f[0]==='TWR')?'#58a6ff':C.mg;q.beginPath();q.arc(i,j,2.700,0,7);q.fill();if(rng<=100)T(p.id,i+4,j-3,{s:FS*.72})}
   const Z=u.fpl,act=u.active();for(let i=1;i<Z.length;i++)line([P(Z[i-1]),P(Z[i])],i===u.leg&&!u.dto&&!u.vtf&&!u.obs?C.mg:'#fff',i===u.leg&&!u.dto&&!u.vtf&&!u.obs?2:1);
-  const hd=u.hold();if(hd){const on=act?.to===hd.to;line(N.track(hd).map(P),on?C.mg:'#fff',on?2:1)}
+  const hd=u.hold();if(hd){const on=act?.to===hd.to;line(N.track(hd,sim.cruise).map(P),on?C.mg:'#fff',on?2:1)}
   if(act&&(u.dto||u.vtf||u.obs||u.leg===0))line([P(u.obs?N.off(act.to,act.crs+180,60):u.vtf?N.off(act.to,act.crs+180,30):act.from||sim),P(u.obs?N.off(act.to,act.crs,60):act.to)],C.mg,2);
   for(const p of [...Z,...(act?[act.to]:[])]){const [i,j]=P(p);R(i-1.8,j-1.8,3.6,3.6,act?.to===p?C.mg:'#fff');if(p.kind!=='apt'||lv===3)T(p.id,i+4,j+(p.kind==='vor'?-5:0),{s:FS*.7,c:act?.to===p?C.mg:'#fff'})}
   const [i,j]=P(sim);q.save();q.translate(i,j);q.rotate(sim.hdg/57.2958);q.fillStyle='#fff';q.strokeStyle='#000';q.lineWidth=.8;q.beginPath();[[0,-7],[1.4,-2],[7,1],[7,2.4],[1.2,1.6],[.9,5],[2.800,6.5],[2.800,7.4],[-2.800,7.4],[-2.800,6.5],[-.9,5],[-1.2,1.6],[-7,2.4],[-7,1],[-1.4,-2]].forEach((p,n)=>q[n?'lineTo':'moveTo'](...p));q.closePath();q.stroke();q.fill();q.restore();
