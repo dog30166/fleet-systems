@@ -23,7 +23,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - Every number needs a source, normally the pilot's handbook with its page. Never guess a limit. If something isn't confirmed, say so on the page and tell the person.
 - It is for learning, not for flight. Keep that notice.
 - Don't name or describe owners, instructors or people who signed paperwork. This project is public.
-- Don't draw brand logos. Don't copy handbook text; put it in your own words.
+- Don't draw brand logos. The one exception is Wisconsin Aviation's own logo on the home page (`img/wisconsin-aviation.webp`): the owner said on December 28, 2026 that the school gave permission. Keep it unchanged and on white. The home page colors come from it, dark blue #005595 and sky blue #01a6e6. Don't copy handbook text; put it in your own words.
 - Don't touch the person's separate private SR20 artifact.
 
 ## Layout
