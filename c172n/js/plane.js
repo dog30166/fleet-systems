@@ -46,15 +46,20 @@ const surf=(xs,s,f0,f1,m,par,o=[0,0,0])=>put(loft(xs.map(q=>{const [px,y,z,c,t]=
 const FF=A.flapF=.7,FA=.76,span=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n),wm=skin('wing'),tm=skin('tip',WH);
 const hinge=(s,x0,x1,m,f)=>{const a=wing(x0),b=wing(x1),o=[s*a[0],a[1]-.02*a[3],a[2]+a[3]*f],e=new T.Vector3(s*b[0]-o[0],b[1]-.02*b[3]-o[1],b[2]+b[3]*f-o[2]).normalize(),g=G(R,o);g.userData.ax=s>0?e:e.negate();surf(span(x0,x1,7),s,f,1,m,g,o);return g};
 const move=A.surfaces={flap:[],ail:[],elev:[]};
-for(const s of [-1,1]){surf([...span(1.6,8.33,6),8.68],s,0,FF+.005,wm,R);surf([1.6,1.95],s,FF,1,wm,R);surf([8.62,8.72],s,FF,1,wm,R);surf([8.68,10,12,14,16,17,17.35],s,0,FA+.005,wm,R);surf([16.65,17,17.35],s,FA,1,wm,R);surf([17.35,17.5,17.7,17.82,17.93,18,18.04],s,0,1,tm,R);
+for(const s of [-1,1]){surf([...span(1.6,8.33,6),8.68],s,0,FF+.005,wm,R);surf([1.6,1.95],s,FF,1,wm,R);surf([8.62,8.72],s,FF,1,wm,R);surf([8.68,10,12,14,16,17,17.35],s,0,FA+.005,wm,R);surf([16.65,17,17.35],s,FA,1,wm,R);
+ // the tips. N9002E's STOL kit has ones that droop, and a cuff that rounds and lowers the front edge
+ for(const k in A.AC){const kit=A.AC[k].stol,g=G(R),dr=x=>kit?.05*Math.max(0,(x-17.35)/.69)**1.4:0;A.only[k].push(g);
+  put(loft([17.35,17.5,17.7,17.82,17.93,18,18.04].map(x=>{const [px,y,z,c,t]=wing(x);return foil(t,0,1).map(([f,h])=>[s*px,y+(h-dr(x))*c,z+f*c])}),false),tm,null,g);
+  {const w=wing(17.9),d=dr(17.98)*w[3];const l=ball(1,skin('light',s<0?0xe03020:0x20b060,.1,.2),[s*17.98,w[1]+.02-d,w[2]+.35],g);l.scale.set(.1,.09,.3);const q=ball(1,skin('light',0xf4f8ff,.1,.12),[s*18.02,w[1]+.03-d,w[2]+.85],g);q.scale.set(.09,.07,.18)}
+  if(kit)(A.cuffs??=[]).push(put(loft([...span(1.75,16.9,14),17.1,17.3,17.5].map(x=>{const [px,y,z,c,t]=wing(x),m=A.clamp((17.5-x)/.6,0,1);return foil(t,0,.16).map(([f,h])=>{const e=1-f/.16;return[s*px,y+(h+(Math.sign(h)*.003-.016*e)*m)*c,z+(f-.024*e*m)*c]})}),false),skin('cuff',0xf5f6f7,.05,.24,{},'wing'),null,g))}
  move.flap.push(hinge(s,1.97,8.6,skin('flap',WG),FF));move.ail.push(hinge(s,8.74,16.63,skin('ail',WG),FA));
- const w=wing(17.9);{const l=ball(1,skin('light',s<0?0xe03020:0x20b060,.1,.2),[s*17.98,w[1]+.02,w[2]+.35],R);l.scale.set(.1,.09,.3);const q=ball(1,skin('light',0xf4f8ff,.1,.12),[s*18.02,w[1]+.03,w[2]+.85],R);q.scale.set(.09,.07,.18)}
  for(const X of [2.6,5.2,7.9]){const a=wing(X),f=box(.05,.2,1.0,skin('hinge',WG,.05,.3,{},'wing'),[s*X,a[1]-.3,a[2]+a[3]*.72],R);f.rotation.x=.08}
  {const a=wing(3.9);cyl(.16,.16,.03,skin('cap',0xaeb6be,.9,.3,{},'wing'),[s*3.9,a[1]+.083*a[3],a[2]+.36*a[3]],R)}
  /* the strut: one streamlined tube from the bottom of the door post to the middle of the wing */
  {const a=new T.Vector3(1.72,-1.22,-.02),b=new T.Vector3(8.15,2.44,.42),e=b.clone().sub(a).normalize(),q=(p,c)=>foil(.3).map(([f,h])=>[s*(p.x-e.y*h*c),p.y+e.x*h*c,p.z+(f-.4)*c]);put(loft([0,.03,.5,.97,1].map(t=>q(a.clone().lerp(b,t),t<.02||t>.98?.62:.44)),false),skin('strut'),null,R);for(const [p,k] of [[a,1],[b,1]]){const f=ball(1,skin('strut'),[s*p.x,p.y,p.z],R);f.scale.set(.16,.13,.36)}}}
 /* stall warning inlet in the left wing */
-{const b=wing(5.9);box(.16,.05,.05,skin('horn',0x15181c,.2,.7,{},'wing'),[-5.9,b[1]-.05,b[2]-.015],R)}
+{const b=wing(5.9);box(.16,.05,.05,skin('horn',0x15181c,.2,.7,{},'wing'),[-5.9,b[1]-.05,b[2]-.015],R);
+ for(const k in A.AC)if(A.AC[k].stol){const g=G(R);A.only[k].push(g);box(.16,.05,.05,skin('horn',0x15181c,.2,.7,{},'wing'),[-5.9,b[1]-.016*b[3]-.05,b[2]-.024*b[3]-.015],g)}}
 /* fittings */
 {const an=(p,h,c,m)=>{const g=G(R,p);put(loft([0,.5,1].map(k=>foil(.16).map(([f,q])=>[q*c*(1-.45*k),k*h,(f+.35*k)*c*(1-.3*k)])),false),m,null,g)},c=()=>skin('fit',WH,.05,.3,{},'cabin');// the one long whip behind the rear window that shows in the photo. Other antennas aren't drawn
  rod([0,at(7.2)[1]-.03,7.2],[0,2.95,8.25],.016,skin('fit',0x30363d,.6,.4,{},'cabin'),R);an([0,-1.76,2.6],-.22,.3,c());

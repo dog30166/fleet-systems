@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 28, 2026','N9002E now shows its Horton STOL kit: a drooped front edge on the wing and drooped wingtips. Its Wing page explains what they do.'],
  ['December 28, 2026','Added the Cessna 172N N9002E. It shares a guide with N3421E, with a switch between them, and has its own paint, panel, radios and weights.'],
  ['December 28, 2026','Cruise speed, range and fuel burn are now at 75% power instead of about 65%, on the home page and in the guides. The Archer II now uses its own handbook instead of the Archer III’s. Speeds for N4142Q, N484ER, N3421E and the 152s now allow for having no wheel fairings.'],
  ['December 28, 2026','Fixed the big right knob on the GPS trainer. It now stops at NAV all the way left and at NRST all the way right, as on the real unit.'],
