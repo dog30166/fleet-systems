@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 28, 2026','The GPS trainer now draws the hold after a missed approach and flies it. The FAA approach plate shows beside each approach, and tapping it makes it bigger.'],
  ['December 28, 2026','Added the six pack to the GPS trainer: six round flight instruments that move with the practice airplane. Tap one to read what it tells you.'],
  ['December 28, 2026','Added a GPS trainer: a working GNS 430W and GNS 530W to practice on, with 12 step-by-step lessons.'],
  ['December 24, 2026','Fixed the Seneca handbook page listed for the emergency gear knob’s 84 knot limit. It’s page 7-7.'],

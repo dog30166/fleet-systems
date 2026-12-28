@@ -24,10 +24,12 @@ G.FIX=[fix('OZMIX',43.04453,-89.34586),fix('PACOV',42.89496,-89.35268),fix('CUKR
  {id:'RW36',kind:'rwy',name:'RUNWAY 36',lat:43.12440,lon:-89.34220},{id:'RW26',kind:'rwy',name:'RUNWAY 26',lat:43.42741,lon:-88.69782}];
 G.WP=Object.fromEntries([...G.APT,...G.NAVAID,...G.FIX].map(w=>[w.id,w]));G.IDS=Object.keys(G.WP).filter(i=>G.WP[i].kind!=='rwy').sort();
 // Approaches. crs and v: the course on the FAA chart, and the magnetic variation that goes with it. da is as low as the practice plane goes.
+// h is the hold at the end of the missed approach, off the plate: inbound course, R or L turns, miles. The ILS hold has no miles on the plate, so it is one minute at 110 knots.
 G.APR=[
- {id:'ILS 36',apt:'KMSN',ils:true,crs:5,v:3,freq:110.1,ident:'I-MSN',ant:[43.1491,-89.3410],trans:{JVL:['JVL','PACOV','CUKRA']},faf:'OZMIX',map:'RW36',hold:'DECAL',gp:920,da:1062,start:2500,up:2700},
- {id:'RNAV 36',apt:'KMSN',svc:'LPV',crs:5,v:3,trans:{DEKEY:['DEKEY']},faf:'OZMIX',map:'RW36',hold:'AYECO',gp:920,da:1062,start:2500,up:3000},
- {id:'RNAV 26',apt:'KUNU',svc:'LNAV',crs:261,v:1,trans:{CORIR:['CORIR']},faf:'DODGE',map:'RW26',hold:'PEBIY',da:1320,start:2700,up:3000}];
+ {id:'ILS 36',apt:'KMSN',ils:true,crs:5,v:3,freq:110.1,ident:'I-MSN',ant:[43.1491,-89.3410],trans:{JVL:['JVL','PACOV','CUKRA']},faf:'OZMIX',map:'RW36',hold:'DECAL',gp:920,da:1062,start:2500,up:2700,h:[179,'R',1.8],plate:'msn-ils-36'},
+ {id:'RNAV 36',apt:'KMSN',svc:'LPV',crs:5,v:3,trans:{DEKEY:['DEKEY']},faf:'OZMIX',map:'RW36',hold:'AYECO',gp:920,da:1062,start:2500,up:3000,h:[185,'R',4],plate:'msn-rnav-36'},
+ {id:'RNAV 26',apt:'KUNU',svc:'LNAV',crs:261,v:1,trans:{CORIR:['CORIR']},faf:'DODGE',map:'RW26',hold:'PEBIY',da:1320,start:2700,up:3000,h:[81,'R',5],plate:'unu-rnav-26'}];
+G.PLATES={valid:'December 24, 2026 to January 21, 2027',until:'2027-01-21'};   // change these when the pictures in plates/ change
 // for the map only: towns, and two lakes drawn roughly
 G.TOWN=[['MADISON',43.073,-89.401],['WATERTOWN',43.195,-88.729],['BEAVER DAM',43.458,-88.837],['JANESVILLE',42.683,-89.019],['FOND DU LAC',43.773,-88.447],['BARABOO',43.471,-89.744],['FT ATKINSON',42.929,-88.837],['PORTAGE',43.539,-89.463],['MONROE',42.601,-89.638],['WEST BEND',43.425,-88.183]];
 G.LAKE=[[[43.145,-89.40],[43.142,-89.37],[43.10,-89.37],[43.079,-89.40],[43.083,-89.46],[43.10,-89.483],[43.115,-89.44]],[[43.09,-89.355],[43.085,-89.325],[43.05,-89.335],[43.045,-89.375],[43.065,-89.39]]];
