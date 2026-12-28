@@ -16,6 +16,7 @@ Website: https://dog30166.github.io/fleet-systems/
 | Piper Dakota, N2853Z | `dakota/` |
 | Cirrus SR20, N168SR and N78RC | `sr20/` |
 | Cirrus SR22, N708ES | `sr22/` |
+| GPS trainer, GNS 430W and GNS 530W | `gps/` |
 
 `limits.js` holds the V speeds, weights, balance limits and engine limits for every type, with handbook pages. Each aircraft's "V speeds and limits" tab and the side-by-side table on the home page are both drawn from it, so a number only has to be changed once, in `dev/limits/data.js`.
 

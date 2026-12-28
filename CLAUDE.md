@@ -37,7 +37,8 @@ After a change, commit to `main` if the person agrees to that, then update the a
   - `efis.js`, `efisunit.js` glass screens, the same in the Archer, Dakota and SR22
   - `data.js` every page's words and numbers, `guide.js` tabs and chapters, `tour.js` tours, `search.js`, `yours.js` what differs per tail number
   - `app.js` the page itself: camera, controls and flight simulation
-- 3D uses three.js r147, kept in `lib/three/` with its MIT license (`LICENSE.txt`) and shared by all ten guides. The files are unchanged copies from the npm package `three@0.147.0`; don't edit them, and keep the license with them. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
+- `gps/`: the GPS trainer, a working GNS 430W and 530W. It opens from the home page like an aircraft (`#gns530`, `#gns430`; the `GPS` and `UNITS` lines in `index.html`), but it isn't in `fleet.js` or `limits.js`. In its `js/`: `data.js` airports, beacons and approaches, `nav.js` math and the small airplane, `unit.js` what every key does, `screen.js` draws the screen, `box.js` the 3D case, `lessons.js` lessons and page descriptions, `app.js` the page. Facts and sources are in `dev/notes/gps.md`. After changing `unit.js` or `lessons.js`, run `python3 dev/test/gps.py`, which plays every lesson on both units. Its frequencies and approaches go out of date: the ones there are from December 24, 2026.
+- 3D uses three.js r147, kept in `lib/three/` with its MIT license (`LICENSE.txt`) and shared by all ten guides and the GPS trainer. The files are unchanged copies from the npm package `three@0.147.0`; don't edit them, and keep the license with them. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
 - `dev/notes/`: facts gathered per aircraft, with handbook page numbers. Read the one for your type before changing it. The Seneca, 172S, SR20 and the first two Archers have none, so their facts are in their `data.js` and in `dev/limits/data.js`.
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
@@ -64,5 +65,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N78RC:** its own SR20 handbook, 11934-002, is still to come from the owner. The numbers were checked against 11934-003, which is N168SR's. Check the guide against 11934-002 when it arrives.
 - **N6146Q, N91HL, N95787:** the fastest speed with windows open. The site uses 143 knots from an earlier 1978 handbook; one dated July 1, 1978 says 149 (page 2-3). Check each aircraft's own handbook.
 - **N95787:** the engine version, and which radios are fitted now. The school page and the weight sheet disagree.
+
+- **GPS trainer:** the key spots, colors and page looks were done by eye from the guides. Compare with photos of N4142Q's 530W and N2885G's 430W. Also check which letter the real unit starts on when you spell a name (the trainer uses K), and the order of the 530W's NAV pages.
 
 Comments from visitors go to a Tally form linked from the pages.
