@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Fleet systems</title>
-<meta name="claude:search" content="Home screen for a flight school’s 3D aircraft systems guides. Pick a plane by tail number and open its interactive study site: moving 3D models to turn, take apart and break, step-by-step tours, search, and spec tables. Each has a V speeds and limits tab, and a table here compares every type’s V speeds, weights and engine limits side by side. Ready now: the Piper Seneca II, matched to N8076H and N6878C, the Cessna 172S, set up as N484ER, the Cessna 172N, matched to N3421E, the Cessna 152, matched to N49439, N6146Q, N91HL and N95787, the Piper Archer, matched to N2885G, N8262S and N4142Q, the Piper Warrior, matched to N2159Q and N80968, the Piper Arrow IV, matched to N82821, the Piper Dakota, matched to N2853Z, the Cirrus SR20, matched to N168SR and N78RC, and the Cirrus SR22, matched to N708ES. The rest of the training fleet is listed by type.">
+<meta name="claude:search" content="Home screen for a flight school’s 3D aircraft systems guides. Pick a plane by tail number and open its interactive study site: moving 3D models to turn, take apart and break, step-by-step tours, search, and spec tables. Each has a V speeds and limits tab, and a table here compares every type’s V speeds, weights and engine limits side by side. Ready now: the Piper Seneca II, matched to N8076H and N6878C, the Cessna 172S, set up as N484ER, the Cessna 172N, matched to N3421E, the Cessna 152, matched to N49439, N6146Q, N91HL and N95787, the Piper Archer, matched to N2885G, N8262S and N4142Q, the Piper Warrior, matched to N2159Q and N80968, the Piper Arrow IV, matched to N82821, the Piper Dakota, matched to N2853Z, the Cirrus SR20, matched to N168SR and N78RC, and the Cirrus SR22, matched to N708ES. There is also a working GPS trainer for the GNS 430W and GNS 530W, with step-by-step lessons. The rest of the training fleet is listed by type.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@600&display=swap">
 <style>
@@ -29,8 +29,8 @@ body:has(#home:not([hidden])){background:light-dark(#e6ebf0,#0f1d2f)}
 #ready dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 8px;margin:0;padding:12px 18px 16px}#ready dt{font-size:14px;color:light-dark(#4b5a68,#b9c8d7)}#ready dd small{font:500 15px/1 Barlow,Arial,sans-serif}#ready dd{margin:0;font:600 25px/1.1 var(--C);white-space:nowrap}
 #ready .go{display:flex;align-items:center;justify-content:center;min-height:48px;margin:auto 18px 18px;border-radius:8px;background:light-dark(#14202c,#e6ebf0);color:light-dark(#fff,#14202c);font-weight:600;font-size:18px;text-decoration:none}#ready .go:hover{text-decoration:underline;text-underline-offset:4px}
 #ready .all{justify-content:space-between;gap:14px;padding:20px 20px 18px;background:light-dark(#14202c,#07101b);color:#fff}#ready .all b{display:block;line-height:1.05}#ready .all small{font-size:15px;color:#c6d1dc}#ready .all b+small{display:block;margin-top:4px;font-size:17px}
-/* ten types and this card: stretch it to fill the last row on two, three or four columns */
-@media(min-width:800px){#ready .all{grid-column:span 2}}
+/* ten types, the GPS trainer and this card make twelve, which fills the rows on two, three or four columns */
+#ready .gt{margin:0;padding:12px 18px 16px}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;font-weight:500}.bars i{height:12px;border-radius:0 4px 4px 0;background:#ffb15c}
 #ft{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 32px;padding-top:16px;color:var(--soft)}#rest[open]{flex-basis:100%}#ft>span{font-size:16px;padding:10px 0}
 #rest summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:500;border-radius:5px}#rest summary::-webkit-details-marker{display:none}#rest summary:hover{color:var(--ink)}
@@ -73,7 +73,9 @@ summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}@media(prefer
 {
 // Address: #n8076h opens that aircraft, #n8076h-gear-gmain one of its pages, nothing is this screen.
 const $=i=>document.getElementById(i),el=(t,p,a={})=>{const e=Object.assign(document.createElement(t),a);p.append(e);return e},NAME='Fleet systems';
-const PLANES=FLEET.flatMap(t=>t.tails.map(([n,year,base,key,color])=>({n,id:n.toLowerCase(),year,base,key,color,type:t}))),READY=PLANES.filter(p=>p.key),find=id=>PLANES.find(p=>p.id===id);
+// the GPS trainer opens like an aircraft: its two units take the place of tail numbers
+const GPS={name:'GPS trainer',site:'gps/index.html',first:'use'},UNITS=[['530',['N4142Q','N6878C']],['430',['N2885G','N82821','N168SR','N78RC']]].map(([key,fit])=>({n:`GNS ${key}W`,id:'gns'+key,key,fit,color:'#3d4a59',type:GPS}));
+const PLANES=FLEET.flatMap(t=>t.tails.map(([n,year,base,key,color])=>({n,id:n.toLowerCase(),year,base,key,color,type:t}))).concat(UNITS),READY=PLANES.filter(p=>p.key),find=id=>PLANES.find(p=>p.id===id);
 // numbers come from limits.js, so each is only ever changed there
 // one card for each type. The menu picks the tail number, and the picture, color and numbers follow it
 const saved=k=>{try{return localStorage.getItem('fleet-'+k)}catch(e){}},CARD=new Map;
@@ -82,6 +84,8 @@ for(const type of FLEET){const P=READY.filter(p=>p.type===type);if(!P.length)con
  if(P.length>1){sel=el('select',tn);sel.setAttribute('aria-label',type.name+' tail number');for(const p of P)el('option',sel,{value:p.id,textContent:p.n});tn.insertAdjacentHTML('beforeend','<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>')}else el('span',tn,{className:'one',textContent:P[0].n});
  const dl=el('dl',c),go=el('a',c,{className:'go'}),show=(p,keep)=>{const T=LIMITS[LIMIT_AC[p.key].t],[hr,tas,cap,gph]=T.cr;if(sel)sel.value=p.id;img.src=`img/${p.id}.webp`;pic.style.background=p.color;pic.href=go.href='#'+p.id;h.textContent=T.name;go.textContent='Open '+p.n;dl.textContent='';for(const [n,v,u] of [['Range',hr.toFixed(1),'hr'],['TAS',tas,'kt'],['Fuel burn',gph,'gph'],['Fuel cap',cap,'gal']]){const q=el('div',dl);el('dt',q,{textContent:n});el('small',el('dd',q,{textContent:v}),{textContent:' '+u})}if(keep)try{localStorage.setItem('fleet-'+type.site,p.id)}catch(e){}};
  if(sel){sel.onchange=()=>show(find(sel.value),true);sel.onpointerenter=sel.onfocus=()=>{sel.onpointerenter=sel.onfocus=null;for(const p of P)new Image().src=`img/${p.id}.webp`}}CARD.set(type,show);show(P.find(p=>p.id===saved(type.site))||P[0])}
+{const c=el('article',$('ready')),pic=el('a',c,{className:'pic',tabIndex:-1}),img=el('img',pic,{alt:'',width:1280,height:542}),nm=el('div',c,{className:'nm'});pic.setAttribute('aria-hidden','true');el('h2',nm,{textContent:GPS.name});const tn=el('span',nm,{className:'tn'}),sel=el('select',tn);sel.setAttribute('aria-label','Which GPS');for(const p of UNITS)el('option',sel,{value:p.id,textContent:p.n});tn.insertAdjacentHTML('beforeend','<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>');
+ const tx=el('p',c,{className:'gt'}),go=el('a',c,{className:'go'}),show=(p,keep)=>{sel.value=p.id;img.src=`img/${p.id}.webp`;pic.style.background=p.color;pic.href=go.href='#'+p.id;go.textContent='Open '+p.n;tx.textContent=`Turn the knobs and press the keys, with 12 short lessons. Fitted in ${p.fit.join(', ').replace(/, ([^,]+)$/,' and $1')}.`;if(keep)try{localStorage.setItem('fleet-gps',p.id)}catch(e){}};sel.onchange=()=>show(find(sel.value),true);CARD.set(GPS,show);show(UNITS.find(p=>p.id===saved('gps'))||UNITS[0])}
 {const a=el('a',$('ready'),{href:'#speeds',className:'all'}),s=el('span',a),g=el('span',a,{className:'bars'}),m=new Map;el('b',s,{textContent:'V speeds and limits'});el('small',s,{textContent:'Every type, side by side'});for(const t in LIMITS)m.set(LIMITS[t].name.replace(/^\S+ | I+$/g,''),LIMITS[t].cr[1]);const L=[...m].sort((x,y)=>y[1]-x[1]);for(const [n,v] of L){el('span',g,{textContent:n});el('i',g).style.width=v/L[0][1]*100+'%';el('span',g,{textContent:v})}el('small',a,{textContent:'Cruise speed (TAS) in knots, at about 65% power'})}
 const rest=FLEET.map(t=>({...t,tails:t.tails.filter(r=>!r[3])})).filter(t=>t.tails.length),types=ul=>{for(const t of rest){const li=el('li',ul);el('h3',li,{textContent:t.name});const u=el('ul',li);for(const [n] of t.tails)el('li',u,{textContent:n}).dataset.id=n.toLowerCase()}};types($('types'));types($('types2'));
 $('count').textContent=`${rest.reduce((a,t)=>a+t.tails.length,0)} more aircraft not built yet`;
@@ -89,11 +93,11 @@ let now=null,frame=null,part='';                     // the open aircraft, its p
 const theme=()=>document.documentElement.dataset.theme||'',tell=m=>frame?.contentWindow?.postMessage(m,'*');
 new MutationObserver(()=>tell({theme:theme()})).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const home=(cmp=false)=>{const c=$('cmp');if(cmp&&!c.querySelector('table'))compareLimits(c);const back=!c.hidden&&!cmp;$('view').hidden=true;$('home').hidden=cmp;c.hidden=!cmp;document.title=cmp?'V speeds and limits':NAME;if(cmp||back){scrollTo(0,0);$(cmp?'cmph':'homeh').focus({preventScroll:true})}if(now){tell({sleep:true});now=null;part='';if(!cmp)$('homeh').focus({preventScroll:true})}};
-const open=(p,to)=>{const same=frame&&frame.dataset.site===p.type.site;$('home').hidden=$('cmp').hidden=true;$('view').hidden=false;document.title=p.n+' systems';
- if(!same){frame?.remove();frame=document.createElement('iframe');frame.title=p.type.name+' systems';frame.allow='fullscreen';frame.dataset.site=p.type.site;frame.name='tail-'+p.key;part=to||'plane';frame.src=p.type.site+'#'+part;$('view').append(frame);frame.onload=()=>frame.focus()}
- else{tell({sleep:false,tail:p.key,...(to&&to!==part?{hash:to}:now?{}:{hash:to||'plane'})});part=to||part;frame.focus()}now=p;CARD.get(p.type)(p,true)};
-const route=()=>{const h=location.hash.slice(1),[,id,to]=h.match(/^(n[a-z0-9]+)(?:-(.+))?$/)||[],p=id&&find(id);document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
- if(p?.key){if(now!==p||(to||'plane')!==part)open(p,to)}
+const open=(p,to)=>{const same=frame&&frame.dataset.site===p.type.site;$('home').hidden=$('cmp').hidden=true;$('view').hidden=false;document.title=p.n+(p.type===GPS?' trainer':' systems');
+ if(!same){frame?.remove();frame=document.createElement('iframe');frame.title=p.type.name+(p.type===GPS?'':' systems');frame.allow='fullscreen';frame.dataset.site=p.type.site;frame.name='tail-'+p.key;part=to||p.type.first||'plane';frame.src=p.type.site+'#'+part;$('view').append(frame);frame.onload=()=>frame.focus()}
+ else{tell({sleep:false,tail:p.key,...(to&&to!==part?{hash:to}:now?{}:{hash:to||p.type.first||'plane'})});part=to||part;frame.focus()}now=p;CARD.get(p.type)(p,true)};
+const route=()=>{const h=location.hash.slice(1),[,id,to]=h.match(/^((?:n|gns)[a-z0-9]+)(?:-(.+))?$/)||[],p=id&&find(id);document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ if(p?.key){if(now!==p||(to||p.type.first||'plane')!==part)open(p,to)}
  else if(h==='speeds')home(true);
  else{home();if(p){const e=$('types').querySelector(`[data-id=${id}]`);e.classList.add('hit');$('rest').open=true;e.scrollIntoView({block:'center'})}
   // links from before there was a home screen: they all meant the Seneca
@@ -104,9 +108,9 @@ addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||!e.dat
  if(m.ready)tell({theme:theme(),sleep:!now});
  if(m.home)return go('');if(m.planes)return choose();
  if(!now)return;const p=PLANES.find(q=>q.type===now.type&&q.key===m.tail)||now;
- if(typeof m.hash==='string'&&/^[\w-]*$/.test(m.hash)){if(now!==p)CARD.get(p.type)(p,true);now=p;part=m.hash||'plane';document.title=p.n+' systems';const h='#'+p.id+'-'+part;if(location.hash!==h)location.replace(h)}});
+ if(typeof m.hash==='string'&&/^[\w-]*$/.test(m.hash)){if(now!==p)CARD.get(p.type)(p,true);now=p;part=m.hash||p.type.first||'plane';document.title=p.n+(p.type===GPS?' trainer':' systems');const h='#'+p.id+'-'+part;if(location.hash!==h)location.replace(h)}});
 const go=h=>{if(h)location.hash=h;else{location.hash='fleet'}};
-const D=$('pick'),choose=()=>{const c=$('choices');c.textContent='';for(const p of READY){const b=el('button',c);el('img',b,{src:`img/${p.id}.webp`,alt:''}).style.background=p.color;const s=el('span',b);el('b',s,{textContent:p.n});el('small',s,{textContent:`${p.type.name}, ${p.year}`});if(p===now){b.setAttribute('aria-current','true');el('em',b,{textContent:'Open now'})}b.onclick=()=>{D.close();if(p!==now)go(p.id+(p.type===now?.type?'-'+part:''))}}D.showModal();c.querySelector('[aria-current]')?.focus()};
+const D=$('pick'),choose=()=>{const c=$('choices');c.textContent='';for(const p of READY){const b=el('button',c);el('img',b,{src:`img/${p.id}.webp`,alt:''}).style.background=p.color;const s=el('span',b);el('b',s,{textContent:p.n});el('small',s,{textContent:p.year?`${p.type.name}, ${p.year}`:p.type.name});if(p===now){b.setAttribute('aria-current','true');el('em',b,{textContent:'Open now'})}b.onclick=()=>{D.close();if(p!==now)go(p.id+(p.type===now?.type?'-'+part:''))}}D.showModal();c.querySelector('[aria-current]')?.focus()};
 $('close').onclick=()=>D.close();$('gohome').onclick=()=>{D.close();go('')};D.onclick=e=>{if(e.target===D)D.close()};D.onclose=()=>{if(now)frame?.focus()};
 route();
 }

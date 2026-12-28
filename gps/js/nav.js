@@ -1,0 +1,36 @@
+// Navigation math, and a very simple airplane to carry the unit around.
+{
+const D=Math.PI/180,R=3440.065,N=G.nav={},w=N.w=a=>((a%360)+360)%360,d180=N.d180=a=>w(a+180)-180;
+N.VAR=3;                       // degrees west near Madison
+N.brg=(a,b)=>{const p=a.lat*D,q=b.lat*D,l=(b.lon-a.lon)*D;return w(Math.atan2(Math.sin(l)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(l))/D)};
+N.dst=(a,b)=>{const p=a.lat*D,q=b.lat*D,h=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin((b.lon-a.lon)*D/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))};
+N.off=(a,brg,nm)=>{const p=a.lat*D,d=nm/R,q=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(brg*D));return {lat:q/D,lon:a.lon+Math.atan2(Math.sin(brg*D)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(q))/D}};
+// p against a line through `to` on course crs (true): miles right of it, and miles still to go
+N.line=(to,crs,p)=>{const d=N.dst(p,to),a=(crs-N.brg(p,to))*D;return {xtk:Math.sin(a)*d,go:Math.cos(a)*d}};
+// the course at p along the line from a to b
+N.leg=(a,b,p)=>{const d=N.dst(a,b);if(d<.05)return N.brg(p,b);const c=N.brg(a,b),t=G.clamp(Math.cos((N.brg(a,p)-c)*D)*N.dst(a,p),0,d*.98);return N.brg(N.off(a,c,t),b)};
+G.clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+const CRUISE=110;
+G.Sim=class{
+ constructor(){this.put('KUNU')}
+ put(where){const at=(p,alt,hdg)=>Object.assign(this,{lat:p.lat,lon:p.lon,alt,talt:alt,hdg:w(hdg),bug:w(hdg),gs:alt>1000?CRUISE:0,vs:0,follow:true,rate:1,hold:null,where});const {WP}=G;
+  if(where==='KUNU')at(WP.KUNU,934,262);
+  else if(where==='air')at(N.off(WP.KUNU,190,6),3500,200);
+  else if(where==='vect')at(N.off(WP.OZMIX,210,9.5),2500,32-3);
+  else if(where==='final')at(N.off(WP.DEKEY,175,7),2500,356);
+  else if(where==='east')at(N.off(WP.CORIR,90,6),2700,265)}
+ get air(){return this.gs>0||this.alt>1100}
+ takeoff(){if(this.gs)return;this.gs=CRUISE;this.talt=3500}
+ step(dt,u){if(!this.gs)return;
+  let want=this.bug;const s=this.follow&&u.steer();
+  if(s){want=s.hold?this.holding(s,dt):w(s.crs+G.clamp(-s.xtk*(s.gain||40),-45,45));this.bug=want}else this.hold=null;
+  let t=d180(want-this.hdg);if(this.hold&&this.hold.out&&Math.abs(t)>20&&t<0)t+=360;
+  this.hdg=w(this.hdg+G.clamp(t,-3*dt,3*dt));
+  Object.assign(this,N.off(this,this.hdg,this.gs*dt/3600));
+  const f=this.follow&&u.fall();let to=this.talt,rate=600;if(f){if(f.gp!=null&&f.gp<=this.alt+40){to=Math.max(f.gp,f.da);rate=1100}else if(f.gp==null&&f.da){to=f.da;rate=700}this.talt=to}
+  const a=this.alt;this.alt+=G.clamp(to-a,-rate*dt/60,rate*dt/60);this.vs=(this.alt-a)/dt*60}
+ // a racetrack: turn right, fly away for a minute, turn back
+ holding(s,dt){const h=this.hold??={out:true,t:0};h.t+=dt;if(h.out&&h.t>120)Object.assign(h,{out:false,t:0});if(!h.out&&h.t>20&&N.dst(this,s.to)<.4)Object.assign(h,{out:true,t:0});return h.out?w(s.crs+180):N.brg(this,s.to)}
+};
+}
