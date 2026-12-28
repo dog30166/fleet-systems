@@ -86,8 +86,10 @@ let last=performance.now(),acc=0,lv=0,qt=0,lk='';const dial=$('dial'),dq=dial.ge
 const frame=now=>{requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;if(G.asleep||document.hidden)return;
  let left=dt*sim.rate;while(left>0){const s=Math.min(.5,left);sim.step(s,u);u.step(s,s/sim.rate);left-=s}
  if(queue.length&&(qt-=dt)<=0){qt=.13;const s=S.lesson?.steps[S.step];if(!s)queue.length=0;else if(one(queue[0],s[3]))queue.shift()}
- const L=S.lesson;if(L&&S.step<L.steps.length){if(!S.won&&!queue.some(q=>q!=='W')&&L.steps[S.step][3](u,sim)){S.won=1.1;queue.length=0;if(sim.rate>5)sim.rate=1;document.body.classList.add('won');$('tour').querySelector('p').textContent='Got it'}else if(S.won&&(S.won-=dt)<=0){S.won=0;S.step++;document.body.classList.remove('won');draw()}}else document.body.classList.remove('won');
- const g=lit(),key=g.join();box.glow(g.map(k=>k==='CRS'?'':k),now/1000);if(key!==lk){lk=key;document.querySelectorAll('#deck [data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('lit',g.includes(k)||(k==='PWR'&&g.includes('CV')))})}
+ const L=S.lesson;if(L&&S.step<L.steps.length){if(!S.won&&!queue.some(q=>q!=='W')&&L.steps[S.step][3](u,sim)){S.won=1.1;S.ahead=1;queue.length=0;if(sim.rate>5)sim.rate=1;document.body.classList.add('won');$('tour').querySelector('p').textContent='Got it'}else if(S.won){while(S.step+S.ahead<L.steps.length&&L.steps[S.step+S.ahead][3](u,sim))S.ahead++;   // someone quick can finish the next steps too
+  if((S.won-=dt)>0)return paint(now,dt);S.won=0;S.step+=S.ahead;document.body.classList.remove('won');draw()}}else document.body.classList.remove('won');
+ paint(now,dt)};
+const paint=(now,dt)=>{const g=lit(),key=g.join();box.glow(g.map(k=>k==='CRS'?'':k),now/1000);if(key!==lk){lk=key;document.querySelectorAll('#deck [data-k]').forEach(b=>{const k=b.dataset.k;b.classList.toggle('lit',g.includes(k)||(k==='PWR'&&g.includes('CV')))})}
  if((acc+=dt)>.07){acc=0;G.draw(box.q,u);box.tex.needsUpdate=true;const w=Math.round(dial.clientWidth*Math.min(devicePixelRatio,2));if(w&&dial.width!==w)dial.width=dial.height=w;if(w)G.dial(dq,w,u)}if((lv+=dt)>.35){lv=0;live()}
  box.pose(dt);box.group.rotation.set(rot.x,rot.y,0);R.render(scene,cam)};
 $('toct').onclick=()=>$('toct').setAttribute('aria-expanded',$('toc').classList.toggle('open'));
