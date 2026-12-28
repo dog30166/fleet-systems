@@ -1,6 +1,6 @@
 # Fleet systems: read this first
 
-3D guides to how a flight school's training aircraft work, for students. Twenty-one aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+3D guides to how a flight school's training aircraft work, for students. Twenty-two aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
 
 ## Where it is published
 1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
@@ -44,7 +44,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all twenty-one aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/check.py` opens all twenty-two aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 
 ## Adding an aircraft
@@ -68,6 +68,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N9002E:** whether its Horton STOL kit's supplement changes any speeds, flaps or weights (the site uses standard 172N numbers with a warning); which O-320 version (the owner confirmed an O-320 and 40 gallons on December 28, 2026); whether a weight sheet newer than May 22, 2019 exists and whether the camera is fitted; propeller; oil filter; whether the wing has the kit's stall fences and where; whether the round dial behind the left control wheel is a clock; whether an autopilot is fitted (a breaker names one); seat color.
 - **N78RC:** its own SR20 handbook, 11934-002, is still to come from the owner. The numbers were checked against 11934-003, which is N168SR's. Check the guide against 11934-002 when it arrives.
 - **N6146Q, N91HL, N95787:** the fastest speed with windows open. The site uses 143 knots from an earlier 1978 handbook; one dated July 1, 1978 says 149 (page 2-3). Check each aircraft's own handbook.
+- **N49288:** where the transponder is, and whether the Collins nav radio, Collins DCE-400 and ADF on the school's list are still fitted (the July 2024 photo shows only a GNC 255A); the switch order, oil gauges and engine controls, which the control wheel hides in the photo; what the red light under the ammeter says (drawn as HIGH VOLTAGE); what the ridged round cover is; seat color; paint on the left side; whether a weight sheet newer than June 4, 2019 exists.
 - **N95787:** the engine version, and which radios are fitted now. The school page and the weight sheet disagree.
 
 - **N2853Z, cruise at 75% power:** the altitude that goes with 138 knots and its 75% range (handbook VB-910, 5-22 and 5-23): the range on the site is worked out from fuel burn.

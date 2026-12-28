@@ -147,7 +147,7 @@ c172n:{cr:[4.1,120,43,8.4], // hours, true airspeed, gallons, gallons an hour: 7
  o:[['Known ice','Not allowed','2-9'],['Fuel selector','BOTH for takeoff and landing','2-9'],['On the left or right tank','Level flight only','2-10'],['Usable fuel','40 of 43 gal','2-9'],['Fuel','100LL or 100','2-9'],['Flaps for takeoff','0 to 10°','2-9'],['Flaps for landing','0 to 40°','2-9'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-9']],
  c:{bag:'120 lb',cg:'38.5 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g, 4.4 utility',fuel:'40 gal',ice:'Not allowed'}},
 
-c152:{cr:[3.4,103,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75% at 6,000 ft, 2,500 rpm: handbook 5-13 says 105, less 2 because none of the four has wheel fairings. 3.4 hours with a 45-minute reserve from the 1979 handbook, pages ii and 5-17
+c152:{cr:[3.4,103,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75% at 6,000 ft, 2,500 rpm: handbook 5-13 says 105, less 2 because none of the five has wheel fairings. 3.4 hours with a 45-minute reserve from the 1979 handbook, pages ii and 5-17
  name:'Cessna 152',book:'1978 Cessna 152 handbook',scale:[30,165],look:'high',
  white:[35,85],green:[40,111],yellow:[111,149],red:[149],blue:[],
  flaps:[[85,'Any flap setting is fine.']],va:104,start:67,
@@ -547,6 +547,7 @@ const LIMIT_AC={
  N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020'},
  N3421E:{reg:'N3421E',t:'c172n',own:[['N3421E, empty','1,492 lb'],['N3421E, useful load','815 lb']],when:'February 2021',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check before you use these.'},
  N9002E:{reg:'N9002E',t:'c172n',own:[['N9002E, empty','1,506 lb'],['N9002E, useful load','801 lb'],['With its camera, empty','1,524 lb'],['With its camera, useful load','783 lb']],when:'May 2019',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one, or whether the camera is fitted now. Check before you use these.',note:'N9002E has a Horton STOL kit, which can change its stall, takeoff and landing speeds. These numbers are from a standard 1979 Cessna 172N handbook, without the kit. In its panel photo, the airspeed dial’s colored arcs match them. Use the handbook and supplements in the aircraft.'},
+ N49288:{reg:'N49288',t:'c152',own:[['N49288, empty','1,186 lb'],['N49288, useful load','484 lb']],when:'June 2019',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check the one in the aircraft.'},
  N49439:{reg:'N49439',t:'c152',own:[['N49439, empty','1,165 lb'],['N49439, useful load','505 lb']],when:'November 2018'},
  N6146Q:{reg:'N6146Q',t:'c152',own:[['N6146Q, empty','1,199 lb'],['N6146Q, useful load','476 lb']],when:'December 2018',note:'These numbers come from a 1978 Cessna 152 handbook. N6146Q is a 1981 model, so its own handbook may give different ones. Check it.'},
  N91HL:{reg:'N91HL',t:'c152',own:[['N91HL, empty','1,180 lb'],['N91HL, useful load','495 lb']],when:'May 2010',note:'These numbers come from a 1978 Cessna 152 handbook. N91HL is a 1982 model, so its own handbook may give different ones. Check it.'},
@@ -701,7 +702,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
 const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 
 /* ---------------- as a tab in a plane's own site ---------------- */
-const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968'],arrow:['N300KR','N82821'],archer:['N2380M','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC'],sr22:['N708ES']},HERE=KEYS[here]||[];
+const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49288','N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968'],arrow:['N300KR','N82821'],archer:['N2380M','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC'],sr22:['N708ES']},HERE=KEYS[here]||[];
 if(HERE.length){
  const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
  document.head.append(h('style',{textContent:TABCSS}));

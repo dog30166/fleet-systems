@@ -1,5 +1,5 @@
-// The four instrument panels, laid out from the photos on the school's website. Units are feet.
-// N49439 is tan all over. The other three are black on top with a woodgrain lower half.
+// The five instrument panels, laid out from the photos on the school's website. Units are feet.
+// N49439 is tan all over. N49288 is black on top with a plain brown lower half. The other three are black on top with a woodgrain lower half.
 {const {T,D,TAU}=A;
 // a flat face drawn on a canvas
 A.face=(id,w,h,pw,ph,draw,p,par)=>{const q=document.createElement('canvas');q.width=w;q.height=h;const t=new T.CanvasTexture(q);t.encoding=T.sRGBEncoding;t.anisotropy=8;const y=q.getContext('2d'),go=()=>{y.setTransform(1,0,0,1,0,0);y.fillStyle='#15181c';y.fillRect(0,0,w,h);y.textAlign='center';y.textBaseline='middle';draw(y,w,h);t.needsUpdate=true};go();document.fonts?.load('600 40px '+A.FONT).then(go).catch(()=>{});const m=A.put(new T.PlaneGeometry(pw,ph),A.M(id,0xffffff,.05,.6,{map:t}),p,par);m.userData.redraw=go;return m};
@@ -8,7 +8,7 @@ A.buildPanel=I0=>{const {M,put,G,cyl,box,ball,ring,face}=A,PZ=-1.7,FZ=PZ+.015,I=
 const chr=id=>M(id,0xc8d0d8,.9,.3),w0=id=>M(id,0xffffff,.1,.5),F=(q,k)=>q.font=`600 ${k}px `+A.FONT,arc=(q,a,b,r,w,c)=>{q.lineWidth=w;q.strokeStyle=c;q.beginPath();q.arc(0,0,r,(a-90)*D,(b-90)*D);q.stroke()};
 const needle=(g,r,w,m,z=.02,tail=.18)=>{const k=G(g,[0,0,z]);box(w,r*(1+tail),.006,m,[0,r*(1-tail)/2,0],k);cyl(w*1.1,w*1.1,.008,m,null,k,'z',16);return k};
 const skyC=document.createElement('canvas');skyC.width=skyC.height=256;const sky=A.panelSky=new T.CanvasTexture(skyC);sky.encoding=T.sRGBEncoding;{const q=skyC.getContext('2d');q.fillStyle='#3b8fdd';q.fillRect(0,0,256,128);q.fillStyle='#7a4a22';q.fillRect(0,128,256,128);q.fillStyle='#fff';q.fillRect(0,126,256,4);for(const d of [-2,-1,1,2])q.fillRect(108,128+d*17,40,2)}
-// each dial face is drawn once and shared by all four aircraft
+// each dial face is drawn once and shared by all five aircraft
 const TX={},tx=(key,draw)=>TX[key]??=(()=>{const q=document.createElement('canvas');q.width=q.height=384;const t=new T.CanvasTexture(q);t.encoding=T.sRGBEncoding;t.anisotropy=8;const x=q.getContext('2d'),go=()=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#0b0d10';x.fillRect(0,0,384,384);x.translate(192,192);x.scale(.375,.375);x.fillStyle=x.strokeStyle='#fff';x.textAlign='center';x.textBaseline='middle';draw(x);t.needsUpdate=true};go();document.fonts?.load('600 40px '+A.FONT).then(go).catch(()=>{});return t})();
 const aR=v=>-120+240*A.clamp(v,0,3500)/3500;
 const DR={asi:q=>{arc(q,asA(35),asA(85),420,26,'#fff');arc(q,asA(40),asA(111),455,30,'#2fa84f');arc(q,asA(111),asA(149),455,30,'#f0c020');for(let v=40;v<=160;v+=10)A.tick(q,asA(v),v%20?450:420,500,v%20?8:14);q.fillStyle='#ff3b2a';A.tick(q,asA(149),400,505,24);q.fillStyle='#fff';F(q,100);for(let v=40;v<=160;v+=20)A.polar(q,v,asA(v),320);F(q,72);q.fillText('KNOTS',0,150)},
@@ -25,22 +25,22 @@ const DR={asi:q=>{arc(q,asA(35),asA(85),420,26,'#fff');arc(q,asA(40),asA(111),45
  adf:q=>{for(let d=0;d<360;d+=10)A.tick(q,d,d%30?450:420,500,d%30?8:14);F(q,110);for(let d=0;d<360;d+=30)A.polar(q,{0:'N',90:'E',180:'S',270:'W'}[d]||d/10,d,335);F(q,90);q.fillText('ADF',0,190)}};
 const TAN='#c9ab86',TANH=0xc9ab86,BLK='#1d2024',BLKH=0x1d2024;
 // the wood grain (or plain tan) lower half, with every label drawn straight onto it
-const lower=(k,tan)=>(q,W,H)=>{const px=x=>(x+1.62)/3.24*W,py=y=>H-(y+.02)/.52*H,sc=W/3.24;if(tan){q.fillStyle=TAN;q.fillRect(0,0,W,H)}else{q.fillStyle='#5b321f';q.fillRect(0,0,W,H);let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<150;i++){q.strokeStyle=`rgba(${rnd()<.5?'32,14,8':'120,70,42'},${.12+rnd()*.3})`;q.lineWidth=1+rnd()*4;const y=rnd()*H,x=rnd()*W,l=W*(.1+rnd()*.35);q.beginPath();q.moveTo(x,y);q.bezierCurveTo(x+l*.3,y+rnd()*16-8,x+l*.6,y+rnd()*16-8,x+l,y+rnd()*10-5);q.stroke()}}
+const lower=(k,tan,brown)=>(q,W,H)=>{const px=x=>(x+1.62)/3.24*W,py=y=>H-(y+.02)/.52*H,sc=W/3.24;if(tan){q.fillStyle=TAN;q.fillRect(0,0,W,H)}else if(brown){q.fillStyle='#62301a';q.fillRect(0,0,W,H)}else{q.fillStyle='#5b321f';q.fillRect(0,0,W,H);let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;for(let i=0;i<150;i++){q.strokeStyle=`rgba(${rnd()<.5?'32,14,8':'120,70,42'},${.12+rnd()*.3})`;q.lineWidth=1+rnd()*4;const y=rnd()*H,x=rnd()*W,l=W*(.1+rnd()*.35);q.beginPath();q.moveTo(x,y);q.bezierCurveTo(x+l*.3,y+rnd()*16-8,x+l*.6,y+rnd()*16-8,x+l,y+rnd()*10-5);q.stroke()}}
  q.strokeStyle=tan?'#8d7657':'#2c150c';q.lineWidth=3;q.beginPath();q.moveTo(0,py(.265));q.lineTo(px(.94),py(.265));q.moveTo(px(.94),0);q.lineTo(px(.94),H);q.stroke();
  q.fillStyle=tan?'#2a2018':'#f2ece2';const t=(s,x,y,f=.032)=>{F(q,f*sc);q.fillText(s,px(x),py(y))};
  t('CARB HEAT',-.13,.455,.03);t('THROTTLE',.09,.465,.03);t('MIXTURE',.31,.465,.03);t('CABIN HT',.71,.455,.03);t('CABIN AIR',.87,.455,.03);t('PARK BRAKE',-1.42,.455,.03);
  t('PRIMER',-1.42,.245);t('MASTER',-1.22,.245);t('ALT  BAT',-1.22,.05,.026);t('PANEL LT',-.88,.245);t('TRIM',-.24,.2,.03);
  [['OFF',-70],['R',-34],['L',0],['BOTH',40],['START',84]].forEach(([s,a])=>t(s,-1.05+Math.sin(a*D)*.082*(s.length>3?1.18:1),.15+Math.cos(a*D)*.078,.022));
  t('WIND FLAPS',.5,.488,.022)};
-const build=(k,o)=>{const c=A.AC[k],tan=c.panel==='tan',Q=G(I),n=A.nds[k]={rk:[],cl:[],radio:[],yokes:[]};A.only[k].push(Q);
+const build=(k,o)=>{const c=A.AC[k],tan=c.panel==='tan',brown=c.panel==='brown',LOW=tan?TANH:brown?0x4a2413:0x4d2a1a,Q=G(I),n=A.nds[k]={rk:[],cl:[],radio:[],yokes:[]};A.only[k].push(Q);
  const bg=tan?TANH:BLKH,um=()=>M(P,bg,.05,.8);
  // upper half: three separate plates, like the photos
  const sh=(x0,x1,y0,y1,rl,rr)=>{const s=new T.Shape();s.moveTo(x0,y0);s.lineTo(x1,y0);s.lineTo(x1+(rr?.02:0),y1-.3*!!rr);if(rr)s.quadraticCurveTo(x1-.02,y1-.06,x1-.3,y1);else s.lineTo(x1,y1);s.lineTo(x0+(rl?.3:0),y1);if(rl)s.quadraticCurveTo(x0+.02,y1-.06,x0-.02,y1-.3);s.closePath();return new T.ExtrudeGeometry(s,{depth:.08,bevelEnabled:false,curveSegments:16})};
  put(sh(-1.6,.02,.48,1.36,1,0),um(),[0,0,PZ-.09],Q);put(sh(.03,.67,.48,1.36,0,0),M(P,0x15181c,.1,.7),[0,0,PZ-.1],Q);put(sh(.68,1.6,.48,1.36,0,1),um(),[0,0,PZ-.09],Q);
  {const m=M(P,0x14171b,.15,.7),t=new T.Shape();t.moveTo(-1.64,.84);t.quadraticCurveTo(-1.62,1.3,-1.25,1.42);t.quadraticCurveTo(0,1.56,1.25,1.42);t.quadraticCurveTo(1.62,1.3,1.64,.84);t.lineTo(1.59,.84);t.quadraticCurveTo(1.56,1.28,1.24,1.355);t.lineTo(-1.24,1.355);t.quadraticCurveTo(-1.56,1.28,-1.59,.84);put(new T.ExtrudeGeometry(t,{depth:.42,bevelEnabled:false,curveSegments:20}),m,[0,0,PZ-.3],Q)}
  // lower half and the part that hangs down around the trim wheel
- box(3.24,.5,.08,M(P,tan?TANH:0x4d2a1a,.05,.7),[0,.23,PZ-.05],Q);face(P,2200,354,3.24,.52,lower(k,tan),[0,.24,FZ-.008],Q);
- {const s=new T.Shape();s.moveTo(-.33,.0);s.lineTo(.36,.0);s.lineTo(.27,-.24);s.lineTo(-.24,-.24);s.closePath();put(new T.ExtrudeGeometry(s,{depth:.1,bevelEnabled:false}),M('pl.console',tan?TANH:0x4d2a1a,.05,.7),[0,0,PZ-.08],Q);
+ box(3.24,.5,.08,M(P,LOW,.05,.7),[0,.23,PZ-.05],Q);face(P,2200,354,3.24,.52,lower(k,tan,brown),[0,.24,FZ-.008],Q);
+ {const s=new T.Shape();s.moveTo(-.33,.0);s.lineTo(.36,.0);s.lineTo(.27,-.24);s.lineTo(-.24,-.24);s.closePath();put(new T.ExtrudeGeometry(s,{depth:.1,bevelEnabled:false}),M('pl.console',LOW,.05,.7),[0,0,PZ-.08],Q);
   const cm=M('pl.console',o.ped,.05,.8),d=new T.Shape();d.moveTo(PZ-.1,-.2);d.lineTo(PZ+.02,-.24);d.lineTo(PZ+.42,-1.18);d.lineTo(PZ+.56,-1.34);d.lineTo(PZ-.3,-1.34);d.lineTo(PZ-.3,-.2);d.closePath();const p=put(new T.ExtrudeGeometry(d,{depth:.4,bevelEnabled:false}),cm,[.22,0,0],Q);p.rotation.y=-Math.PI/2;for(let i=0;i<7;i++){const f=i/7,b=box(.3,.02,.02,M('pl.console',0x0d0f12,.1,.9),[.02,-.6-f*.5,PZ+.175+f*.213],Q)}}
  const dial=(x,y,r,key,id=P)=>{const g=G(Q,[x,y,FZ]);put(new T.CircleGeometry(r,44),M(id,0xffffff,.05,.6,{map:tx(key,DR[key])}),null,g);ring(r*.98,r*.07,M(id,tan?0x15181c:0x33393f,.4,.45),g);return g};
  const plate=(x,y,w,h,L,id,f=30,b=tan?TAN:BLK,cc=tan?'#2a2018':'#e6ebf0',z=0)=>face(id,Math.round(w*900),Math.round(h*900),w,h,(q,W,H)=>{q.fillStyle=b;q.fillRect(0,0,W,H);q.fillStyle=cc;F(q,f);L.forEach((t,i)=>q.fillText(t,W/2,H*(i+.5)/L.length+1))},[x,y,FZ+z],Q);
@@ -55,9 +55,9 @@ const build=(k,o)=>{const c=A.AC[k],tan=c.panel==='tan',Q=G(I),n=A.nds[k]={rk:[]
  {const g=G(Q,[X[1],Y[1],FZ]);n.hi=G(g,[0,0,.006]);put(new T.CircleGeometry(R1*.95,48),M(P,0xffffff,.05,.6,{map:tx('hi',DR.hi)}),null,n.hi);ring(R1*.98,R1*.07,M(P,0x33393f,.4,.45),g);const m=M(P,0xffa14a,.1,.5);box(.012,.09,.006,m,[0,0,.024],g);box(.075,.01,.006,m,[0,.012,.024],g);box(.034,.008,.006,m,[0,-.036,.024],g);cyl(.02,.02,.03,M(P,0x14171b,.2,.4),[-R1*.86,-R1*.98,.02],g,'z',20)}
  n.vsi=needle(dial(X[2],Y[1],R1,'vsi'),R1*.8,.011,w);
  {const id='pl.cdi',g=dial(X[3],Y[0],R1,'cdi',id),m=w0(id);n.cdi={v:box(.007,R1*1.05,.006,m,[0,0,.012],g),h:box(R1*1.05,.007,.006,m,[0,0,.014],g),f:box(.05,.024,.006,M(id,0xe23b2e,.1,.5),[.05,.035,.018],g)};cyl(.02,.02,.03,M(id,0x14171b,.2,.4),[-R1*.86,-R1*.98,.02],g,'z',20)}
- if(o.clock){const r=.1,g=dial(-.785,1.06,r,'clock','pl.clock');n.clk=[needle(g,r*.9,.007,w0('pl.clock')),needle(g,r*.58,.012,w0('pl.clock'),.016)]}else blank(-.785,1.06,.1);
+ if(o.clock){const r=.1,g=dial(-.785,1.06,r,'clock','pl.clock');n.clk=[needle(g,r*.9,.007,w0('pl.clock')),needle(g,r*.58,.012,w0('pl.clock'),.016)]}else if(o.dig)o.dig({Q,x:-.785,y:1.06,n,plate});else blank(-.785,1.06,.1);
  n.suc=needle(dial(o.sx,.9,.05,'suct','pl.suct'),.04,.006,w0('pl.suct'));
- {const [x,y]=o.tag;plate(x,y,.2,.045,[k],P,30,o.tb||'#14171b',o.tb?'#1b1f24':'#fff',.004)}plate(-1.43,.93,.31,.035,['MANEUVER SPEED 104 KIAS'],P,19,tan?'#f2f0ea':BLK,tan?'#2a2018':'#e6ebf0',.002);
+ {const [x,y]=o.tag;plate(x,y,.2,.045,[k],P,30,o.tb||'#14171b',o.tb?'#1b1f24':'#fff',.004)}plate(...(o.mv||[-1.43,.93]),.31,.035,['MANEUVER SPEED 104 KIAS'],P,19,tan?'#f2f0ea':BLK,tan?'#2a2018':'#e6ebf0',.002);
  // the sixth hole holds something different in every aircraft
  o.six({Q,x:X[3],y:Y[1],dial,plate,blank,knb,n});
  /* warning lights */
@@ -67,6 +67,8 @@ const build=(k,o)=>{const c=A.AC[k],tan=c.panel==='tan',Q=G(I),n=A.nds[k]={rk:[]
  const unit=(id,y,h,dr,W=.6)=>{box(W,h-.006,.05,M(id,0x15181c,.2,.6),[.35,y,PZ],Q);n.radio.push(face(id,Math.round(W*1300),Math.round(h*1300),W-.014,h-.014,dr,[.35,y,PZ+.027],Q))};
  const RD={audio:(y,h)=>unit('pl.audio',y,h,(y,w,h)=>{[['#3b8fdd','O'],['#e39a1c','M'],['#e8ecef','A']].forEach(([cc,t],i)=>{y.fillStyle=cc;y.beginPath();y.arc(50+i*50,h*.3,17,0,TAU);y.fill()});['SPKR','NAV','COM','ADF','MKR'].forEach((t,i)=>{y.fillStyle='#8d98a3';y.fillRect(250+i*96-5,h*.42,10,h*.38);y.fillStyle='#dfe5ea';F(y,24);y.fillText(t,250+i*96,h*.24)});kn(y,100,h*.72,18)}),
   spk:(y,h)=>unit('pl.audio',y,h,(y,w,h)=>{y.fillStyle='#dfe5ea';F(y,26);y.fillText('SPEAKER',w*.45,h*.2);y.fillText('PHONE',w*.45,h*.86);['OFF','NAV','COM'].forEach((t,i)=>{y.fillStyle='#8d98a3';y.fillRect(w*(.32+i*.14)-5,h*.36,10,h*.3);y.fillStyle='#dfe5ea';F(y,20);y.fillText(t,w*(.39+i*.14),h*.52)});kn(y,w*.86,h*.4,14)}),
+  // Garmin GNC 255A: one screen with the com side on the left and the nav side on the right
+  gnc:(y,h)=>unit('pl.nav',y,h,(y,w,h)=>{y.fillStyle='#07131f';y.fillRect(w*.24,h*.1,w*.5,h*.48);if(lit()){y.fillStyle='#e6f0ff';F(y,h*.2);y.fillText('119.90',w*.37,h*.24);y.fillText('108.60',w*.62,h*.24);y.fillStyle='#7fb2ff';F(y,h*.15);y.fillText('121.50',w*.37,h*.46);y.fillText('110.30',w*.62,h*.46)}kn(y,w*.1,h*.27,17);kn(y,w*.1,h*.76,17);kn(y,w*.9,h*.7,24);bt(y,w*.87,h*.26,48,26,'C/N',18);['','','','','',''].forEach((t,i)=>bt(y,w*(.24+i*.1),h*.82,36,22,t))}),
   nav:(y,h,nm)=>unit('pl.nav',y,h,(y,w,h)=>{lcd(y,w*.27,h*.34,w*.36,h*.36,lit()?'119.90':'');lcd(y,w*.72,h*.34,w*.36,h*.36,lit()?'108.60':'');for(const [q,r] of [[.08,18],[.42,18],[.56,18],[.92,18]])kn(y,w*q,h*.78,r);y.fillStyle='#cfd8e0';F(y,20);y.fillText('COMM',w*.25,h*.82);y.fillText('NAV',w*.74,h*.82)}),
   xpdr:(y,h)=>unit('pl.xpdr',y,h,(y,w,h)=>{lcd(y,w*.5,h*.34,w*.44,h*.5,lit()?'1200  ALT':'','#9fe0ff',h*.36);for(let i=0;i<8;i++)bt(y,60+i*82,h*.83,66,h*.22,''+i,22);[['OFF',.08,.25],['STBY',.18,.25],['ON',.08,.5],['ALT',.18,.5],['FUNC',.82,.25],['VFR',.92,.25],['CLR',.82,.5],['CRSR',.92,.5]].forEach(([t,a,b])=>bt(y,w*a,h*b,62,h*.2,t,18))}),
   adf:(y,h)=>unit('pl.adf',y,h,(y,w,h)=>{lcd(y,w*.55,h*.3,w*.26,h*.34,lit()?' 359 ':'');kn(y,w*.36,h*.76,22);kn(y,w*.55,h*.76,22);kn(y,w*.74,h*.76,22);kn(y,w*.1,h*.6,16);y.fillStyle='#cfd8e0';F(y,24);y.fillText('ADF',w*.12,h*.24)}),
@@ -102,6 +104,13 @@ const build=(k,o)=>{const c=A.AC[k],tan=c.panel==='tan',Q=G(I),n=A.nds[k]={rk:[]
   for(const j of [-1,1]){const q=new T.CatmullRomCurve3([[j*.2,-.14,.02],[j*.36,-.14,.02],[j*.43,-.1,.03],[j*.42,.12,.04],[j*.36,.28,.05]].map(v=>new T.Vector3(...v)));put(new T.TubeGeometry(q,24,.036,10),m,null,h);const t=ball(.046,m,[j*.355,.29,.05],h);t.scale.set(1.25,.8,1.1)}cyl(.013,.013,.03,M(id,0xd23a2a,.2,.4),[-.355,.33,.05],h);return{g,h}});
  return{Q}};
 const LV=l=>{l(-1.09,.9,'lo',['LOW VOLTS',-.09,0,.13]);l(-1.0,.9,'va',['LOW VAC',.08,0,.11])};
+build('N49288',{ped:0x8f8455,sx:-1.215,tag:[-.785,1.225],mv:[-.785,1.285],stack:[['plain',1.235,.235],['gnc',1.03,.17],['plain',.715,.45]],mid:'',co:[1.08,.9],sw:[['x','DOME'],['pheat','PITOT'],['nav','NAV'],['-',''],['bcn','BCN'],['land','LAND']],
+ lamps:l=>l(1.5,.95,'hv',['HIGH VOLTAGE',-.14,0,.18]),
+ // a digital exhaust and cylinder temperature gauge sits where most have a clock
+ dig:({Q,x,y,n,plate})=>{const id='pl.egt',r=.105,g=G(Q,[x,y,FZ]);cyl(r,r,.02,M(id,0x1a1c20,.2,.6),null,g,'z',44);ring(r*.98,.008,M(id,0x33393f,.4,.45),g);n.radio.push(face(id,300,110,.15,.055,(q,w,h)=>{q.fillStyle='#9aa392';q.fillRect(0,0,w,h);if(n.on!==false){q.fillStyle='#14170f';F(q,92);q.fillText(n.egtv||'1400',w/2,h/2+4)}},[0,.03,.013],g));face(id,300,60,.15,.03,(q,w,h)=>{q.fillStyle='#1a1c20';q.fillRect(0,0,w,h);q.fillStyle='#f0f3f6';F(q,44);q.fillText('EGT',56,h/2);q.fillText('CHT',w-56,h/2)},[0,-.025,.013],g);const t=cyl(.006,.006,.045,chr(id),[-.012,-.055,.03],g,'z',12);t.rotation.y=-.5;
+  plate(x,.9,.21,.05,['NAV LIGHTS MUST STAY','ON FOR ADS-B OUT'],P,15,'#0b0d10','#f4f6f8',.002)},
+ // the sixth hole has a ridged round cover, and the intercom is low on the right
+ six:({Q,x,y,blank,knb})=>{blank(x,y,.142);for(const r of [.045,.07,.095,.12])ring(r,.006,M('pl.blank',0x33393f,.2,.6),Q,'xy',[x,y,FZ+.01]);const id='pl.icom';box(.26,.09,.03,M(id,0x15181c,.2,.5),[1.28,.62,FZ+.015],Q);for(const e of [-.08,.05])cyl(.018,.018,.04,M(id,0x2b3138,.2,.5),[1.28+e,.61,FZ+.045],Q,'z',16);cyl(.009,.009,.012,M(id,0xd23a2a,.2,.4),[1.28,.635,FZ+.034],Q,'z',12)}});
 build('N49439',{ped:0xd3b56b,clock:1,sx:-1.06+.02,tag:[-.785,1.27],stack:[['nav',1.25,.2],['xpdr',1.07,.14],['plain',.76,.44,1]],mid:'',co:[1.18,1.18],sw:[['x','DOME'],['pheat','PITOT'],['nav','NAV'],['-',''],['bcn','BCN'],['land','LAND']],
  lamps:l=>l(1.5,.95,'hv',['HIGH VOLTAGE',-.13,0,.18]),
  six:({Q,x,y,blank})=>{blank(x,y,.13);box(.12,.16,.05,M('pl.icom',0x15181c,.2,.5),[x,y,FZ+.02],Q);const id='pl.icom';for(const [a,b] of [[-.025,.04],[.025,.04]])cyl(.016,.016,.03,M(id,0xdfe2e4,.3,.4),[x+a,y+b,FZ+.055],Q,'z',16);box(.02,.03,.02,chr(id),[x,y-.03,FZ+.05],Q)}});
