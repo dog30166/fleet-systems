@@ -35,7 +35,7 @@ def run(job):
                 no+=[f'{w} {p}: {x}' for x in r];want(pg.evaluate("location.hash")=='#phak-'+p,f'address for {p}')
             f.evaluate("t=>location.hash=t+'-quiz'",t['id']);pg.wait_for_timeout(200);n=len(t['quiz'])
             for right in (True,False):
-                f.evaluate("r=>document.querySelectorAll('.q').forEach((q,i)=>{const Q=A.S.topic.quiz[i];q.querySelectorAll(':scope>button')[r?Q.ok:(Q.ok+1)%3].click()})",right)
+                f.evaluate("r=>document.querySelectorAll('.q').forEach((q,i)=>{const Q=A.S.topic.quiz[i];q.querySelectorAll(':scope>button')[r?Q.ok:(Q.ok+1)%Q.a.length].click()})",right)
                 want(f.text_content('.score').startswith(f'{n if right else 0} right out of {n}'),f"quiz score in {t['id']}");f.click('text=Start the quiz over')
             f.evaluate("t=>location.hash=t+'-next'",t['id']);pg.wait_for_timeout(200)
             if t['table']:want(f.evaluate("()=>{const s=document.querySelector('.pl select');return [...s.options].filter(o=>{s.value=o.value;s.onchange();return !document.querySelectorAll('#more td').length||/undefined|NaN/.test(document.querySelector('#more').textContent)}).map(o=>o.value).join()}")=='',f"a speed for every aircraft in {t['id']}")
@@ -46,6 +46,8 @@ def run(job):
             want(M=={'ge':[1.4,23.5,47.6],'va':[105,98,90],'least':1,'vg':['Stalls','Bends','Is fine','Can break']},f'numbers: {M}')
             f.evaluate("()=>location.hash='turns-rate'");pg.wait_for_timeout(300)
             for tas,ft in ((120,'2,215'),(240,'8,860')):f.evaluate("v=>{const r=document.querySelector('#c-tas');r.value=v;r.oninput();A.showNow()}",tas);want(ft in f.text_content('#gauges'),f'turn radius at {tas}')
+            for page,sets,want_ in (('turns-canyon',{'tas':120},'4,430 ft'),('turns-canyon',{'tas':140},'6,030 ft'),('fast-corner',{'h':0},'Mach 0.23'),('fast-corner',{'h':38000},'Mach 0.50'),('weight-seats',{'pp':200,'bag':0},'12 gal'),('turns-std',{'tas':350},'44°'),('loads-gstall',{'n':4},'100 kt')):
+                f.evaluate("p=>location.hash=p",page);pg.wait_for_timeout(200);f.evaluate("o=>{for(const k in o){const r=document.querySelector('#c-'+k);r.value=o[k];r.oninput()}A.showNow()}",sets);want(want_ in f.text_content('#gauges'),f'{page} {sets}: '+f.text_content('#gauges'))
         else:
             for page,set_,ok in (('slow','A.S.kt=49',True),('slow','A.S.kt=47',False),('turn','A.S.bank=60;A.S.tkt=69',True),('turn','A.S.bank=60;A.S.tkt=67',False)):
                 f.evaluate("p=>location.hash='stalls-'+p",page);pg.wait_for_timeout(200);f.evaluate("s=>eval(s)",set_);pg.wait_for_timeout(2500)

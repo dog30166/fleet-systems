@@ -3,7 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
- ['December 29, 2026','Added ten lessons on chapter 5 of the FAA’s Pilot’s Handbook (PHAK), Aerodynamics of Flight: the four forces and drag, wingtip swirls and ground effect, stalls, stability, wing shapes, turns, the propeller, load factors, weight and balance, and high-speed flight. Each has pictures you can move, a quiz, what to read next, and links to each aircraft’s own pages. Open them from the top of the home page.'],
+ ['December 29, 2026','Added ten lessons on chapter 5 of the FAA’s Pilot’s Handbook (PHAK), Aerodynamics of Flight. They cover the four forces and drag, wingtip vortices and ground effect, stalls, stability, wing shapes, turns, the propeller, load factors, weight and balance, and high-speed flight. There are 67 pages with pictures you can move, a quiz for each lesson, what to read next, and links to each aircraft’s own pages. Open them from the top of the home page.'],
  ['December 29, 2026','The Seneca guide now shows what would change if it were a conventional twin, with both propellers turning the same way. New pages and a tour explain P-factor, accelerated slipstream, spiraling slipstream and torque. Find them in the One engine tab.'],
  ['December 28, 2026','Every guide now has a Pause button at the bottom left of the 3D picture, on tours too. On a keyboard, press P to pause or play.'],
  ['December 28, 2026','Added Weight and balance and Performance tabs to every aircraft except the SR20 N924JT, whose weight sheet isn’t available yet. Each one opens with that aircraft’s own empty weight and uses the numbers from its type’s handbook, with the page.'],

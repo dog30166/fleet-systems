@@ -1,5 +1,7 @@
 # PHAK topics: facts and sources (December 29, 2026)
 
+The lessons were made much fuller on December 29, 2026, after the owner said they read like a summary. The whole chapter (5-1 to 5-51) was read and compared with them. Left out on purpose: vectored thrust, weight-shift and powered parachute controls (5-13), and the second way to work out a turn's radius (5-40).
+
 SOURCES
 - PHAK chapter 5, Aerodynamics of Flight: https://www.faa.gov/sites/faa.gov/files/07_phak_ch5_0.pdf, linked from the FAA's chapter 5 page that day. The page numbers are the printed ones.
 - Airplane Flying Handbook (AFH) chapter 5: https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf
@@ -19,6 +21,17 @@ THE OTHER NINE LESSONS (PHAK pages)
 - Weight: 5-40 to 5-44; 100 lb over is 380 lb at 3.8 G.
 - High speed: 5-44 to 5-49; figure 5-64 for Mach 0.50, 0.72 and 0.77; figure 5-68, Mach 0.85 feels like 0.70. Speed of sound 661 knots at sea level, 574 at FL380 (5-46).
 
+PAGES ADDED WHEN THE LESSONS WERE MADE FULLER
+- Forces: 5-3 angle at three speeds (12, 6, 3 degrees, figure 5-3); 5-4, 5-5 lift and drag equations, density, wing area, L/D (its example wing: best at 6, drag climbs from 14, lift peaks at 20); 5-6, 5-7 form, interference, skin friction; 5-7, 5-8 downwash; 5-8 CG and center of pressure. From other chapters: indicated and true airspeed (8), reversed command, range, and L/D not changing with weight (11).
+- Ground effect: 5-11, 5-12 what changes going in and coming out. Quartering tailwind: AC 90-23G.
+- Stalls: 5-25 root first, twist, stall strips, why the nose drops, aft CG; 5-26 ice, 0.8 mm costs 25% of lift; 5-26 to 5-28 angle of attack indicators. AFH 5-20 be reluctant to pass 30 degrees of bank base to final. AFH 5-22 a spin needs a stall and yaw.
+- Stability: 5-13, 5-14 moments, 20% MAC; 5-15 maneuverability, controllability; 5-16, 5-17 power and thrust line; 5-18, 5-19 four things for roll; 5-19 the heading isn't restored.
+- Turns: 5-23 standard rate. The PHAK says a 44 degree bank leaves "about 79 percent" of the lift pointing up; cos 44 is 72%, so the page says 72. 5-39 49 degrees at 240 knots. 5-41 canyon. The PHAK says "about 4,000 feet" for the 120 knot airplane; twice its own radius is 4,430, so the page uses that.
+- Propeller: 5-29 "74-48", 80%, 2 to 4 degrees (5-30 says 1 to 4); 5-30 constant speed, manifold pressure first when reducing.
+- Loads: 5-34 categories; 5-35 stall speed and load; 5-36, 5-37 loads in stalls, spins, chandelles. The PHAK's 5-36 says 112 knots is 4 G for a 60 knot stall; it works out to 3.5, so it isn't quoted.
+- Weight: 5-42 structure and baggage; 5-43 one or two inches; 5-44 front limit. The loading page uses N484ER's empty weight from `limits.js`.
+- High speed: 5-44 to 5-51. The Mach page works out from 152 and 306 knots calibrated and Mach 0.82 in the standard atmosphere, and gives the PHAK's 0.23, 0.50 and 31,000 ft.
+
 STALLS AND ANGLE OF ATTACK
 PHAK 5-2 what the angle is. 5-3 angle at different speeds, and slowing to the critical angle. 5-4, 5-5 lift curve (its example wing peaks at 20 degrees). 5-25 a stall is passing the critical angle, at any attitude or speed; lift drops but doesn't stop; critical angle about 16 to 20 degrees, the same whatever the speed, weight, load or density altitude; low speed, high speed and turning stalls; pulling out of a dive at 100 knots. 5-26 level turns, the nose dropping and the wing flying again, frost and ice. 5-27 the angle is the same for a given configuration (flaps change it). 5-34 60 degrees of bank is 2 G; stall speed grows with the square root of the load; normal category limit 3.8 G. 5-35 an airplane that stalls at 50 knots stalls at 100 with 4 G.
 AFH 5-15, 5-16 recovery order: autopilot off, nose down, wings level, power as needed, back to the path. Power doesn't end a stall.
@@ -32,4 +45,7 @@ SIMPLIFIED, AND THE PAGE SAYS SO
 - Air density is the standard atmosphere. The PHAK says 18,000 ft has half the density of sea level; the standard figure is nearer 57%, so the slider stops at 14,000 and the page doesn't quote it.
 - Ground effect between the PHAK's three points is joined with a smooth line. The 172S wing is about a fifth of its span up with the wheels on the ground, measured on the site's own model.
 - Wake page: starts 100 ft apart and 150 ft up, sinks 500 ft a minute, stops at 25 ft, then slides at 3 knots.
+- Ice page: the 25% is the PHAK's. The smaller critical angle (12.5) is made up.
+- L/D page: worked out from the drag curve above, so its best angle (about 6 degrees) comes from best glide speed. The drop past 13 degrees is made up.
+- The lever (300 lb at 4 ft), the angle of attack gauge, how power moves the nose, the boundary layer, the deep stall angles and the example jet are made up to show the idea.
 - Made up to show the idea: arrow lengths, the size of every roll, swing and nudge, where the balance point turns unstable, how a stall spreads, the example propeller blade (38 inches, 2,500 rpm, shaped for 110 knots), and the shock wave picture.
