@@ -34,6 +34,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - One folder per type: `seneca c172s c172n c152 archer warrior arrow dakota sr20 sr22`. In each `js/`:
   - `kit.js` drawing helpers (same file everywhere except the Seneca), `home.js` link back to the home page (same file everywhere)
   - `plane.js` body and paint, `frame.js` structure, `panel.js` instrument panel (`cockpit.js` in the SR20)
+  - `conv.js` (Seneca only): the pictures for the pages that pretend it's a conventional twin (P-factor, accelerated and spiraling slipstream, torque). `S.conv` turns both propellers clockwise, on those pages only. Directions come from FAA handbooks and training notes; the sizes and the extra rudder (1.2 in `app.js`) are made up, and the pages say so.
   - SR20 only: `pick.js` chooses which files load. N924JT is a G6 with its own full set in `js/g6/`; the other two use the files in `js/`.
   - `engine.js`, `lever.js` (propeller or throttle parts), `fuelelec.js`, `instruments.js`, and `gear.js`, `heat.js`, `ice.js` where fitted
   - `efis.js`, `efisunit.js` glass screens, the same in the Archer, Dakota and SR22
