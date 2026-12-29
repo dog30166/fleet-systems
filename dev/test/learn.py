@@ -22,6 +22,10 @@ def run(job):
         else:return no+['did not open']
         T=f.evaluate("()=>TOPICS.map(t=>({id:t.id,pages:t.pages.map(p=>p.id),quiz:t.quiz.map(q=>[q.ok,q.a.length,q.go]),table:!!t.planes.row}))")
         want(f.evaluate("()=>document.querySelectorAll('.less button').length")==len(T),'lesson list')
+        # each chapter opens and closes on its own
+        want(f.evaluate("()=>[...document.querySelectorAll('#more .ch')].map(d=>[d.open,d.querySelectorAll('.less button').length].join(' ')).join()")=='true 3,false 10','chapters on the list of lessons')
+        f.click('#more .ch:nth-of-type(2)>summary');want(f.is_visible('#more .ch:nth-of-type(2) .less'),'chapter 5 opens');f.click('#more .ch:nth-of-type(1)>summary');want(not f.is_visible('#more .ch:nth-of-type(1) .less'),'chapter 4 closes')
+        f.evaluate("()=>location.hash='air-mix'");pg.wait_for_timeout(300);want(f.evaluate("()=>document.querySelector('#tocl .ch').open") and 'Chapter 4' in f.text_content('#book'),'the chapter you read opens itself')
         for n,t in enumerate(T):
             if n%2!=part or only and t['id'] not in only:continue
             for q in t['quiz']:want(q[2] in t['pages'] and q[0]<q[1],f"quiz link in {t['id']}")
@@ -45,12 +49,12 @@ def run(job):
             f.evaluate("()=>location.hash='lift-press'");pg.wait_for_timeout(300);W="()=>document.querySelector('#stage').clientWidth";a=f.evaluate(W);f.click('#bigb');want(f.evaluate(W)==w>a and not f.is_visible('#side'),'bigger picture');f.click('#bigb');want(f.evaluate(W)==a and f.is_visible('#side'),'back from the bigger picture')
         # numbers the pages quote
         if part==0:
-            M=f.evaluate("()=>{const m=A.lessonMath,r=v=>Math.round(v*10)/10;return{ge:[m.ge(1),m.ge(.25),m.ge(.1)].map(r),va:[m.va(2550),m.va(2200),m.va(1900)],least:r(m.PAR(m.BG)+m.IND(m.BG)),vg:[A.vgAt(92,2.2)[0],A.vgAt(150,5)[0],A.vgAt(120,1)[0],A.vgAt(230,1)[0]]}}")
-            want(M=={'ge':[1.4,23.5,47.6],'va':[105,98,90],'least':1,'vg':['Stalls','Bends','Is fine','Can break']},f'numbers: {M}')
+            M=f.evaluate("()=>{const m=A.lessonMath,r=v=>Math.round(v*10)/10;return{ge:[m.ge(1),m.ge(.25),m.ge(.1)].map(r),da:[m.DA(8000,26.7,.85),m.DA(8000,26.7)].map(v=>Math.round(v/50)*50),va:[m.va(2550),m.va(2200),m.va(1900)],least:r(m.PAR(m.BG)+m.IND(m.BG)),vg:[A.vgAt(92,2.2)[0],A.vgAt(150,5)[0],A.vgAt(120,1)[0],A.vgAt(230,1)[0]]}}")
+            want(M=={'ge':[1.4,23.5,47.6],'da':[11550,11100],'va':[105,98,90],'least':1,'vg':['Stalls','Bends','Is fine','Can break']},f'numbers: {M}')
             f.evaluate("()=>location.hash='turns-rate'");pg.wait_for_timeout(300)
             for tas,ft in ((120,'2,215'),(240,'8,860')):f.evaluate("v=>{const r=document.querySelector('#c-tas');r.value=v;r.oninput();A.showNow()}",tas);want(ft in f.text_content('#gauges'),f'turn radius at {tas}')
-            for page,sets,want_ in (('turns-canyon',{'tas':120},'4,430 ft'),('turns-canyon',{'tas':140},'6,030 ft'),('fast-corner',{'h':0},'Mach 0.23'),('fast-corner',{'h':38000},'Mach 0.50'),('weight-seats',{'pp':200,'bag':0},'12 gal'),('turns-std',{'tas':350},'44°'),('loads-gstall',{'n':4},'100 kt'),('lift-tube',{'w':50},'Down 102 lb')):
-                f.evaluate("p=>location.hash=p",page);pg.wait_for_timeout(200);f.evaluate("o=>{for(const k in o){const r=document.querySelector('#c-'+k);r.value=o[k];r.oninput()}A.showNow()}",sets);want(want_ in f.text_content('#gauges'),f'{page} {sets}: '+f.text_content('#gauges'))
+            for page,sets,want_ in (('turns-canyon',{'tas':120},'4,430 ft'),('turns-canyon',{'tas':140},'6,030 ft'),('fast-corner',{'h':0},'Mach 0.23'),('fast-corner',{'h':38000},'Mach 0.50'),('weight-seats',{'pp':200,'bag':0},'12 gal'),('turns-std',{'tas':350},'44°'),('loads-gstall',{'n':4},'100 kt'),('lift-tube',{'w':50},'Down 102 lb'),('air-baro',{'alt':18000},'14.94'),('air-std',{'alt':8000},'−1°C'),('air-push',{'b':14.6},'14 lb'),('dens-palt',{'el':3000,'set':29.42},'3,470 ft'),('dens-palt',{'el':3000,'set':30.42},'2,540 ft'),('dens-da',{'el':5000,'t':30},'7,800 ft'),('dens-da',{'el':0,'t':-10},'−3,130 ft'),('dens-perf',{'el':5000,'t':30},'2,975 ft')):
+                f.evaluate("p=>location.hash=p",page);f.wait_for_function("([p,k])=>A.S.topic.id+'-'+A.S.page.id===p&&document.querySelector('#c-'+k)",arg=[page,[*sets][0]],timeout=9000);f.evaluate("o=>{for(const k in o){const r=document.querySelector('#c-'+k);r.value=o[k];r.oninput()}A.showNow()}",sets);want(want_ in f.text_content('#gauges'),f'{page} {sets}: '+f.text_content('#gauges'))
         else:
             for page,set_,ok in (('slow','A.S.kt=49',True),('slow','A.S.kt=47',False),('turn','A.S.bank=60;A.S.tkt=69',True),('turn','A.S.bank=60;A.S.tkt=67',False)):
                 f.evaluate("p=>location.hash='stalls-'+p",page);pg.wait_for_timeout(200);f.evaluate("s=>eval(s)",set_);pg.wait_for_timeout(2500)

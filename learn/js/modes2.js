@@ -7,7 +7,7 @@ const PR=h=>h<36089?(1-6.8756e-6*h)**5.2559:.22336*Math.exp(-(h-36089)/20806),ST
 const MACH=(c,h)=>Math.sqrt(5*(((((1+.2*(c/661.47)**2)**3.5-1)/PR(h)+1)**(2/7))-1)),SND=h=>38.967854*Math.sqrt(STD(h)+273.15);
 const EMPTY=LIMIT_AC.N484ER.wb.w,FULL=2550;
 // lift for the drag it costs, as a share of the best, from the same drag curve as the drag page. Past 13 degrees the air starts letting go, which costs more
-Object.assign(A.lessonMath,{DEN,MACH,SND,EMPTY});
+Object.assign(A.lessonMath,{PR,STD,DEN,MACH,SND,EMPTY});
 const MOVES=[['Flying straight',1,1,'The wings carry just the weight.'],['45° level turn',1,1.41,'A little over 1.4 times the weight. Past here the load builds quickly.'],['60° level turn',1,2,'Twice the weight, for as long as you hold the turn.'],['Stall from level flight',0,1,'The stall itself adds no load. It can drop toward zero, and you feel light in the seat.'],['Stall recovery',1,2.5,'2 to 2.5 Gs if you let the speed build a little, then pull up gradually. An abrupt pull can stall it again.'],['Steady spin',1,1.15,'Only a little over 1 G, because the speed stays close to stall speed.'],['Spin recovery',1,2.5,'About 2.5 Gs in a proper recovery. The nose is far down, so speed builds fast.'],['Chandelle or lazy eight',1,2,'Done well, no more than about 2 Gs. A harder pull costs height.'],['Stall at 1.7 times stall speed',1,2.89,'Nearly 3 Gs, all at once. Most light airplanes aren’t built to have this done again and again.']];
 
 A.moreModes2=({S,VS,CRIT,slide,picks,up,need,load,lift,sepAt,WINGFIG})=>{

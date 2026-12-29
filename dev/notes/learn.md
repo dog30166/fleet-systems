@@ -10,7 +10,7 @@ SOURCES
 - Best glide 68 knots (172S handbook 3-3) and maneuvering speeds by weight (2-4) are read from `limits.js` too.
 - Advisory Circular 90-23G, linked for more reading on wake turbulence.
 
-THE OTHER NINE LESSONS (PHAK pages)
+CHAPTER 5'S OTHER NINE LESSONS (PHAK pages)
 - Forces: 5-1 to 5-3 balance; 5-4, 5-5 lift grows with speed squared, density; 5-5 to 5-8 parasite and induced drag, least where they're equal; 5-23, 5-24 a 10 degree climb needs drag plus about 17% of weight, absolute ceiling; 5-24, 5-25 descents.
 - Tips and ground effect: 5-7 to 5-9 vortices, strongest heavy, clean and slow; 5-9, 5-10 how to avoid them, 3 rotor diameters, 10 knots is about 1,000 ft a minute, 3 minutes; 5-10 near the ground they slide at 2 or 3 knots, 1 to 5 knots of crosswind can hold one; 5-11 induced drag down 1.4% at one span, 23.5% at a quarter, 47.6% at a tenth; 5-12 floating, lifting off too slow.
 - Stability: 5-12, 5-13 axes; 5-14, 5-15 static and dynamic; 5-16, 5-17 pitch and the trim test; 5-18, 5-19 dihedral, high wing about 5 degrees, 10 degrees of sweep about 1; 5-19, 5-20 the fin, Dutch roll, spiral. Spiral recovery order: AFH 5-26, 5-27.
@@ -39,6 +39,17 @@ PAGES ADDED WHEN THE LESSONS WERE MADE FULLER
 - Loads: 5-34 categories; 5-35 stall speed and load; 5-36, 5-37 loads in stalls, spins, chandelles. The PHAK's 5-36 says 112 knots is 4 G for a 60 knot stall; it works out to 3.5, so it isn't quoted.
 - Weight: 5-42 structure and baggage; 5-43 one or two inches; 5-44 front limit. The loading page uses N484ER's empty weight from `limits.js`.
 - High speed: 5-44 to 5-51. The Mach page works out from 152 and 306 knots calibrated and Mach 0.82 in the standard atmosphere, and gives the PHAK's 0.23, 0.50 and 31,000 ft.
+
+THE REST OF CHAPTER 4 (added December 29, 2026: lessons `air` and `dens`)
+- Source: PHAK chapter 4, Principles of Flight, 4-1 to 4-5, from the FAA's chapter page. Chapter 11 (11-2 to 11-5, 11-16) and chapter 8 (8-5) fill in the methods.
+- 4-1 the mix (78, 21, 1); most oxygen is below 35,000 ft. 4-2 fluids, viscosity, the ramps with water, oil and grease, rough and smooth, boundary layer. 4-3 pressure, 14.70 psi, 1,013.2 mb, half at 18,000 ft, 29.92 in, 15C, lapse rates 2C and 1 in per 1,000 ft. 4-4 pressure altitude, density altitude, what thin air costs. 4-5 pressure, temperature and humidity.
+- 8-5: 1 inch is about 1,000 ft, and "from high to low, look out below".
+- Left out on purpose: the PHAK says heavier gases like oxygen settle low. They don't: air is well mixed up to about 80 km, so the page says the mix stays the same. Oxygen thins out with height only because all the air does.
+- Humidity check: the PHAK's example (4-5; 22.22 in, 80F, dew point 75F) gives 11,564 ft and almost 500 ft less when dry. Our formula (Magnus for vapor, then the standard atmosphere) gives about 11,550 and 11,080.
+- 120 ft per degree C isn't in the PHAK. From the standard atmosphere it runs from 111 to 128 ft over the page's range, and the page says so. The page's 5,000 ft, 30C example is 7,800 ft by the formula and 8,000 by the rule.
+- Pressure altitude uses 145,442 x (1 - (setting / 29.92)^0.190263), which matches figure 11-3 within a foot or two (28.0 is 1,824; 31.0 is -983).
+- Takeoff distances: `PLANCALC.dist` with the 172S table (handbook 5-14, 2,550 lb, short field, flaps 10). 0 to 40C and up to 8,000 ft, so the sliders stop there.
+- The box, the ramps, the dots and the hills are drawn by eye. The green water dots are shown five times too many, and the picture's caption says there are far fewer.
 
 STALLS AND ANGLE OF ATTACK
 PHAK 5-2 what the angle is. 5-3 angle at different speeds, and slowing to the critical angle. 5-4, 5-5 lift curve (its example wing peaks at 20 degrees). 5-25 a stall is passing the critical angle, at any attitude or speed; lift drops but doesn't stop; critical angle about 16 to 20 degrees, the same whatever the speed, weight, load or density altitude; low speed, high speed and turning stalls; pulling out of a dive at 100 knots. 5-26 level turns, the nose dropping and the wing flying again, frost and ice. 5-27 the angle is the same for a given configuration (flaps change it). 5-34 60 degrees of bank is 2 G; stall speed grows with the square root of the load; normal category limit 3.8 G. 5-35 an airplane that stalls at 50 knots stalls at 100 with 4 G.
