@@ -68,16 +68,18 @@ const ICON={g:['var(--ok)','M4.5 9.5l3 3 6-7'],w:['var(--warn)','M9 4.5v6M9 13v.
 const say=(ul,L)=>{ul.textContent='';for(const [c,t] of L)ul.append(h('li',{},sv('svg',{viewBox:'0 0 18 18','aria-hidden':'true'},sv('circle',{cx:9,cy:9,r:8.5,style:`fill:${ICON[c][0]}`}),sv('path',{d:ICON[c][1],fill:'none',style:'stroke:var(--bg)','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'})),h('span',{},t)))};
 
 // weight against balance point
-const envelope=T=>{const w=T.w,lo=w.fwd[0][0],X=[Math.min(...w.fwd.map(p=>p[1])),Math.max(...w.aft.map(p=>p[1]))],pad=(X[1]-X[0])*.12,x0=X[0]-pad,x1=X[1]+pad,y0=lo-(w.max-lo)*.04,y1=w.max+(w.max-lo)*.12;
+// load: true leaves room for a too-heavy load and gives at(), which places a loaded aircraft on the chart
+const envelope=(T,load)=>{const w=T.w,lo=w.fwd[0][0],X=[Math.min(...w.fwd.map(p=>p[1])),Math.max(...w.aft.map(p=>p[1]))],pad=(X[1]-X[0])*(load?.2:.12),x0=X[0]-pad,x1=X[1]+pad,y0=lo-(w.max-lo)*.04,y1=w.max+(w.max-lo)*(load?.3:.12);
  const L=62,R=444,U=14,B=316,x=c=>L+(c-x0)/(x1-x0)*(R-L),y=p=>B-(p-y0)/(y1-y0)*(B-U),pt=(c,p)=>x(c).toFixed(1)+' '+y(p).toFixed(1);
  const shape=(q,a)=>sv('path',{d:'M'+[...q.fwd.map(p=>pt(p[1],p[0])),...[...q.aft].reverse().map(p=>pt(p[1],p[0]))].join('L')+'Z',...a});
- const s=sv('svg',{viewBox:'0 0 460 366',class:'pic',style:'max-width:460px;cursor:ns-resize;touch-action:pan-y',role:'img','aria-label':'Chart of the allowed balance points at each weight. The same numbers are in the table beside it.'}),tx=(a,t)=>{const e=sv('text',{'font-size':14,style:'fill:var(--soft)',...a});e.textContent=t;s.append(e);return e};
+ const s=sv('svg',{viewBox:'0 0 460 366',class:'pic',style:'max-width:460px;'+(load?'':'cursor:ns-resize;touch-action:pan-y'),role:'img','aria-label':'Chart of the allowed balance points at each weight. The same numbers are in the table beside it.'}),tx=(a,t)=>{const e=sv('text',{'font-size':14,style:'fill:var(--soft)',...a});e.textContent=t;s.append(e);return e};
  const sy=w.max-lo>900?200:w.max-lo>500?200:100,sx=X[1]-X[0]>9?2:1;
  for(let p=Math.ceil(y0/sy)*sy;p<=y1;p+=sy){s.append(sv('path',{d:`M${L} ${y(p)}H${R}`,style:'stroke:var(--line)','stroke-width':1}));tx({x:L-8,y:y(p)+5,'text-anchor':'end'},num(p))}
  for(let c=Math.ceil(x0/sx)*sx;c<=x1;c+=sx)tx({x:x(c),y:B+20,'text-anchor':'middle'},c);tx({x:(L+R)/2,y:B+42,'text-anchor':'middle'},'Balance point, inches back from the datum');
  s.append(shape(w,{style:'fill:color-mix(in srgb,var(--blue) 20%,transparent);stroke:var(--blue)','stroke-width':2,'stroke-linejoin':'round'}));
  if(w.ut){s.append(shape(w.ut,{style:'fill:none;stroke:var(--blue)','stroke-width':1.8,'stroke-dasharray':'6 5'}));tx({x:(x(mid(w.ut.fwd,w.ut.max))+x(mid(w.ut.aft,w.ut.max)))/2,y:y(w.ut.max)+17,'text-anchor':'middle',style:'fill:var(--ink)'},'Utility')}
  if(w.land)for(const [a,t] of [[w.land,'Max landing']]){s.append(sv('path',{d:`M${L} ${y(a)}H${R}`,style:'stroke:var(--ink)','stroke-width':1.4,'stroke-dasharray':'3 4'}));tx({x:L+5,y:y(a)+17,style:'fill:var(--ink)'},t)}
+ if(load)return{el:s,at:(c,p)=>[x(Math.max(x0,Math.min(x1,c))),y(Math.max(y0,Math.min(y1,p)))]};
  const g=sv('g',{}),ln=sv('path',{style:'stroke:var(--hot)','stroke-width':3}),a=sv('circle',{r:6,style:'fill:var(--hot);stroke:var(--bg)','stroke-width':2}),b=a.cloneNode();g.append(ln,a,b);s.append(g);
  return{el:s,lo,hi:w.max,set(p){const f=mid(w.fwd,p),k=mid(w.aft,p),Y=y(p);ln.setAttribute('d',`M${x(f)} ${Y}H${x(k)}`);a.setAttribute('cx',x(f));b.setAttribute('cx',x(k));a.setAttribute('cy',Y);b.setAttribute('cy',Y);return[f,k]},
   weightAt(e){const r=s.getBoundingClientRect(),q=(e.clientY-r.top)/r.height*366;return Math.max(lo,Math.min(w.max,y0+(B-q)/(B-U)*(y1-y0)))}}};
@@ -99,14 +101,19 @@ const banked=T=>{const g=sv('g',{}),c='#f4f7fa',e='#123a6c',hi=T.look==='high';
 /* ---------------- the page ---------------- */
 const kv=(rows,cap)=>h('table',{className:'k'},cap?h('caption',{hidden:true},cap):null,h('tbody',{},rows.map(([a,b,s])=>h('tr',{},h('td',{},a),h('td',{},b),h('td',{},src(s)||'')))));
 const slide=(label,lo,hi,step,val,fmt,f)=>{const o=h('output',{}),i=h('input',{type:'range',min:lo,max:hi,step,value:val}),run=()=>{const t=fmt(+i.value);o.textContent=t;i.setAttribute('aria-valuetext',t);f(+i.value)};i.oninput=run;return{el:h('label',{className:'sl'},h('span',{},label,o),i),run,set:v=>{i.value=v;run()},get value(){return+i.value}}};
-let quiz=false;
-const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object.keys(LIMIT_AC).filter(k=>HERE.includes(k));root.textContent='';
+const {CSS:PLANCSS,pages:PLANS}=PLANPAGES({h,sv,say,kv,num,envelope,row,go:(...a)=>window.A.openPlan(...a)});
+const planned=k=>!!(LIMIT_AC[k].wb&&PLAN[LIMIT_AC[k].t]);
+// the top of every one of these pages, and a helper that adds a section to it
+const head=(root,key,swap,name)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object.keys(LIMIT_AC).filter(k=>HERE.includes(k));root.textContent='';
  const w=h('div',{className:'w'});root.append(w);
- w.append(h('header',{},h('div',{},h('h1',{},NAME),h('p',{},`${AC.reg}, ${T.name}. For learning, not for flight.`)),mates.length>1?h('div',{className:'pick',role:'group','aria-label':'Which aircraft'},mates.map(k=>{const b=h('button',{textContent:LIMIT_AC[k].reg,onclick:()=>swap(k)});b.setAttribute('aria-pressed',k===key);b.dataset.k=k;return b})):null));
+ w.append(h('header',{},h('div',{},h('h1',{},name),h('p',{},`${AC.reg}, ${T.name}. For learning, not for flight.`)),mates.length>1?h('div',{className:'pick',role:'group','aria-label':'Which aircraft'},mates.map(k=>{const b=h('button',{textContent:LIMIT_AC[k].reg,onclick:()=>swap(k)});b.setAttribute('aria-pressed',k===key);b.dataset.k=k;return b})):null));
  if(AC.note)w.append(h('p',{className:'doubt'},AC.note));
+ const sec=(i,t,p,...k)=>{const s=h('section',{id:'lim-'+i},h('h2',{},t),p?h('p',{},p):null,...k);w.append(s);return s};
+ return{w,AC,T,sec}};
+let quiz=false;
+const build=(root,key,swap)=>{const {w,AC,T,sec}=head(root,key,swap,NAME);
  const SEC=[['speeds','V speeds'],['weight','Weight and balance'],['engine','Engine'],['loads','Loads and turns'],['other','Other limits']];
  w.append(h('nav',{className:'jump','aria-label':'On this page'},SEC.map(([i,n])=>h('button',{textContent:n,onclick:()=>jump(i)}))));
- const sec=(i,t,p,...k)=>{const s=h('section',{id:'lim-'+i},h('h2',{},t),p?h('p',{},p):null,...k);w.append(s);return s};
  // V speeds
  {const D=dial(T),ul=h('ul',{className:'say','aria-live':'polite'}),tr={};let own=null,busy=false;
   const sl=slide('Airspeed',T.scale[0],T.red[0]+7,1,T.start,v=>v+' knots'+(T.mph?`, ${Math.round(v*1.15078)} mph on the dial`:''),v=>{if(!busy)own=null;const r=own&&row(T,own);D.set(v,r?first(r[4]):null);say(ul,talk(T,v));for(const k in tr)tr[k].classList.toggle('cur',k===own)});
@@ -121,7 +128,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
    if(W.land&&v>W.land)o.push(['w',`Too heavy to land. Burn off ${num(v-W.land)} lb of fuel first.`]);
    if(v>=W.va[0][0])o.push(['i',`${row(T,'va')[1]}, maneuvering speed, is about ${Math.round(va)} knots.`]);say(ul,o)});
   let drag=false;E.el.addEventListener('pointerdown',e=>{drag=true;sl.set(Math.round(E.weightAt(e)/10)*10)});E.el.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse'&&e.buttons)sl.set(Math.round(E.weightAt(e)/10)*10)});for(const x of ['pointerup','pointerleave','pointercancel'])E.el.addEventListener(x,()=>drag=false);
-  sec('weight','Weight and balance',`The balance point has to stay inside the shape. It’s measured back from the datum, ${W.datum}.${W.from?' '+W.from:''}`,h('div',{className:'two2'},h('div',{className:'stick'},E.el,sl.el,ul),h('div',{className:'tab'},h('h3',{},'The limits'),kv(W.rows),AC.own.length?[h('h3',{},'This aircraft'),kv(AC.own.map(r=>[...r,'w'])),h('p',{style:'margin:8px 0 0;font-size:15px;color:var(--soft)'},`From its ${AC.when} weight sheet. Use the newest sheet in the aircraft.`),AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null]:AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null)));sl.run()}
+  sec('weight','Weight and balance',`The balance point has to stay inside the shape. It’s measured back from the datum, ${W.datum}.${W.from?' '+W.from:''}`,h('div',{className:'two2'},h('div',{className:'stick'},E.el,sl.el,ul,planned(key)?h('button',{style:'margin-top:12px',textContent:'Load it up: weight and balance',onclick:()=>window.A.openPlan('weight')}):null),h('div',{className:'tab'},h('h3',{},'The limits'),kv(W.rows),AC.own.length?[h('h3',{},'This aircraft'),kv(AC.own.map(r=>[...r,'w'])),h('p',{style:'margin:8px 0 0;font-size:15px;color:var(--soft)'},`From its ${AC.when} weight sheet. Use the newest sheet in the aircraft.`),AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null]:AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null)));sl.run()}
  // engine
  sec('engine','Engine','Green is normal, yellow is caution, red is a limit.',T.e.map(G=>h('div',{className:'g'},h('div',{},h('b',{},G.n+(G.u?', '+G.u:'')),h('p',{},G.t)),strip(G),h('small',{},G.s))),T.en.length?[h('h3',{},'Also'),kv(T.en)]:null);
  // loads
@@ -137,31 +144,38 @@ const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 /* ---------------- as a tab in a plane's own site ---------------- */
 const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49288','N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968','N8323A'],arrow:['N300KR','N82821'],archer:['N2380M','N229DM','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC','N924JT'],sr22:['N708ES']},HERE=KEYS[here]||[];
 if(HERE.length){
- const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
+ // Each page is one more tab. They share one <main>, which sits over the plane's own page. `on` is the one showing, or ''.
+ const PAGES=[{id:'limits',name:NAME,tab:['V speeds',' and limits'],small:'Speeds, weights, engine and load limits',build},
+  ...(HERE.some(planned)?PLANS.map(p=>({...p,build:(root,key,swap)=>{const H=head(root,key,swap,p.name);if(planned(key))p.build(H.w,{key,jump,...H});else H.w.append(h('p',{className:'doubt'},`This isn’t ready for ${H.AC.reg} yet.`))}})):[])],page=i=>PAGES.find(p=>p.id===i);
+ const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs'),mine={},ours=b=>Object.values(mine).includes(b);let on='',hold=false,root=null,made='',was=null,ttl='',told=page(want.split('-')[0])?want:'';
  document.head.append(h('style',{textContent:TABCSS}));
- const tail=()=>$('ac')?.querySelector('[aria-pressed=true]')?.dataset.k||HERE[0],marked=()=>[...tabs.querySelectorAll('[aria-current]')].find(b=>b!==mine);
- const show=to=>{if(!root){document.head.append(h('style',{textContent:CSS}));root=h('main',{id:'lim',hidden:true,tabIndex:-1});$('stage').after(root)}
+ const tail=()=>$('ac')?.querySelector('[aria-pressed=true]')?.dataset.k||HERE[0],marked=()=>[...tabs.querySelectorAll('[aria-current]')].find(b=>!ours(b));
+ const show=(to,id='limits')=>{const pg=page(id);if(!root){document.head.append(h('style',{textContent:CSS+PLANCSS}));root=h('main',{id:'lim',hidden:true,tabIndex:-1});$('stage').after(root)}
   if(document.body.classList.contains('touring'))document.querySelector('#tour .end')?.click();
   if(!on){was=marked();ttl=$('ttl').textContent}
-  on=true;A.asleep=true;document.body.classList.add('lim-on');root.hidden=false;$('ttl').textContent=NAME;
-  for(const b of tabs.querySelectorAll('[aria-current]'))b.removeAttribute('aria-current');mine?.setAttribute('aria-current','page');
-  const t=$('tabs'),x=mine?mine.offsetLeft-t.offsetLeft:0;if(mine&&(x<t.scrollLeft||x+mine.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=x-20;
-  if(made!==tail()){const y=root.scrollTop;made=tail();build(root,made,k=>$('ac').querySelector(`[data-k="${k}"]`).click());root.scrollTop=y}
-  const hs='limits'+(to&&to!=='speeds'?'-'+to:'');if(location.hash.slice(1)!==hs)location.hash=hs;if(to)jump(to)};
- const hide=()=>{if(!on)return;on=false;A.asleep=false;document.body.classList.remove('lim-on');root.hidden=true;mine?.removeAttribute('aria-current')};
- const settle=()=>{if(tabs.children.length&&!mine?.isConnected){mine=h('button',{title:NAME,onclick:()=>{show('');root.scrollTop=0;if(innerWidth<960)scrollTo(0,0)}},'V speeds',h('span',{className:'x'},' and limits'));mine.dataset.s='limits';tabs.firstElementChild.after(mine);tabs.classList.toggle('many',tabs.children.length>10);if(told){const s=told.slice(7);told='';show(s)}}
+  const turned=on!==id;on=id;A.asleep=true;document.body.classList.add('lim-on');root.hidden=false;$('ttl').textContent=pg.name;
+  for(const b of tabs.querySelectorAll('[aria-current]'))b.removeAttribute('aria-current');const m=mine[id];m?.setAttribute('aria-current','page');
+  const t=$('tabs'),x=m?m.offsetLeft-t.offsetLeft:0;if(m&&(x<t.scrollLeft||x+m.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=x-20;
+  // the performance page starts from the weight and balance load, so it's drawn again each time it opens
+  if(made!==id+tail()||turned&&id!=='limits'){const y=turned?0:root.scrollTop;made=id+tail();pg.build(root,tail(),k=>$('ac').querySelector(`[data-k="${k}"]`).click());root.scrollTop=y;if(turned&&!to&&innerWidth<960)scrollTo(0,0)}
+  const hs=id+(to&&to!=='speeds'?'-'+to:'');if(location.hash.slice(1)!==hs)location.hash=hs;if(to)jump(to)};
+ const hide=()=>{if(!on)return;const m=mine[on];on='';A.asleep=false;document.body.classList.remove('lim-on');root.hidden=true;m?.removeAttribute('aria-current')};
+ const settle=()=>{if(tabs.children.length&&!mine.limits?.isConnected){let last=tabs.firstElementChild;for(const p of PAGES){const b=mine[p.id]=h('button',{title:p.name,onclick:()=>{show('',p.id);root.scrollTop=0;if(innerWidth<960)scrollTo(0,0)}},p.tab[0],p.tab[1]?h('span',{className:'x'},p.tab[1]):null);b.dataset.s=p.id;last.after(b);last=b}
+   tabs.classList.toggle('many',tabs.children.length>10);if(told){const [p,...s]=told.split('-');told='';show(s.join('-'),p)}}
   else if(on&&!hold&&marked())hide()};
  new MutationObserver(settle).observe(tabs,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});
- tabs.addEventListener('click',e=>{if(mine?.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();mine.onclick()}},true);
+ tabs.addEventListener('click',e=>{const b=Object.values(mine).find(b=>b.contains(e.target));if(b){e.stopImmediatePropagation();e.preventDefault();b.onclick()}},true);
  // the other aircraft of the same type: change it underneath, and stay here
- $('ac')?.addEventListener('click',()=>{if(!on)return;const y=root.scrollTop;hold=true;setTimeout(()=>{hold=false;was=marked()||was;ttl=$('ttl').textContent;show('');root.scrollTop=y},0)},true);
- addEventListener('hashchange',()=>{const [a,b]=location.hash.slice(1).split('-');if(a==='limits'){if(!on)show(b||'')}else if(on&&!hold){const w=was,t=ttl;setTimeout(()=>{if(on){hide();w?.setAttribute('aria-current','page');$('ttl').textContent=t}},0)}});
+ $('ac')?.addEventListener('click',()=>{if(!on)return;const y=root.scrollTop,id=on;hold=true;setTimeout(()=>{hold=false;was=marked()||was;ttl=$('ttl').textContent;show('',id);root.scrollTop=y},0)},true);
+ addEventListener('hashchange',()=>{const [a,b]=location.hash.slice(1).split('-');if(page(a)){if(on!==a)show(b||'',a)}else if(on&&!hold){const w=was,t=ttl;setTimeout(()=>{if(on){hide();w?.setAttribute('aria-current','page');$('ttl').textContent=t}},0)}});
  addEventListener('message',()=>setTimeout(()=>{if(on)A.asleep=true},0));
  document.addEventListener('keydown',e=>{if(on&&e.key==='Escape'&&!document.querySelector('dialog[open]'))e.stopImmediatePropagation()},true);
  A.openLimits=(to,name)=>{show(to||'speeds');if(name){const r=[...root.querySelectorAll('tr')].find(t=>t.dataset.n===name||t.querySelector('b')?.textContent===name||t.cells[0].textContent===name);if(r){r.scrollIntoView({block:'center'});if(r.closest('.v'))r.click();else{r.classList.add('hit');setTimeout(()=>r.classList.remove('hit'),4000)}}}};
+ // the weight and balance and performance pages, for links and the search box
+ A.openPlan=(id,to)=>show(to||'',id);A.planPages=PAGES.slice(1).map(p=>({id:p.id,name:p.name,small:p.small,words:p.words}));
  // links from the pages about the same things
  const SEE={asi:['speeds','See all the V speeds'],p_panel:['speeds','See all the V speeds'],p_stall:['speeds','See all the V speeds'],p_flap:['speeds','See all the V speeds'],p_gear:here==='seneca'?['speeds','See all the V speeds']:null,p_vmc:['speeds','See all the V speeds'],p_oei:['speeds','See all the V speeds'],p_seat:['weight','See the weight and balance limits'],p_engine:['engine','See the engine limits'],oil:['engine','See the engine limits']};
- A.navDone=(sys,unit)=>{const s=SEE[unit];if(s)$('go').append(h('button',{textContent:s[1],onclick:()=>show(s[0])}));if(sys==='plane'&&!unit&&$('tocl').children.length>1){const b=h('button',{onclick:()=>show('speeds')},NAME,h('small',{},'Speeds, weights, engine and load limits'));$('tocl').append(h('h3',{},'The numbers'),h('ul',{style:'margin:0;padding:0 0 0 26px;list-style:none'},h('li',{},b)))}};
+ A.navDone=(sys,unit)=>{const s=SEE[unit];if(s)$('go').append(h('button',{textContent:s[1],onclick:()=>show(s[0])}));if(unit==='p_seat'&&page('weight'))$('go').append(h('button',{textContent:'Load it up: weight and balance',onclick:()=>show('','weight')}));if(sys==='plane'&&!unit&&$('tocl').children.length>1){const L=PAGES.map(p=>h('li',{},h('button',{onclick:()=>show('',p.id)},p.name,h('small',{},p.small))));$('tocl').append(h('h3',{},'The numbers'),h('ul',{style:'margin:0;padding:0 0 0 26px;list-style:none'},L))}};
  const WORDS={Vfe:'flap speed flaps extension limit',Vle:'gear speed extended',Vlo:'gear speed operating extend retract',Va:'rough air turbulence turbulent maneuvering speed',Vo:'rough air turbulence turbulent maneuvering speed va',Vg:'glide engine failure out',Vr:'rotate rotation takeoff',Vref:'landing approach',Vy:'climb',Vx:'climb obstacle',Vmc:'minimum control red line vmca',Vyse:'blue line',Vso:'landing vs0',Vs:'vs1 clean',Vs1:'vs clean',Vpd:'caps parachute deployment'};
  // rows for the search box: [label, value, page, section, other words]
  A.limitsIndex=()=>{const T=LIMITS[LIMIT_AC[tail()].t];return[...rowsOf(T).map(r=>[r[2]+(r[1]?` (${r[1]})`:''),kt(r[4])+' knots'+(r[6]?' '+r[6].join(', '):''),r[5],'speeds',r[2],'v speed vspeed airspeed limit limitation '+r[1]+' '+(r[3]||'')+' '+(WORDS[r[1]]||'')]),...T.w.rows.map(r=>[...r,'weight',r[0],'weight balance limit limitation'+(/^Balance|^Utility, /.test(r[0])?' cg center of gravity limits envelope arm forward aft':'')]),...T.e.map(g=>[g.n+' limits',g.t,g.s,'engine',g.n,'engine limit limitation redline green arc']),...T.en.map(r=>[...r,'engine',r[0],'engine limit']),...T.l.map(r=>[...r,'loads',r[0],'load factor g limit maneuver limitation']),...T.o.map(r=>[...r,'other',r[0],'limit limitation operating'])]}}

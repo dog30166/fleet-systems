@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 28, 2026','Added Weight and balance and Performance tabs to N484ER. Load people, bags and fuel and see if it balances, then see its takeoff, landing, climb, cruise and trip fuel for the day. The other aircraft don’t have these yet.'],
  ['December 28, 2026','Added the Archer N229DM. It shares a guide with the other four Archers, and has its own paint, panel, radios and weights. Its heading comes from an electric screen, the Garmin G5 HSI, with a page on how that works.'],
  ['December 28, 2026','Added the Warrior N8323A. It shares a guide with the other two Warriors, and has its own paint, wheel fairings, panel, radios and weights.'],
  ['December 28, 2026','Fixed the crankshaft in every guide. The connecting rods used to pass through its bolts and the engine case, and the camshaft bumps touched it. Now everything turns freely.'],

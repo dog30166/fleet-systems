@@ -592,7 +592,7 @@ sr22:{cr:[3.8,180,84,17.8], // hours, true airspeed, gallons, gallons an hour: 7
 const LIMIT_AC={
  H:{reg:'N8076H',t:'seneca',own:[['N8076H, empty','3,257 lb'],['N8076H, useful load','1,313 lb']],when:'September 2005',ownNote:'Two empty weights turn up in its papers. The 2005 sheet says 3,257 lb, but 3,170 lb is written by hand on a handbook page scanned with it. Ask the school which is current before you use either.'},
  C:{reg:'N6878C',t:'seneca',own:[['N6878C, empty','3,234 lb'],['N6878C, useful load','1,336 lb']],when:'August 2022'},
- N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020'},
+ N484ER:{reg:'N484ER',t:'c172s',own:[['N484ER, empty','1,677 lb'],['N484ER, useful load','881 lb']],when:'November 2020',wb:{w:1677.17,arm:39.91}},
  N3421E:{reg:'N3421E',t:'c172n',own:[['N3421E, empty','1,492 lb'],['N3421E, useful load','815 lb']],when:'February 2021',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check before you use these.'},
  N9002E:{reg:'N9002E',t:'c172n',own:[['N9002E, empty','1,506 lb'],['N9002E, useful load','801 lb'],['With its camera, empty','1,524 lb'],['With its camera, useful load','783 lb']],when:'May 2019',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one, or whether the camera is fitted now. Check before you use these.',note:'N9002E has a Horton STOL kit, which can change its stall, takeoff and landing speeds. These numbers are from a standard 1979 Cessna 172N handbook, without the kit. In its panel photo, the airspeed dial’s colored arcs match them. Use the handbook and supplements in the aircraft.'},
  N49288:{reg:'N49288',t:'c152',own:[['N49288, empty','1,186 lb'],['N49288, useful load','484 lb']],when:'June 2019',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check the one in the aircraft.'},
@@ -616,6 +616,188 @@ const LIMIT_AC={
  N924JT:{reg:'N924JT',t:'sr20g6',own:[],when:'',ownNote:'N924JT’s own weight sheet isn’t available yet, so its empty weight and useful load aren’t shown.',note:'These numbers come from a January 2020 copy of the G6 handbook, and N924JT was built in 2022. Check the handbook in the aircraft for changes.'},
  N708ES:{reg:'N708ES',t:'sr22',own:[['N708ES, empty','2,340 lb'],['N708ES, useful load','1,060 lb']],when:'February 2021'}
 };
+// Loading and performance numbers for the "Weight and balance" and "Performance" tabs. plan.js draws them.
+// One entry per type, with the same key as LIMITS above. The limits (most weight, balance shape, crosswind) stay in data.js, so they're only written once.
+// To give another aircraft these tabs: add its type here, and `wb:{w:empty weight,arm:empty balance point,s:'where it's from'}` to its row in LIMIT_AC. No `wb` means no tabs for it.
+const PLAN={
+c172s:{
+ // seats: [key, name, arm, starting weight, most the slider goes to, page, hint]
+ ramp:2558,taxi:8,gal:6,fuelArm:48,usable:53,tabs:35,pages:{sheet:'6-12',fuel:'6-9',limits:'2-7',ut:'2-9'},
+ seats:[['p1','Pilot',37,170,400,'6-9','Average seat position. The seats slide, so the real figure runs from 34 to 46 inches.'],['p2','Front passenger',37,170,400,'6-9'],['back','Back seat, everyone',73,0,600,'6-9'],['b1','Baggage area 1',95,0,200,'6-9','120 lb at most. Right behind the back seat.'],['b2','Baggage area 2',123,0,100,'6-9','50 lb at most, and 120 lb for both areas together.']],
+ bags:{b1:120,b2:50,both:120},utEmpty:['back','b1','b2'],utRamp:2208,
+
+ // distances: one block per weight, one line per 1,000 ft of pressure altitude from sea level. Each line is ground roll, then total over 50 ft, at 0, 10, 20, 30 and 40°C.
+ temps:[0,10,20,30,40],step:1000,
+ to:{page:'5-14 to 5-16',how:'Short field takeoff: flaps 10°, full throttle before letting go of the brakes, dry level pavement.',grass:.15,speeds:{2550:[51,56],2400:[48,54],2200:[44,50]},w:{
+  2550:[[860,1465,925,1575,995,1690,1070,1810,1150,1945],[940,1600,1010,1720,1090,1850,1170,1990,1260,2135],[1025,1755,1110,1890,1195,2035,1285,2190,1380,2355],[1125,1925,1215,2080,1310,2240,1410,2420,1515,2605],[1235,2120,1335,2295,1440,2480,1550,2685,1660,2880],[1355,2345,1465,2545,1585,2755,1705,2975,1825,3205],[1495,2605,1615,2830,1745,3075,1875,3320,2010,3585],[1645,2910,1785,3170,1920,3440,2065,3730,2215,4045],[1820,3265,1970,3575,2120,3880,2280,4225,2450,4615]],
+  2400:[[745,1275,800,1370,860,1470,925,1570,995,1685],[810,1390,875,1495,940,1605,1010,1720,1085,1845],[885,1520,955,1635,1030,1760,1110,1890,1190,2030],[970,1665,1050,1795,1130,1930,1215,2080,1305,2230],[1065,1830,1150,1975,1240,2130,1335,2295,1430,2455],[1170,2015,1265,2180,1360,2355,1465,2530,1570,2715],[1285,2230,1390,2410,1500,2610,1610,2805,1725,3015],[1415,2470,1530,2685,1650,2900,1770,3125,1900,3370],[1560,2755,1690,3000,1815,3240,1950,3500,2095,3790]],
+  2200:[[610,1055,655,1130,705,1205,760,1290,815,1380],[665,1145,720,1230,770,1315,830,1410,890,1505],[725,1250,785,1340,845,1435,905,1540,975,1650],[795,1365,860,1465,925,1570,995,1685,1065,1805],[870,1490,940,1605,1010,1725,1090,1855,1165,1975],[955,1635,1030,1765,1110,1900,1195,2035,1275,2175],[1050,1800,1130,1940,1220,2090,1310,2240,1400,2395],[1150,1985,1245,2145,1340,2305,1435,2475,1540,2650],[1270,2195,1370,2375,1475,2555,1580,2745,1695,2950]]}},
+ ld:{page:'5-23',how:'Short field landing: flaps 30°, power off, hard braking, dry level pavement. The handbook only gives 2,550 lb.',grass:.45,up:.35,upKt:9,speed:61,w:{
+  2550:[[545,1290,565,1320,585,1350,605,1380,625,1415],[565,1320,585,1350,605,1385,625,1420,650,1450],[585,1355,610,1385,630,1420,650,1455,670,1490],[610,1385,630,1425,655,1460,675,1495,695,1530],[630,1425,655,1460,675,1495,700,1535,725,1570],[655,1460,680,1500,705,1535,725,1575,750,1615],[680,1500,705,1540,730,1580,755,1620,780,1660],[705,1545,730,1585,760,1625,785,1665,810,1705],[735,1585,760,1630,790,1670,815,1715,840,1755]]}},
+ wind:{head:9,tail:2,maxTail:10}, // 10% less for each 9 knots of headwind, 10% more for each 2 knots of tailwind, up to 10 knots
+ // best rate of climb: [pressure altitude, knots, ft a minute at -20, 0, 20 and 40°C]
+ roc:{page:'5-17',temps:[-20,0,20,40],rows:[[0,74,855,785,710,645],[2000,73,760,695,625,560],[4000,73,685,620,555,495],[6000,73,575,515,450,390],[8000,72,465,405,345,285],[10000,72,360,300,240,180],[12000,72,255,195,135,null]]},
+ // from sea level: [pressure altitude, minutes, gallons, nautical miles]
+ cl:{page:'5-18',start:1.4,rows:[[0,0,0,0],[1000,1,.4,2],[2000,3,.8,4],[3000,4,1.2,6],[4000,6,1.5,8],[5000,8,1.9,10],[6000,10,2.2,13],[7000,12,2.6,16],[8000,14,3,19],[9000,17,3.4,22],[10000,20,3.9,27],[11000,24,4.4,32],[12000,28,5,38]]},
+ // cruise: altitude, then [rpm, % power, true airspeed, gallons an hour] at 20°C below standard, standard, and 20°C above
+ cr:{page:'5-19, 5-20',less:2,lessWhy:'Less 2 knots, because N484ER has no wheel fairings and the handbook’s speeds are for one that does (page iii).',reserve:45,trip:'5-6, 5-7',rows:{
+  2000:[[2550,83,117,11.1,77,118,10.5,72,117,9.9],[2500,78,115,10.6,73,115,9.9,68,115,9.4],[2400,69,111,9.6,64,110,9,60,109,8.5],[2300,61,105,8.6,57,104,8.1,53,102,7.7],[2200,53,99,7.7,50,97,7.3,47,95,6.9],[2100,47,92,6.9,44,90,6.6,42,89,6.3]],
+  4000:[[2600,83,120,11.1,77,120,10.4,72,119,9.8],[2550,79,118,10.6,73,117,9.9,68,117,9.4],[2500,74,115,10.1,69,115,9.5,64,114,8.9],[2400,65,110,9.1,61,109,8.5,57,107,8.1],[2300,58,104,8.2,54,102,7.7,51,101,7.3],[2200,51,98,7.4,48,96,7,45,94,6.7],[2100,45,91,6.6,42,89,6.4,40,87,6.1]],
+  6000:[[2650,83,122,11.1,77,122,10.4,72,121,9.8],[2600,78,120,10.6,73,119,9.9,68,118,9.4],[2500,70,115,9.6,65,114,9,60,112,8.5],[2400,62,109,8.6,57,108,8.2,54,106,7.7],[2300,54,103,7.8,51,101,7.4,48,99,7],[2200,48,96,7.1,45,94,6.7,43,92,6.4]],
+  8000:[[2700,83,125,11.1,77,124,10.4,71,123,9.7],[2650,78,122,10.5,72,122,9.9,67,120,9.3],[2600,74,120,10,68,119,9.4,64,117,8.9],[2500,65,114,9.1,61,112,8.6,57,111,8.1],[2400,58,108,8.2,54,106,7.8,51,104,7.4],[2300,52,101,7.5,48,99,7.1,46,97,6.8],[2200,46,94,6.8,43,92,6.5,41,90,6.2]],
+  10000:[[2700,78,124,10.5,72,123,9.8,67,122,9.3],[2650,73,122,10,68,120,9.4,63,119,8.9],[2600,69,119,9.5,64,117,9,60,115,8.5],[2500,62,113,8.7,57,111,8.2,54,109,7.8],[2400,55,106,7.9,51,104,7.5,49,102,7.1],[2300,49,100,7.2,46,97,6.8,44,95,6.5]],
+  12000:[[2650,69,121,9.5,64,119,8.9,60,117,8.5],[2600,65,118,9.1,61,116,8.5,57,114,8.1],[2500,58,111,8.3,54,109,7.8,51,107,7.4],[2400,52,105,7.5,49,102,7.1,46,100,6.8],[2300,47,98,6.9,44,95,6.6,41,92,6.3]]}},
+ // what the page opens with: Madison's runway 32
+ day:{place:'Madison’s runway 32',elev:887,set:29.92,temp:15,rwy:320,from:290,wind:10,len:5846,alt:5500,rpm:2500,nm:100,along:0}}
+};
+// The "Weight and balance" and "Performance" tabs. Numbers come from plan-data.js and data.js. page.js puts the tabs in the guide and hands over its drawing helpers.
+// PLANCALC is only math, so dev/test/plan.js can check it against the handbook's own worked examples.
+const PLANCALC={
+ mix:(L,x,k=1)=>{if(x<=L[0][0])return L[0][k];for(let i=1;i<L.length;i++)if(x<=L[i][0]){const a=L[i-1],b=L[i];if(a[k]===null||b[k]===null)return x===a[0]?a[k]:x===b[0]?b[k]:null;return a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0])}return L[L.length-1][k]},
+ std:pa=>15-2*pa/1000,
+ // items: {key: pounds}, gal: gallons aboard, burn: gallons used in flight
+ load(P,W,e){const sum=[['Empty',e.w,e.arm],...P.seats.map(s=>[s[1],e[s[0]],s[2]]),['Fuel',e.fuel*P.gal,P.fuelArm]],at=q=>{const w=q.reduce((a,r)=>a+r[1],0),m=q.reduce((a,r)=>a+r[1]*r[2],0);return{w,m,cg:m/w}};
+  const ramp=at(sum),taxi=Math.min(P.taxi,e.fuel*P.gal),burn=Math.min(e.burn*P.gal,e.fuel*P.gal-taxi),off=(l,x)=>at([['',l.w,l.cg],['',-x,P.fuelArm]]),to=off(ramp,taxi),land=off(to,burn),dry=at(sum.slice(0,-1));
+  const inside=(l,q)=>{const e=1e-6;return l.w<=q.max+e&&l.cg>=this.mix(q.fwd,l.w)-e&&l.cg<=this.mix(q.aft,l.w)+e};
+  // fuel burns off along a straight line of weight and moment, so look at points all the way down it
+  const path=(a,b)=>Array.from({length:21},(_,i)=>{const w=a.w+(b.w-a.w)*i/20,m=a.m+(b.m-a.m)*i/20;return{w,m,cg:m/w}});
+  const bags=e.b1+e.b2,ut=!!W.ut&&ramp.w<=P.utRamp&&P.utEmpty.every(k=>!e[k])&&path(to,land).every(l=>inside(l,W.ut));
+  return{rows:sum,ramp,taxi,burn,to,land,dry,bags,ut,okTo:inside(to,W),okLand:inside(land,W),okWay:path(to,land).every(l=>inside(l,W)),okDry:inside(dry,W)}},
+ field(d){const pa=d.elev+(29.92-d.set)*1000,dev=d.temp-this.std(pa),a=(d.from-d.rwy)*Math.PI/180;return{pa,dev,da:pa+120*dev,head:d.wind*Math.cos(a),cross:d.wind*Math.sin(a)}},
+ // D is a takeoff or landing table. Gives [ground roll, total over 50 ft] read between the lines, and the careful way: the next line up in weight, altitude and temperature
+ dist(P,D,{w,pa,t,head,grass,up}){const top=(Object.values(D.w)[0].length-1)*P.step,hot=P.temps.at(-1);
+  if(pa>top)return{no:`The handbook’s table stops at ${top.toLocaleString('en-US')} ft of pressure altitude, so there’s no number for this.`};
+  if(t>hot)return{no:`The handbook’s table stops at ${hot}°C, so there’s no number for this.`};
+  if(head<-P.wind.maxTail)return{no:`The handbook only covers tailwinds up to ${P.wind.maxTail} knots, so there’s no number for this.`};
+  const ws=Object.keys(D.w).map(Number).sort((a,b)=>a-b);if(w>ws.at(-1)+.01)return{no:'Too heavy. The handbook has no numbers above its most allowed weight.'};
+  pa=Math.max(0,pa);t=Math.max(P.temps[0],t);
+  const cell=(W,p,T,k)=>this.mix(D.w[W].map((r,i)=>[i*P.step,this.mix(P.temps.map((x,j)=>[x,r[2*j+k]]),T)]),p);
+  const up1=(L,x)=>L.find(v=>v>=x-1e-9)??L.at(-1),W1=up1(ws,w),p1=Math.ceil(pa/P.step-1e-9)*P.step,t1=up1(P.temps,t);
+  const mid=[0,1].map(k=>this.mix(ws.map(W=>[W,cell(W,pa,t,k)]),w)),high=[0,1].map(k=>cell(W1,p1,t1,k));
+  const wf=head>=0?1-.1*head/P.wind.head:1-.1*head/P.wind.tail,uf=up?1+D.up:1;
+  // grass adds part of the ground roll. The note doesn't say before or after the wind, so use whichever is longer
+  const fix=q=>{const g=grass?D.grass*Math.max(q[0],q[0]*wf)*uf:0;return{out:q.map(v=>v*wf*uf+g),grass:g}};
+  return{mid,high,wf,uf,got:fix(mid).out,gotHigh:fix(high).out,grass:fix(mid).grass,row:[W1,p1,t1]}},
+ roc(P,pa,t){const R=P.roc,T=R.temps;if(t>T.at(-1)||pa>R.rows.at(-1)[0])return null;const L=T.map((x,j)=>[x,this.mix(R.rows.map(r=>[r[0],r[j+2]]),Math.max(0,pa))]);return this.mix(L,Math.max(T[0],t))},
+ climb(P,from,to,dev){const L=P.cl.rows,d=k=>this.mix(L,Math.max(0,to),k)-this.mix(L,Math.max(0,from),k),f=1+Math.max(0,dev)/100;return{min:d(1)*f,gal:d(2)*f,nm:d(3)*f,f}},
+ rpms(P,alt){const A=Object.keys(P.cr.rows).map(Number).sort((a,b)=>a-b),hi=A.find(a=>a>=alt),lo=A.filter(a=>a<=alt).at(-1),r=[...new Set([lo,hi])].map(a=>P.cr.rows[a].map(x=>x[0]));return[Math.max(...r.map(x=>Math.min(...x))),Math.min(...r.map(x=>Math.max(...x)))]},
+ cruise(P,alt,rpm,dev){if(dev>20)return null;const A=Object.keys(P.cr.rows).map(Number).sort((a,b)=>a-b),v=Math.max(-20,dev),one=(a,k)=>this.mix([-20,0,20].map((x,j)=>[x,this.mix([...P.cr.rows[a]].reverse(),rpm,1+3*j+k)]),v),two=k=>{const hi=A.find(a=>a>=alt),lo=A.filter(a=>a<=alt).at(-1);return this.mix([[lo,one(lo,k)],...(hi>lo?[[hi,one(hi,k)]]:[])],alt)};return{bhp:two(0),tas:two(1)-P.cr.less,gph:two(2)}},
+ // the handbook's own way of adding up a trip: start and taxi, climb, cruise, reserve
+ trip(P,cl,cr,nm,along){const gs=cr.tas+along,left=nm-cl.nm;if(left<0)return{no:'You’d still be climbing when you got there. Pick a lower altitude or a longer trip.'};const hr=left/gs,cruise=hr*cr.gph,reserve=P.cr.reserve/60*cr.gph;return{gs,min:cl.min+hr*60,cruise,reserve,total:P.cl.start+cl.gal+cruise+reserve,used:P.cl.start+cl.gal+cruise}}
+};
+
+const PLANPAGES=({h,sv,say,kv,num,envelope,row,go})=>{
+const C=PLANCALC,ST={};
+const CSS=`
+#lim .f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:8px 0 4px;border-bottom:1px solid var(--line)}#lim .f label{font-weight:600}#lim .f small{grid-column:1/-1;color:var(--soft);font-size:14.5px;line-height:1.4}#lim .f input[type=range]{grid-column:1/-1;height:34px}
+#lim .n{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:15px}#lim .n input{width:86px;min-height:40px;padding:4px 8px;text-align:right;font:600 17px/1.2 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}#lim .n input:invalid{border-color:var(--bad)}#lim .n i{font-style:normal;min-width:30px}#lim .n input[step=any]{width:104px}
+#lim .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}#lim .grid2 .f{display:block}#lim .grid2 .f label{display:block;font-size:15px}
+#lim .acts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#lim .acts button{min-height:40px;font-size:15px}
+#lim .key{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}#lim .key li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center}#lim .key svg{width:16px;height:16px}#lim .key b{font:600 16px/1.35 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#lim .scr{overflow-x:auto}#lim .sum th{font-weight:600;font-size:14.5px;color:var(--soft);text-align:right;padding:6px 0 6px 10px;border-bottom:1px solid var(--line)}#lim .sum th:first-child{text-align:left;padding-left:0}#lim .sum td,#lim .sum td:last-child{text-align:right;padding:7px 0 7px 10px;color:var(--ink);font-size:16px}#lim .sum td:first-child{text-align:left;padding-left:0}#lim .sum .tot td{font-weight:600}
+#lim .rwy{position:relative;height:30px;margin:12px 0 4px;border-radius:3px;background:light-dark(#dfe5ea,#24364a);overflow:hidden}#lim .rwy i{position:absolute;top:0;bottom:0;left:0}#lim .rwy .t{background:color-mix(in srgb,var(--blue) 38%,transparent)}#lim .rwy .r{background:var(--blue)}#lim .rwy .e{left:auto;width:3px;margin-left:-3px;background:var(--ink)}#lim .rwy .o{background:var(--bad)}
+#lim .rk{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 8px;font-size:14.5px;color:var(--soft)}#lim .rk span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px;background:var(--c)}
+#lim .big.four{flex-wrap:wrap;gap:12px 24px}#lim .big.four div{flex:1 1 118px}#lim .big.four dd{font-size:27px}#lim .stick .big.four{display:grid;grid-template-columns:1fr 1fr}
+#lim .how{margin:6px 0 0}#lim .how summary{color:var(--blue)}
+@media(min-width:860px){#lim .plan .stick{max-height:calc(100vh - 190px);overflow-y:auto;overscroll-behavior:contain;padding-right:12px;scrollbar-width:thin}}
+#lim .plan section:first-child{padding-top:0}
+`;
+let n=0;
+const number=(id,lo,hi,step,val,unit,f)=>{const i=h('input',{type:'number',id,min:lo,max:hi,step,value:val,inputMode:lo<0?'text':step<1?'decimal':'numeric'});i.oninput=()=>{const v=+i.value;if(i.value!==''&&v>=lo&&v<=hi)f(v)};i.onchange=()=>{const v=i.value===''||isNaN(+i.value)?null:Math.max(lo,Math.min(hi,+i.value));if(v===null)i.value=i.last;else{i.value=v;f(v)}};i.last=val;return{i,el:h('span',{className:'n'},i,h('i',{},unit))}};
+// one line: a name, a box to type in, and a slider if it has one
+const field=(S,k,t,lo,hi,step,unit,run,o={})=>{const id='pl'+ ++n,set=v=>{S[k]=v;N.i.last=v;if(document.activeElement!==N.i)N.i.value=v;if(R)R.value=v},N=number(id,lo,hi,o.fine||step,S[k],unit,v=>{set(v);run(k)}),R=o.bare?null:h('input',{type:'range',min:lo,max:hi,step,value:S[k],'aria-label':t});if(R)R.oninput=()=>{set(+R.value);N.i.value=S[k];run(k)};
+ return{el:h('div',{className:'f'},h('label',{htmlFor:id},t),N.el,R,o.hint?h('small',{},o.hint):null),set:v=>{set(v);N.i.value=v},range:R,num:N.i}};
+const state=(key,AC,P)=>ST[key]??={wb:{w:AC.wb.w,arm:AC.wb.arm,...Object.fromEntries(P.seats.map(s=>[s[0],s[3]])),fuel:P.usable,burn:20},day:{...P.day,w:null,grass:false,up:false}};
+const lb=v=>num(v)+' lb',inch=v=>v.toFixed(1)+' in',ft=v=>num(Math.ceil(v/10-1e-6)*10)+' ft',hm=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' hr '+m%60+' min'};
+const heavy=(P,T,S)=>C.load(P,T.w,S.wb).to.w;
+
+const weight={id:'weight',name:'Weight and balance',tab:['Weight and balance',''],small:'Load it up and see if it balances',words:'weight and balance calculator w&b loading load passengers people bags baggage fuel moment arm cg center of gravity',
+ build(w,{key,AC,T,sec}){const P=PLAN[AC.t],W=T.w,S=state(key,AC,P).wb;
+  const E=envelope(T,true),ul=h('ul',{className:'say','aria-live':'polite'}),K=h('ul',{className:'key'}),tb=h('tbody',{}),line=sv('path',{fill:'none',style:'stroke:var(--ink)','stroke-width':2}),dot=(f)=>sv('circle',{r:7,'stroke-width':3,style:f});
+  const dots=[dot(''),dot(''),dot('')];dots[2].setAttribute('r',4.5);E.el.append(line,...dots.slice().reverse());
+  const F={},run=k=>{const L=C.load(P,W,S),o=[],pt=(l,d,ok,full)=>{const [x,y]=E.at(l.cg,l.w),c=ok?'var(--ok)':'var(--bad)';d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('style',`fill:${full?c:'var(--bg)'};stroke:${full?'var(--bg)':c}`);return x.toFixed(1)+' '+y.toFixed(1)};
+   if(k)ST[key].day.w=null;
+   line.setAttribute('d','M'+[pt(L.to,dots[0],L.okTo,1),pt(L.land,dots[1],L.okLand,0),pt(L.dry,dots[2],L.okDry,0)].join('L'));
+   K.textContent='';for(const [t,l,ok,full] of [['Takeoff',L.to,L.okTo,1],['Landing',L.land,L.okLand,0],['If all the fuel were gone',L.dry,L.okDry,0]]){const c=ok?'var(--ok)':'var(--bad)';K.append(h('li',{},sv('svg',{viewBox:'0 0 16 16','aria-hidden':'true'},sv('circle',{cx:8,cy:8,r:l===L.dry?3.5:5.5,'stroke-width':2.5,style:`fill:${full?c:'none'};stroke:${c}`})),t,h('b',{},`${lb(l.w)}, ${inch(l.cg)}`)))}
+   const over=Math.max(L.to.w-W.max,L.ramp.w-P.ramp);
+   if(over>.5)o.push(['b',`Too heavy by ${num(Math.ceil(over))} lb. Leave that much behind, or take ${Math.ceil(over/P.gal)} gallons less fuel.`]);
+   for(const [t,l] of [['takeoff',L.to],['landing',L.land]]){if(l.w>W.max)continue;const a=C.mix(W.fwd,l.w),b=C.mix(W.aft,l.w);if(l.cg<a)o.push(['b',`Too far forward for ${t}, by ${(a-l.cg).toFixed(1)} inches. Move people or bags back.`]);else if(l.cg>b)o.push(['b',`Too far back for ${t}, by ${(l.cg-b).toFixed(1)} inches. Move people or bags forward.`])}
+   if(L.okTo&&L.okLand&&!L.okWay)o.push(['b','It goes outside the shape partway through the flight.']);
+   for(const b of ['b1','b2'])if(S[b]>P.bags[b])o.push(['b',`${P.seats.find(s=>s[0]===b)[1]} holds ${P.bags[b]} lb at most.`]);
+   if(L.bags>P.bags.both&&S.b1<=P.bags.b1)o.push(['b',`Both baggage areas together can hold ${P.bags.both} lb at most.`]);
+   if(!o.length)o.push(['g',`It fits. You could add ${num(Math.max(0,Math.floor(Math.min(W.max-L.to.w,P.ramp-L.ramp.w))))} lb more before it’s too heavy, if it still balances.`]);
+   if(!L.okDry&&L.okTo&&L.okLand)o.push(['w','Burn much more fuel than this and it goes out of balance.']);
+   if(S.fuel*P.gal-L.taxi-L.burn<.5)o.push(['w','That flight uses all the fuel aboard. Leave some in reserve.']);
+   o.push(['i',`At takeoff the balance point has to be between ${(Math.ceil(C.mix(W.fwd,Math.min(L.to.w,W.max))*10-1e-6)/10).toFixed(1)} and ${(Math.floor(C.mix(W.aft,L.to.w)*10+1e-6)/10).toFixed(1)} inches.`]);
+   if(W.ut&&L.okTo)o.push(['i',L.ut?'It fits the utility category too.':'It doesn’t fit the utility category, which needs an empty back seat, no bags, and a lighter load.']);
+   say(ul,o);
+   E.el.setAttribute('aria-label',`Weight against balance point. Takeoff ${lb(L.to.w)} at ${inch(L.to.cg)}, ${L.okTo?'inside':'outside'} the limits. Landing ${lb(L.land.w)} at ${inch(L.land.cg)}, ${L.okLand?'inside':'outside'}.`);
+   const r=(t,a,b,m,c)=>h('tr',{className:c||''},h('td',{},t),h('td',{},num(a)),h('td',{},b),h('td',{},(m/1000).toFixed(1)));
+   tb.textContent='';tb.append(...L.rows.map(([t,a,b])=>r(t==='Fuel'?`Fuel, ${S.fuel} gal`:t,a,b.toFixed(t==='Empty'?2:0),a*b)),r('On the ramp',L.ramp.w,L.ramp.cg.toFixed(1),L.ramp.m,'tot'),r('Start, taxi and runup',-L.taxi,P.fuelArm,-L.taxi*P.fuelArm),r('Takeoff',L.to.w,L.to.cg.toFixed(1),L.to.m,'tot'),r('Fuel burned',-L.burn,P.fuelArm,-L.burn*P.fuelArm),r('Landing',L.land.w,L.land.cg.toFixed(1),L.land.m,'tot'))};
+  for(const [k,t,arm,,hi,,hint] of P.seats)F[k]=field(S,k,t,0,hi,5,'lb',run,{fine:1,hint});
+  F.fuel=field(S,'fuel','Usable fuel',0,P.usable,1,'gal',run,{fine:.5,hint:`${P.gal} lb a gallon. ${P.usable} is full, ${P.tabs} is filled to the tabs.`});
+  F.burn=field(S,'burn','Fuel burned before landing',0,P.usable,1,'gal',run,{fine:.5});
+  F.w=field(S,'w','Empty weight',Math.round(AC.wb.w*.8),Math.round(AC.wb.w*1.2),1,'lb',run,{bare:1,fine:'any'});F.arm=field(S,'arm','Empty balance point',Math.round(AC.wb.arm-6),Math.round(AC.wb.arm+6),.01,'in',run,{bare:1,fine:'any'});
+  const all=(o)=>{for(const k in o){S[k]=o[k];F[k].set(o[k])}run('x')},none=Object.fromEntries(P.seats.map(s=>[s[0],0]));
+  const acts=h('div',{className:'acts',role:'group','aria-label':'Example loads'},[['Two up front, full fuel',{...none,p1:170,p2:170,fuel:P.usable,burn:20}],['Four people, tabs',{...none,p1:170,p2:170,back:340,fuel:P.tabs,burn:20}],['Solo',{...none,p1:170,fuel:P.usable,burn:20}]].map(([t,o])=>h('button',{textContent:t,onclick:()=>all(o)})));
+  w.classList.add('plan');
+  w.append(h('div',{className:'two2',style:'padding-top:18px'},h('div',{className:'stick'},E.el,K,ul),h('div',{className:'tab'},
+   h('h3',{},'What’s aboard'),acts,P.seats.map(s=>F[s[0]].el),F.fuel.el,F.burn.el,
+   h('h3',{},'The airplane, empty'),h('p',{className:'doubt'},`These two come from ${AC.reg}’s ${AC.when} weight sheet. If the sheet in the aircraft is newer, type its numbers in.`),h('div',{className:'grid2'},F.w.el,F.arm.el),h('div',{className:'acts'},h('button',{textContent:`Back to the ${AC.when} sheet`,onclick:()=>all(AC.wb.w&&{w:AC.wb.w,arm:AC.wb.arm})}),h('button',{textContent:'See the takeoff and landing distances',onclick:()=>go('performance')})))));
+  sec('sum','The math, line by line','Multiply each weight by its distance back from the datum. That’s its moment. Add up the weights and the moments, then divide. Moments are shown divided by 1,000, the way the handbook does it.',h('div',{className:'scr'},h('table',{className:'sum'},h('thead',{},h('tr',{},['','Weight, lb','Arm, in','Moment ÷ 1,000'].map(t=>h('th',{scope:'col'},t)))),tb)));
+  sec('src','Where the numbers come from','',kv([['Empty weight and balance point',`${AC.wb.w.toLocaleString('en-US')} lb at ${AC.wb.arm} in`,'w'],['Seats',P.seats.filter(s=>/^p|^back/.test(s[0])).map(s=>s[2]).filter((v,i,a)=>a.indexOf(v)===i).join(' in front, ')+' in back',P.pages.fuel],['Middle of the baggage areas',P.seats.filter(s=>s[0][0]==='b'&&s[0]!=='back').map(s=>s[2]).join(' and ')+' in',P.pages.fuel],['Fuel',`${P.gal} lb a gallon at ${P.fuelArm} in`,P.pages.fuel+', '+P.pages.sheet],['Start, taxi and runup',P.taxi+' lb of fuel',P.pages.sheet],['Max on the ramp',lb(P.ramp),P.pages.limits],['Max takeoff and landing',lb(W.max),P.pages.limits],['Balance limits','The shape on the chart',W.cg],['Utility category',lb(W.ut.max)+', back seat and baggage empty',P.pages.limits+', '+P.pages.ut]]));
+  w.append(h('p',{className:'foot'},`The page numbers are from the ${T.book}. The weights it opens with are examples, not real people. For a real flight, use the weight sheet and handbook in the aircraft.`));run()}};
+
+const performance={id:'performance',name:'Performance',tab:['Performance',''],small:'Takeoff, landing, climb and cruise',words:'performance takeoff distance landing distance ground roll 50 foot obstacle climb rate cruise true airspeed fuel burn trip fuel density altitude pressure altitude headwind crosswind runway length',
+ build(w,{key,AC,T,sec,jump}){const P=PLAN[AC.t],Q=state(key,AC,P),S=Q.day,max=T.w.max,xw=row(T,'xw')?.[4],ws=Object.keys(P.to.w).map(Number),lo=Math.floor(Q.wb.w/50)*50;
+  const loaded=heavy(P,T,Q),own=!!S.own&&S.w!==null;if(!own)S.w=Math.round(Math.min(max,Math.max(lo,loaded)));S.w=Math.round(S.w);
+  S.own=own;
+  const ul=h('ul',{className:'say','aria-live':'polite'}),dl=h('dl',{className:'big four'}),F={},cell=(t,v)=>h('div',{},h('dt',{},t),h('dd',{},v));
+  const out={to:h('div',{}),ld:h('div',{}),cl:h('div',{}),cr:h('div',{}),tr:h('div',{})};
+  const bar=(roll,tot,len)=>{const m=Math.max(len,tot),p=v=>v/m*100+'%';return[h('div',{className:'rwy',role:'img','aria-label':`Ground roll ${ft(roll)} and ${ft(tot)} over 50 feet, on a ${num(len)} foot runway`},h('i',{className:'t',style:`width:${p(tot)}`}),h('i',{className:'r',style:`width:${p(roll)}`}),tot>len?h('i',{className:'o',style:`left:${p(len)};width:${p(tot-len)}`}):null,h('i',{className:'e',style:`left:${p(len)}`})),h('div',{className:'rk'},h('span',{style:'--c:var(--blue)'},'On the ground'),h('span',{style:'--c:color-mix(in srgb,var(--blue) 38%,transparent)'},'To or from 50 ft up'),h('span',{style:'--c:var(--ink)'},`End of the runway, ${num(len)} ft`),tot>len?h('span',{style:'--c:var(--bad)'},'Past the end'):null)]};
+  const dist=(box,D,name,f)=>{box.textContent='';const land=D===P.ld,R=C.dist(P,D,{w:land?max:S.w,pa:f.pa,t:S.temp,head:f.head,grass:S.grass,up:land&&S.up});if(R.no){box.append(h('p',{className:'doubt'},R.no));return}
+   const [a,b]=R.got,u=h('ul',{className:'say'}),near=k=>Math.round(C.mix(ws.slice().sort((x,y)=>x-y).map(W=>[W,D.speeds[W][k]]),S.w));
+   box.append(h('dl',{className:'big'},cell('Ground roll',ft(a)),cell('Over a 50 ft obstacle',ft(b))),...bar(a,b,S.len));
+   say(u,[b>S.len?['b',a>S.len?'The runway is too short even for the ground roll.':land?'The runway is too short to come in over 50 feet and stop.':'The runway is too short to clear 50 feet by the end.']:['g',`${land?'Coming in over 50 feet and stopping':'Clearing 50 feet'} takes ${Math.round(b/S.len*100)}% of the runway.`],['i',land?`Cross 50 feet at ${D.speed+(S.up?D.upKt:0)} knots.`:`Lift off at about ${near(0)} knots, and be at about ${near(1)} knots at 50 feet.`]]);box.append(u);
+   const pc=x=>(x>1?'+':'−')+Math.abs(Math.round((x-1)*100))+'%',two=q=>`${num(q[0])} and ${num(q[1])} ft`,rows=[['From the table, read between its lines',two(R.mid),D.page]];
+   if(Math.abs(R.wf-1)>.004)rows.push([f.head>=0?`${Math.round(f.head)} knots of headwind`:`${Math.round(-f.head)} knots of tailwind`,pc(R.wf),D.page]);
+   if(land&&S.up)rows.push(['Landing with flaps up',pc(R.uf),D.page]);
+   if(S.grass)rows.push([`Dry grass, ${D.grass*100}% of the ground roll`,`+${num(R.grass)} ft to both`,D.page]);
+   rows.push(['Answer, rounded up',`${ft(a)} and ${ft(b)}`,''],[`Careful way: next line up, ${land?'':lb(R.row[0])+', '}${num(R.row[1])} ft, ${R.row[2]}°C`,`${ft(R.gotHigh[0])} and ${ft(R.gotHigh[1])}`,'5-4']);
+   box.append(h('details',{className:'how',open:S[name],ontoggle:e=>S[name]=e.target.open},h('summary',{},'How it’s worked out'),kv(rows)))};
+  const run=k=>{if(k==='w')S.own=true;const f=C.field(S),o=[],hd=Math.round(f.head),cw=Math.round(Math.abs(f.cross));
+   dl.textContent='';dl.append(cell('Pressure altitude',num(f.pa)+' ft'),cell('Density altitude',num(Math.round(f.da/10)*10)+' ft'),cell(hd<0?'Tailwind':'Headwind',Math.abs(hd)+' kt'),cell('Crosswind',cw+' kt'+(cw?f.cross>0?', right':', left':'')));
+   if(f.dev>=1)o.push(['i',`It’s ${Math.round(f.dev)}°C warmer than standard, so the airplane performs as if it were higher.`]);else if(f.dev<=-1)o.push(['i',`It’s ${Math.round(-f.dev)}°C colder than standard, so the airplane performs as if it were lower.`]);
+   if(xw&&cw>xw)o.push(['w',`More crosswind than the ${xw} knots it was tested in.`]);if(f.head<-.5)o.push(['w','You have a tailwind. Would the other direction be better?']);
+   if(S.temp<0)o.push(['i','The distance tables start at 0°C, so colder days use the 0°C numbers.']);
+   if(S.w<Math.min(...ws))o.push(['i',`The takeoff tables start at ${lb(Math.min(...ws))}, so lighter loads use those numbers.`]);
+   if(!S.own&&loaded>max)o.push(['b',`Your weight and balance load is too heavy, at ${lb(loaded)}. These numbers are for ${lb(max)}.`]);
+   say(ul,o);dist(out.to,P.to,'h1',f);dist(out.ld,P.ld,'h2',f);
+   // climb, cruise and the trip
+   const [r0,r1]=C.rpms(P,S.alt);F.rpm.range.min=F.rpm.num.min=r0;F.rpm.range.max=F.rpm.num.max=r1;if(S.rpm<r0||S.rpm>r1)F.rpm.set(Math.max(r0,Math.min(r1,S.rpm)));
+   const tAlt=C.std(S.alt)+f.dev,a=C.roc(P,f.pa,S.temp),b=C.roc(P,S.alt,tAlt),low=S.alt<=f.pa,cl=C.climb(P,f.pa,S.alt,f.dev),cr=C.cruise(P,S.alt,S.rpm,f.dev),none='Not in the table',rt=v=>v===null?none:num(Math.floor(v/5)*5)+' ft a minute';
+   out.cl.textContent='';if(low)out.cl.append(h('p',{className:'doubt'},'That’s not above the airport. Pick a higher altitude.'));
+   else out.cl.append(kv([['Rate of climb, leaving the airport',rt(a),P.roc.page],[`Rate of climb, reaching ${num(S.alt)} ft`,rt(b),P.roc.page],['Time to climb','About '+hm(cl.min),P.cl.page],['Fuel to climb',cl.gal.toFixed(1)+' gal',P.cl.page],['Distance covered, no wind','About '+Math.ceil(cl.nm)+' nautical miles',P.cl.page]]),h('p',{style:'margin:8px 0 0;font-size:15px;color:var(--soft)'},`At best rate of climb and ${lb(max)}.${cl.f>1.005?` Time, fuel and distance include ${Math.round((cl.f-1)*100)}% more for the warm day.`:''}`));
+   out.cr.textContent='';out.tr.textContent='';
+   if(!cr){const m='It’s more than 20°C warmer than standard, and the handbook’s cruise table stops there.';out.cr.append(h('p',{className:'doubt'},m));out.tr.append(h('p',{className:'doubt'},m));return}
+   out.cr.append(h('dl',{className:'big four'},cell('True airspeed',Math.round(cr.tas)+' kt'),cell('Fuel burn',cr.gph.toFixed(1)+' gph'),cell('Power',Math.round(cr.bhp)+'%')),h('p',{style:'margin:10px 0 0;font-size:15px;color:var(--soft)'},`Handbook ${P.cr.page}, at ${lb(max)} with the mixture leaned. ${P.cr.lessWhy} It assumes the air up there is about ${Math.round(tAlt)}°C, as far from standard as it is at the airport.${f.dev<-20?' The table stops at 20°C colder than standard, so these are for that.':''}`));
+   const t=low?{no:'Pick a cruising altitude above the airport first.'}:C.trip(P,cl,cr,S.nm,S.along);if(t.no){out.tr.append(h('p',{className:'doubt'},t.no));return}
+   const u=h('ul',{className:'say'}),g=v=>v.toFixed(1)+' gal',have=Q.wb.fuel;say(u,[t.total<=have?['g',`You have ${have} gallons in Weight and balance. That covers it, with ${(have-t.total).toFixed(1)} to spare.`]:['b',`You only have ${have} gallons in Weight and balance. That’s ${(t.total-have).toFixed(1)} short.`]]);
+   out.tr.append(h('dl',{className:'big four'},cell('Fuel to have aboard',g(t.total)),cell('Time in the air','About '+hm(t.min)),cell('Ground speed',Math.round(t.gs)+' kt')),u,kv([['Start, taxi and takeoff',g(P.cl.start),P.cl.page],['Climb',g(cl.gal),P.cl.page],['Cruise',g(t.cruise),P.cr.page],[`${P.cr.reserve} minutes in reserve`,g(t.reserve),P.cr.trip]]))};
+  F.w=field(S,'w','Takeoff weight',lo,max,10,'lb',run,{fine:1});F.temp=field(S,'temp','Temperature',-30,45,1,'°C',run);
+  const bare=(k,t,a,b,s,u,f)=>F[k]=field(S,k,t,a,b,s,u,run,{bare:1,fine:f});
+  bare('elev','Airport elevation',-200,12000,1,'ft');bare('set','Altimeter setting',28,31,.01,'inHg');bare('rwy','Runway heading',1,360,1,'°');bare('len','Runway length',500,15000,1,'ft');bare('from','Wind from',0,360,1,'°');bare('wind','Wind speed',0,50,1,'kt');
+  F.alt=field(S,'alt','Cruising altitude',2000,12000,500,'ft',run,{fine:100});F.rpm=field(S,'rpm','Engine speed',2100,2700,50,'rpm',run,{fine:10});
+  F.nm=field(S,'nm','Trip distance',20,600,10,'nm',run,{fine:1});F.along=field(S,'along','Wind along the way',-40,40,5,'kt',run,{fine:1,hint:'Minus for a headwind, plus for a tailwind.'});
+  const tog=(k,A)=>{const g=h('div',{className:'pick',role:'group',style:'width:max-content;margin:12px 0 4px'},A.map(([t,v])=>h('button',{textContent:t,onclick:()=>{S[k]=v;mark();run(k)}}))),mark=()=>[...g.children].forEach((b,i)=>b.setAttribute('aria-pressed',S[k]===A[i][1]));mark();return g};
+  const load=h('button',{textContent:'Use my weight and balance load',onclick:()=>{F.w.set(Math.round(Math.min(max,heavy(P,T,Q))));S.own=false;run('')}});
+  w.classList.add('plan');
+  const right=h('div',{className:'tab'}),put=(...a)=>right.append(sec(...a));
+  w.append(h('nav',{className:'jump','aria-label':'On this page'},[['takeoff','Takeoff'],['landing','Landing'],['climb','Climb'],['cruise','Cruise'],['trip','Trip fuel']].map(([i,t])=>h('button',{textContent:t,onclick:()=>jump(i)}))));
+  put('takeoff','Takeoff',P.to.how,out.to);put('landing','Landing',P.ld.how,tog('up',[['Flaps 30°',false],['Flaps up',true]]),out.ld);put('climb','Climb','Flaps up, full throttle.',F.alt.el,out.cl);put('cruise','Cruise','At the altitude set under Climb.',F.rpm.el,out.cr);put('trip','Trip fuel','Added up the way the handbook’s own example does it.',F.nm.el,F.along.el,out.tr);
+  w.append(h('div',{className:'two2',style:'padding-top:14px'},h('div',{className:'stick',tabIndex:-1},h('h2',{},'Your day'),h('p',{style:'margin:0 0 6px;color:var(--soft)'},`It opens with ${P.day.place} as an example. Change anything.`),F.w.el,h('div',{className:'acts'},load),F.temp.el,h('div',{className:'grid2'},F.elev.el,F.set.el,F.rwy.el,F.len.el,F.from.el,F.wind.el),tog('grass',[['Pavement',false],['Dry grass',true]]),dl,ul),right));
+  w.append(h('p',{className:'foot'},`The page numbers are from the ${T.book}. Its numbers came from test flights with a good airplane and careful flying, so expect to need more room. Pressure altitude, density altitude and wind parts are worked out with the usual rules of thumb. For a real flight, use the handbook in the aircraft.`));run('')}};
+return{CSS,pages:[weight,performance]}};
 // The "V speeds and limits" tab, shared by every aircraft on this site, and the side-by-side table on the home page.
 // It sits over a plane's own page as one more tab. The numbers are at the top of this file.
 {
@@ -686,16 +868,18 @@ const ICON={g:['var(--ok)','M4.5 9.5l3 3 6-7'],w:['var(--warn)','M9 4.5v6M9 13v.
 const say=(ul,L)=>{ul.textContent='';for(const [c,t] of L)ul.append(h('li',{},sv('svg',{viewBox:'0 0 18 18','aria-hidden':'true'},sv('circle',{cx:9,cy:9,r:8.5,style:`fill:${ICON[c][0]}`}),sv('path',{d:ICON[c][1],fill:'none',style:'stroke:var(--bg)','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'})),h('span',{},t)))};
 
 // weight against balance point
-const envelope=T=>{const w=T.w,lo=w.fwd[0][0],X=[Math.min(...w.fwd.map(p=>p[1])),Math.max(...w.aft.map(p=>p[1]))],pad=(X[1]-X[0])*.12,x0=X[0]-pad,x1=X[1]+pad,y0=lo-(w.max-lo)*.04,y1=w.max+(w.max-lo)*.12;
+// load: true leaves room for a too-heavy load and gives at(), which places a loaded aircraft on the chart
+const envelope=(T,load)=>{const w=T.w,lo=w.fwd[0][0],X=[Math.min(...w.fwd.map(p=>p[1])),Math.max(...w.aft.map(p=>p[1]))],pad=(X[1]-X[0])*(load?.2:.12),x0=X[0]-pad,x1=X[1]+pad,y0=lo-(w.max-lo)*.04,y1=w.max+(w.max-lo)*(load?.3:.12);
  const L=62,R=444,U=14,B=316,x=c=>L+(c-x0)/(x1-x0)*(R-L),y=p=>B-(p-y0)/(y1-y0)*(B-U),pt=(c,p)=>x(c).toFixed(1)+' '+y(p).toFixed(1);
  const shape=(q,a)=>sv('path',{d:'M'+[...q.fwd.map(p=>pt(p[1],p[0])),...[...q.aft].reverse().map(p=>pt(p[1],p[0]))].join('L')+'Z',...a});
- const s=sv('svg',{viewBox:'0 0 460 366',class:'pic',style:'max-width:460px;cursor:ns-resize;touch-action:pan-y',role:'img','aria-label':'Chart of the allowed balance points at each weight. The same numbers are in the table beside it.'}),tx=(a,t)=>{const e=sv('text',{'font-size':14,style:'fill:var(--soft)',...a});e.textContent=t;s.append(e);return e};
+ const s=sv('svg',{viewBox:'0 0 460 366',class:'pic',style:'max-width:460px;'+(load?'':'cursor:ns-resize;touch-action:pan-y'),role:'img','aria-label':'Chart of the allowed balance points at each weight. The same numbers are in the table beside it.'}),tx=(a,t)=>{const e=sv('text',{'font-size':14,style:'fill:var(--soft)',...a});e.textContent=t;s.append(e);return e};
  const sy=w.max-lo>900?200:w.max-lo>500?200:100,sx=X[1]-X[0]>9?2:1;
  for(let p=Math.ceil(y0/sy)*sy;p<=y1;p+=sy){s.append(sv('path',{d:`M${L} ${y(p)}H${R}`,style:'stroke:var(--line)','stroke-width':1}));tx({x:L-8,y:y(p)+5,'text-anchor':'end'},num(p))}
  for(let c=Math.ceil(x0/sx)*sx;c<=x1;c+=sx)tx({x:x(c),y:B+20,'text-anchor':'middle'},c);tx({x:(L+R)/2,y:B+42,'text-anchor':'middle'},'Balance point, inches back from the datum');
  s.append(shape(w,{style:'fill:color-mix(in srgb,var(--blue) 20%,transparent);stroke:var(--blue)','stroke-width':2,'stroke-linejoin':'round'}));
  if(w.ut){s.append(shape(w.ut,{style:'fill:none;stroke:var(--blue)','stroke-width':1.8,'stroke-dasharray':'6 5'}));tx({x:(x(mid(w.ut.fwd,w.ut.max))+x(mid(w.ut.aft,w.ut.max)))/2,y:y(w.ut.max)+17,'text-anchor':'middle',style:'fill:var(--ink)'},'Utility')}
  if(w.land)for(const [a,t] of [[w.land,'Max landing']]){s.append(sv('path',{d:`M${L} ${y(a)}H${R}`,style:'stroke:var(--ink)','stroke-width':1.4,'stroke-dasharray':'3 4'}));tx({x:L+5,y:y(a)+17,style:'fill:var(--ink)'},t)}
+ if(load)return{el:s,at:(c,p)=>[x(Math.max(x0,Math.min(x1,c))),y(Math.max(y0,Math.min(y1,p)))]};
  const g=sv('g',{}),ln=sv('path',{style:'stroke:var(--hot)','stroke-width':3}),a=sv('circle',{r:6,style:'fill:var(--hot);stroke:var(--bg)','stroke-width':2}),b=a.cloneNode();g.append(ln,a,b);s.append(g);
  return{el:s,lo,hi:w.max,set(p){const f=mid(w.fwd,p),k=mid(w.aft,p),Y=y(p);ln.setAttribute('d',`M${x(f)} ${Y}H${x(k)}`);a.setAttribute('cx',x(f));b.setAttribute('cx',x(k));a.setAttribute('cy',Y);b.setAttribute('cy',Y);return[f,k]},
   weightAt(e){const r=s.getBoundingClientRect(),q=(e.clientY-r.top)/r.height*366;return Math.max(lo,Math.min(w.max,y0+(B-q)/(B-U)*(y1-y0)))}}};
@@ -717,14 +901,19 @@ const banked=T=>{const g=sv('g',{}),c='#f4f7fa',e='#123a6c',hi=T.look==='high';
 /* ---------------- the page ---------------- */
 const kv=(rows,cap)=>h('table',{className:'k'},cap?h('caption',{hidden:true},cap):null,h('tbody',{},rows.map(([a,b,s])=>h('tr',{},h('td',{},a),h('td',{},b),h('td',{},src(s)||'')))));
 const slide=(label,lo,hi,step,val,fmt,f)=>{const o=h('output',{}),i=h('input',{type:'range',min:lo,max:hi,step,value:val}),run=()=>{const t=fmt(+i.value);o.textContent=t;i.setAttribute('aria-valuetext',t);f(+i.value)};i.oninput=run;return{el:h('label',{className:'sl'},h('span',{},label,o),i),run,set:v=>{i.value=v;run()},get value(){return+i.value}}};
-let quiz=false;
-const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object.keys(LIMIT_AC).filter(k=>HERE.includes(k));root.textContent='';
+const {CSS:PLANCSS,pages:PLANS}=PLANPAGES({h,sv,say,kv,num,envelope,row,go:(...a)=>window.A.openPlan(...a)});
+const planned=k=>!!(LIMIT_AC[k].wb&&PLAN[LIMIT_AC[k].t]);
+// the top of every one of these pages, and a helper that adds a section to it
+const head=(root,key,swap,name)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object.keys(LIMIT_AC).filter(k=>HERE.includes(k));root.textContent='';
  const w=h('div',{className:'w'});root.append(w);
- w.append(h('header',{},h('div',{},h('h1',{},NAME),h('p',{},`${AC.reg}, ${T.name}. For learning, not for flight.`)),mates.length>1?h('div',{className:'pick',role:'group','aria-label':'Which aircraft'},mates.map(k=>{const b=h('button',{textContent:LIMIT_AC[k].reg,onclick:()=>swap(k)});b.setAttribute('aria-pressed',k===key);b.dataset.k=k;return b})):null));
+ w.append(h('header',{},h('div',{},h('h1',{},name),h('p',{},`${AC.reg}, ${T.name}. For learning, not for flight.`)),mates.length>1?h('div',{className:'pick',role:'group','aria-label':'Which aircraft'},mates.map(k=>{const b=h('button',{textContent:LIMIT_AC[k].reg,onclick:()=>swap(k)});b.setAttribute('aria-pressed',k===key);b.dataset.k=k;return b})):null));
  if(AC.note)w.append(h('p',{className:'doubt'},AC.note));
+ const sec=(i,t,p,...k)=>{const s=h('section',{id:'lim-'+i},h('h2',{},t),p?h('p',{},p):null,...k);w.append(s);return s};
+ return{w,AC,T,sec}};
+let quiz=false;
+const build=(root,key,swap)=>{const {w,AC,T,sec}=head(root,key,swap,NAME);
  const SEC=[['speeds','V speeds'],['weight','Weight and balance'],['engine','Engine'],['loads','Loads and turns'],['other','Other limits']];
  w.append(h('nav',{className:'jump','aria-label':'On this page'},SEC.map(([i,n])=>h('button',{textContent:n,onclick:()=>jump(i)}))));
- const sec=(i,t,p,...k)=>{const s=h('section',{id:'lim-'+i},h('h2',{},t),p?h('p',{},p):null,...k);w.append(s);return s};
  // V speeds
  {const D=dial(T),ul=h('ul',{className:'say','aria-live':'polite'}),tr={};let own=null,busy=false;
   const sl=slide('Airspeed',T.scale[0],T.red[0]+7,1,T.start,v=>v+' knots'+(T.mph?`, ${Math.round(v*1.15078)} mph on the dial`:''),v=>{if(!busy)own=null;const r=own&&row(T,own);D.set(v,r?first(r[4]):null);say(ul,talk(T,v));for(const k in tr)tr[k].classList.toggle('cur',k===own)});
@@ -739,7 +928,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
    if(W.land&&v>W.land)o.push(['w',`Too heavy to land. Burn off ${num(v-W.land)} lb of fuel first.`]);
    if(v>=W.va[0][0])o.push(['i',`${row(T,'va')[1]}, maneuvering speed, is about ${Math.round(va)} knots.`]);say(ul,o)});
   let drag=false;E.el.addEventListener('pointerdown',e=>{drag=true;sl.set(Math.round(E.weightAt(e)/10)*10)});E.el.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse'&&e.buttons)sl.set(Math.round(E.weightAt(e)/10)*10)});for(const x of ['pointerup','pointerleave','pointercancel'])E.el.addEventListener(x,()=>drag=false);
-  sec('weight','Weight and balance',`The balance point has to stay inside the shape. It’s measured back from the datum, ${W.datum}.${W.from?' '+W.from:''}`,h('div',{className:'two2'},h('div',{className:'stick'},E.el,sl.el,ul),h('div',{className:'tab'},h('h3',{},'The limits'),kv(W.rows),AC.own.length?[h('h3',{},'This aircraft'),kv(AC.own.map(r=>[...r,'w'])),h('p',{style:'margin:8px 0 0;font-size:15px;color:var(--soft)'},`From its ${AC.when} weight sheet. Use the newest sheet in the aircraft.`),AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null]:AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null)));sl.run()}
+  sec('weight','Weight and balance',`The balance point has to stay inside the shape. It’s measured back from the datum, ${W.datum}.${W.from?' '+W.from:''}`,h('div',{className:'two2'},h('div',{className:'stick'},E.el,sl.el,ul,planned(key)?h('button',{style:'margin-top:12px',textContent:'Load it up: weight and balance',onclick:()=>window.A.openPlan('weight')}):null),h('div',{className:'tab'},h('h3',{},'The limits'),kv(W.rows),AC.own.length?[h('h3',{},'This aircraft'),kv(AC.own.map(r=>[...r,'w'])),h('p',{style:'margin:8px 0 0;font-size:15px;color:var(--soft)'},`From its ${AC.when} weight sheet. Use the newest sheet in the aircraft.`),AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null]:AC.ownNote?h('p',{className:'doubt'},AC.ownNote):null)));sl.run()}
  // engine
  sec('engine','Engine','Green is normal, yellow is caution, red is a limit.',T.e.map(G=>h('div',{className:'g'},h('div',{},h('b',{},G.n+(G.u?', '+G.u:'')),h('p',{},G.t)),strip(G),h('small',{},G.s))),T.en.length?[h('h3',{},'Also'),kv(T.en)]:null);
  // loads
@@ -755,31 +944,38 @@ const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 /* ---------------- as a tab in a plane's own site ---------------- */
 const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49288','N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968','N8323A'],arrow:['N300KR','N82821'],archer:['N2380M','N229DM','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC','N924JT'],sr22:['N708ES']},HERE=KEYS[here]||[];
 if(HERE.length){
- const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
+ // Each page is one more tab. They share one <main>, which sits over the plane's own page. `on` is the one showing, or ''.
+ const PAGES=[{id:'limits',name:NAME,tab:['V speeds',' and limits'],small:'Speeds, weights, engine and load limits',build},
+  ...(HERE.some(planned)?PLANS.map(p=>({...p,build:(root,key,swap)=>{const H=head(root,key,swap,p.name);if(planned(key))p.build(H.w,{key,jump,...H});else H.w.append(h('p',{className:'doubt'},`This isn’t ready for ${H.AC.reg} yet.`))}})):[])],page=i=>PAGES.find(p=>p.id===i);
+ const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs'),mine={},ours=b=>Object.values(mine).includes(b);let on='',hold=false,root=null,made='',was=null,ttl='',told=page(want.split('-')[0])?want:'';
  document.head.append(h('style',{textContent:TABCSS}));
- const tail=()=>$('ac')?.querySelector('[aria-pressed=true]')?.dataset.k||HERE[0],marked=()=>[...tabs.querySelectorAll('[aria-current]')].find(b=>b!==mine);
- const show=to=>{if(!root){document.head.append(h('style',{textContent:CSS}));root=h('main',{id:'lim',hidden:true,tabIndex:-1});$('stage').after(root)}
+ const tail=()=>$('ac')?.querySelector('[aria-pressed=true]')?.dataset.k||HERE[0],marked=()=>[...tabs.querySelectorAll('[aria-current]')].find(b=>!ours(b));
+ const show=(to,id='limits')=>{const pg=page(id);if(!root){document.head.append(h('style',{textContent:CSS+PLANCSS}));root=h('main',{id:'lim',hidden:true,tabIndex:-1});$('stage').after(root)}
   if(document.body.classList.contains('touring'))document.querySelector('#tour .end')?.click();
   if(!on){was=marked();ttl=$('ttl').textContent}
-  on=true;A.asleep=true;document.body.classList.add('lim-on');root.hidden=false;$('ttl').textContent=NAME;
-  for(const b of tabs.querySelectorAll('[aria-current]'))b.removeAttribute('aria-current');mine?.setAttribute('aria-current','page');
-  const t=$('tabs'),x=mine?mine.offsetLeft-t.offsetLeft:0;if(mine&&(x<t.scrollLeft||x+mine.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=x-20;
-  if(made!==tail()){const y=root.scrollTop;made=tail();build(root,made,k=>$('ac').querySelector(`[data-k="${k}"]`).click());root.scrollTop=y}
-  const hs='limits'+(to&&to!=='speeds'?'-'+to:'');if(location.hash.slice(1)!==hs)location.hash=hs;if(to)jump(to)};
- const hide=()=>{if(!on)return;on=false;A.asleep=false;document.body.classList.remove('lim-on');root.hidden=true;mine?.removeAttribute('aria-current')};
- const settle=()=>{if(tabs.children.length&&!mine?.isConnected){mine=h('button',{title:NAME,onclick:()=>{show('');root.scrollTop=0;if(innerWidth<960)scrollTo(0,0)}},'V speeds',h('span',{className:'x'},' and limits'));mine.dataset.s='limits';tabs.firstElementChild.after(mine);tabs.classList.toggle('many',tabs.children.length>10);if(told){const s=told.slice(7);told='';show(s)}}
+  const turned=on!==id;on=id;A.asleep=true;document.body.classList.add('lim-on');root.hidden=false;$('ttl').textContent=pg.name;
+  for(const b of tabs.querySelectorAll('[aria-current]'))b.removeAttribute('aria-current');const m=mine[id];m?.setAttribute('aria-current','page');
+  const t=$('tabs'),x=m?m.offsetLeft-t.offsetLeft:0;if(m&&(x<t.scrollLeft||x+m.offsetWidth>t.scrollLeft+t.clientWidth))t.scrollLeft=x-20;
+  // the performance page starts from the weight and balance load, so it's drawn again each time it opens
+  if(made!==id+tail()||turned&&id!=='limits'){const y=turned?0:root.scrollTop;made=id+tail();pg.build(root,tail(),k=>$('ac').querySelector(`[data-k="${k}"]`).click());root.scrollTop=y;if(turned&&!to&&innerWidth<960)scrollTo(0,0)}
+  const hs=id+(to&&to!=='speeds'?'-'+to:'');if(location.hash.slice(1)!==hs)location.hash=hs;if(to)jump(to)};
+ const hide=()=>{if(!on)return;const m=mine[on];on='';A.asleep=false;document.body.classList.remove('lim-on');root.hidden=true;m?.removeAttribute('aria-current')};
+ const settle=()=>{if(tabs.children.length&&!mine.limits?.isConnected){let last=tabs.firstElementChild;for(const p of PAGES){const b=mine[p.id]=h('button',{title:p.name,onclick:()=>{show('',p.id);root.scrollTop=0;if(innerWidth<960)scrollTo(0,0)}},p.tab[0],p.tab[1]?h('span',{className:'x'},p.tab[1]):null);b.dataset.s=p.id;last.after(b);last=b}
+   tabs.classList.toggle('many',tabs.children.length>10);if(told){const [p,...s]=told.split('-');told='';show(s.join('-'),p)}}
   else if(on&&!hold&&marked())hide()};
  new MutationObserver(settle).observe(tabs,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});
- tabs.addEventListener('click',e=>{if(mine?.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();mine.onclick()}},true);
+ tabs.addEventListener('click',e=>{const b=Object.values(mine).find(b=>b.contains(e.target));if(b){e.stopImmediatePropagation();e.preventDefault();b.onclick()}},true);
  // the other aircraft of the same type: change it underneath, and stay here
- $('ac')?.addEventListener('click',()=>{if(!on)return;const y=root.scrollTop;hold=true;setTimeout(()=>{hold=false;was=marked()||was;ttl=$('ttl').textContent;show('');root.scrollTop=y},0)},true);
- addEventListener('hashchange',()=>{const [a,b]=location.hash.slice(1).split('-');if(a==='limits'){if(!on)show(b||'')}else if(on&&!hold){const w=was,t=ttl;setTimeout(()=>{if(on){hide();w?.setAttribute('aria-current','page');$('ttl').textContent=t}},0)}});
+ $('ac')?.addEventListener('click',()=>{if(!on)return;const y=root.scrollTop,id=on;hold=true;setTimeout(()=>{hold=false;was=marked()||was;ttl=$('ttl').textContent;show('',id);root.scrollTop=y},0)},true);
+ addEventListener('hashchange',()=>{const [a,b]=location.hash.slice(1).split('-');if(page(a)){if(on!==a)show(b||'',a)}else if(on&&!hold){const w=was,t=ttl;setTimeout(()=>{if(on){hide();w?.setAttribute('aria-current','page');$('ttl').textContent=t}},0)}});
  addEventListener('message',()=>setTimeout(()=>{if(on)A.asleep=true},0));
  document.addEventListener('keydown',e=>{if(on&&e.key==='Escape'&&!document.querySelector('dialog[open]'))e.stopImmediatePropagation()},true);
  A.openLimits=(to,name)=>{show(to||'speeds');if(name){const r=[...root.querySelectorAll('tr')].find(t=>t.dataset.n===name||t.querySelector('b')?.textContent===name||t.cells[0].textContent===name);if(r){r.scrollIntoView({block:'center'});if(r.closest('.v'))r.click();else{r.classList.add('hit');setTimeout(()=>r.classList.remove('hit'),4000)}}}};
+ // the weight and balance and performance pages, for links and the search box
+ A.openPlan=(id,to)=>show(to||'',id);A.planPages=PAGES.slice(1).map(p=>({id:p.id,name:p.name,small:p.small,words:p.words}));
  // links from the pages about the same things
  const SEE={asi:['speeds','See all the V speeds'],p_panel:['speeds','See all the V speeds'],p_stall:['speeds','See all the V speeds'],p_flap:['speeds','See all the V speeds'],p_gear:here==='seneca'?['speeds','See all the V speeds']:null,p_vmc:['speeds','See all the V speeds'],p_oei:['speeds','See all the V speeds'],p_seat:['weight','See the weight and balance limits'],p_engine:['engine','See the engine limits'],oil:['engine','See the engine limits']};
- A.navDone=(sys,unit)=>{const s=SEE[unit];if(s)$('go').append(h('button',{textContent:s[1],onclick:()=>show(s[0])}));if(sys==='plane'&&!unit&&$('tocl').children.length>1){const b=h('button',{onclick:()=>show('speeds')},NAME,h('small',{},'Speeds, weights, engine and load limits'));$('tocl').append(h('h3',{},'The numbers'),h('ul',{style:'margin:0;padding:0 0 0 26px;list-style:none'},h('li',{},b)))}};
+ A.navDone=(sys,unit)=>{const s=SEE[unit];if(s)$('go').append(h('button',{textContent:s[1],onclick:()=>show(s[0])}));if(unit==='p_seat'&&page('weight'))$('go').append(h('button',{textContent:'Load it up: weight and balance',onclick:()=>show('','weight')}));if(sys==='plane'&&!unit&&$('tocl').children.length>1){const L=PAGES.map(p=>h('li',{},h('button',{onclick:()=>show('',p.id)},p.name,h('small',{},p.small))));$('tocl').append(h('h3',{},'The numbers'),h('ul',{style:'margin:0;padding:0 0 0 26px;list-style:none'},L))}};
  const WORDS={Vfe:'flap speed flaps extension limit',Vle:'gear speed extended',Vlo:'gear speed operating extend retract',Va:'rough air turbulence turbulent maneuvering speed',Vo:'rough air turbulence turbulent maneuvering speed va',Vg:'glide engine failure out',Vr:'rotate rotation takeoff',Vref:'landing approach',Vy:'climb',Vx:'climb obstacle',Vmc:'minimum control red line vmca',Vyse:'blue line',Vso:'landing vs0',Vs:'vs1 clean',Vs1:'vs clean',Vpd:'caps parachute deployment'};
  // rows for the search box: [label, value, page, section, other words]
  A.limitsIndex=()=>{const T=LIMITS[LIMIT_AC[tail()].t];return[...rowsOf(T).map(r=>[r[2]+(r[1]?` (${r[1]})`:''),kt(r[4])+' knots'+(r[6]?' '+r[6].join(', '):''),r[5],'speeds',r[2],'v speed vspeed airspeed limit limitation '+r[1]+' '+(r[3]||'')+' '+(WORDS[r[1]]||'')]),...T.w.rows.map(r=>[...r,'weight',r[0],'weight balance limit limitation'+(/^Balance|^Utility, /.test(r[0])?' cg center of gravity limits envelope arm forward aft':'')]),...T.e.map(g=>[g.n+' limits',g.t,g.s,'engine',g.n,'engine limit limitation redline green arc']),...T.en.map(r=>[...r,'engine',r[0],'engine limit']),...T.l.map(r=>[...r,'loads',r[0],'load factor g limit maneuver limitation']),...T.o.map(r=>[...r,'other',r[0],'limit limitation operating'])]}}
