@@ -75,3 +75,6 @@ tr.hit td{background:light-dark(#ffe9ae,#5c4207)}tr.hit td:first-child{color:inh
 .four{margin:0 0 6px}#spec .four td{text-align:left;font-weight:400;padding:5px 8px 5px 0;overflow-wrap:anywhere}#spec .four td:first-child{width:86px;font-weight:600;overflow-wrap:normal}#spec .four .me td{background:color-mix(in srgb,var(--blue) 13%,transparent)}#spec .four .me td:first-child{padding-left:7px}#spec h3{margin:16px 0 2px;font-size:16px}
 @media(max-width:1180px){#ac{top:auto;bottom:auto;right:8px;top:8px;flex-wrap:wrap;width:176px;justify-content:flex-end}#ac button{flex:1 1 80px;min-height:32px}}
 @media(max-width:600px){#crumb{max-width:calc(100% - 196px)}#ac button{min-height:34px}}
+/* pause: at the left end of the gauge strip, always in view */
+#playb{position:absolute;left:0;bottom:0;z-index:1;width:104px;height:54px;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:0;background:#fff;color:#123a6c;font-weight:600}#playb:hover{background:#dcebfa}#playb:focus-visible{outline-offset:-4px}#playb svg{width:20px;height:20px;fill:currentColor}#gauges{left:104px;height:54px}
+@media(max-width:600px){#playb{width:52px}#playb span{display:none}#playb svg{width:24px;height:24px}#gauges{left:52px}#gauges div{flex:auto;padding:7px 2px}#gauges dd{font-size:14px}#gauges dt{font-size:12px}}

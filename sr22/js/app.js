@@ -156,8 +156,15 @@ const fromHash=()=>{const [a,...b]=location.hash.slice(1).split('-'),u=b.join('-
   {const L=layer();if(L&&L.units.includes(u)&&UNITS[u].parts?.some(p=>p[0]===h.id)){nav(S.sys,u,h.id);return true}}if(SYS[S.sys].units.includes(u)){nav(S.sys,u);return true}return false};
  for(const g of [false,true])for(const h of hits)if(h.ghost===g&&tryHit(h))return})}
 
+/* ---------------- pause ---------------- */
+// Always in view at the bottom left of the 3D picture, on tours too. The P key does the same. The Pause button under View follows it.
+const playb=Object.assign(document.createElement('button'),{id:'playb',type:'button',innerHTML:'<svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg><span></span>'});playb.setAttribute('aria-keyshortcuts','P');$('gauges').before(playb);
+let playWas=null;const playText=()=>{if(S.play===playWas)return;playWas=S.play;const t=S.play?'Pause':'Play';playb.querySelector('span').textContent=t;playb.querySelector('path').setAttribute('d',S.play?'M4.5 3h4v14h-4zM11.5 3h4v14h-4z':'M5 2.5 17 10 5 17.5z');playb.setAttribute('aria-label',t+' the motion');playb.title=t+' (P key)'};
+playb.onclick=()=>{S.play=!S.play;syncers()};
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='p'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input:not([type=range]),select,textarea,dialog')||getComputedStyle(stage).visibility==='hidden')return;playb.click()});
+
 /* ---------------- controls ---------------- */
-const CT=[];let altLive=null;const ft=v=>(Math.round(v/100)*100).toLocaleString('en-US')+' ft',top=v=>ft(v)+(Math.abs(v-s.ceil)<50?', the highest allowed':'');const syncers=()=>CT.forEach(f=>f());const sync=()=>{refresh();syncers()};
+const CT=[];let altLive=null;const ft=v=>(Math.round(v/100)*100).toLocaleString('en-US')+' ft',top=v=>ft(v)+(Math.abs(v-s.ceil)<50?', the highest allowed':'');const syncers=()=>{CT.forEach(f=>f());playText()};const sync=()=>{refresh();syncers()};
 function controls(){const c=$('ctl');c.textContent='';CT.length=0;altLive=null;const E=(t,p=c,a={})=>{const e=Object.assign(document.createElement(t),a);p.append(e);return e};const live=()=>{S.play=true;sync()};
  const slider=(k,label,min,max,step,f,on)=>{const d=E('div',c,{className:'sl'}),l=E('label',d,{htmlFor:'c-'+k,textContent:label+' '}),o=E('output',l),i=E('input',d,{type:'range',id:'c-'+k,min,max,step});i.oninput=()=>{S[k]=+i.value;on?.();if(k!=='open')S.play=true;sync()};CT.push(()=>{if(S[k]!==null)i.value=S[k];o.textContent=f(S[k])})};
  const row=t=>{const f=E('fieldset');E('legend',f,{textContent:t});return E('div',f,{className:'set'})};

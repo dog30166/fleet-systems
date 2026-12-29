@@ -66,3 +66,6 @@ tr.hit td{background:light-dark(#ffe9ae,#5c4207)}tr.hit td:first-child{color:inh
 @media(min-width:960px) and (max-width:1420px){#tabs{gap:1px}#tabs button{padding:8px 8px}}
 @media(min-width:960px) and (max-width:1420px){#findb kbd{display:none}}@media(min-width:960px) and (max-width:1320px){#findb span{display:none}}
 #tabs{scrollbar-width:thin;scrollbar-color:#6f93bd #123a6c}
+/* pause: at the left end of the gauge strip, always in view */
+#playb{position:absolute;left:0;bottom:0;z-index:1;width:104px;height:54px;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:0;background:#fff;color:#123a6c;font-weight:600}#playb:hover{background:#dcebfa}#playb:focus-visible{outline-offset:-4px}#playb svg{width:20px;height:20px;fill:currentColor}#gauges{left:104px;height:54px}
+@media(max-width:600px){#playb{width:52px}#playb span{display:none}#playb svg{width:24px;height:24px}#gauges{left:52px}#gauges div{flex:auto;padding:7px 2px}#gauges dd{font-size:14px}#gauges dt{font-size:12px}}

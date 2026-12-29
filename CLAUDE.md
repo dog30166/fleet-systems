@@ -48,6 +48,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 
 ## Checking your work
 - `python3 dev/test/check.py` opens all twenty-five aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/pause.py` checks the Pause button (`playb` in every guide's `app.js`, and `sr20/js/g6/app.js`): it stops everything, works on tours and with the P key, and fits a phone. Run it after changing the strip of numbers under the 3D picture.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 - In the engine, the connecting rods swing between the crankshaft's two cheeks. Nothing may cross that gap, and the cheeks stay inside 0.145 of each cylinder's center so the camshaft bumps pass beside them. The same lines are in every `engine.js`.
 
