@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 28, 2026','Added Weight and balance and Performance tabs to every aircraft except the SR20 N924JT, whose weight sheet isn’t available yet. Each one opens with that aircraft’s own empty weight and uses the numbers from its type’s handbook, with the page.'],
  ['December 28, 2026','Added Weight and balance and Performance tabs to N484ER. Load people, bags and fuel and see if it balances, then see its takeoff, landing, climb, cruise and trip fuel for the day. The other aircraft don’t have these yet.'],
  ['December 28, 2026','Added the Archer N229DM. It shares a guide with the other four Archers, and has its own paint, panel, radios and weights. Its heading comes from an electric screen, the Garmin G5 HSI, with a page on how that works.'],
  ['December 28, 2026','Added the Warrior N8323A. It shares a guide with the other two Warriors, and has its own paint, wheel fairings, panel, radios and weights.'],
