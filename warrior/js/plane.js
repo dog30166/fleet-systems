@@ -1,4 +1,4 @@
-// The Piper Warrior II itself, worn as N2159Q or N80968. Units are feet: nose at z=-7.74, tail at z=16.26, right wing +x, up +y.
+// The Piper Warrior II itself, worn as N2159Q, N80968 or N8323A. Units are feet: nose at z=-7.74, tail at z=16.26, right wing +x, up +y.
 // The propeller shaft is at y=0, so the ground is at y=-3.8. Handbook stations (inches behind the datum) convert as z=station/12-7.08.
 A.FS=s=>s/12-7.08;
 A.buildPlane=()=>{
@@ -7,7 +7,7 @@ const WH=0xf5f6f7,WG=0xe9ecef,GRP={wing:'wing',tip:'wing',flap:'wing',ail:'wing'
 const skin=A.skin=(id,c=WH,met=.05,ro=.24,o={},grp)=>{const m=M('pl.'+id,c,met,ro,{side:T.DoubleSide,...o});m.userData.grp=grp||GRP[id]||'keep';if(c===WH||c===WG)m.userData.pw=c;A.skins.push(m);return m};
 const smooth=K=>z=>{let i=0;while(i<K.length-2&&K[i+1][0]<z)i++;const p=K[Math.max(0,i-1)],a=K[i],b=K[i+1],n=K[Math.min(K.length-1,i+2)],t=A.clamp((z-a[0])/(b[0]-a[0]),0,1);
  return [1,2,3].map(k=>{const s=b[0]-a[0],m0=(b[k]-p[k])/(b[0]-p[0]||1)*s,m1=(n[k]-a[k])/(n[0]-a[0]||1)*s,t2=t*t,t3=t2*t;return(2*t3-3*t2+1)*a[k]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*b[k]+(t3-t2)*m1})};
-/* fuselage: key stations [z, half width, top, bottom]. Both aircraft have the same body and cowling */
+/* fuselage: key stations [z, half width, top, bottom]. All three have the same body and cowling */
 const AFT=[[-3.3,1.56,.96,-1.9],[-2.5,1.68,1.04,-1.98],[-1.9,1.74,1.24,-2.02],[-1.2,1.79,1.74,-2.04],[-.4,1.82,2.06,-2.05],[.6,1.83,2.18,-2.05],[2.4,1.83,2.15,-2.03],[4.2,1.78,1.95,-1.97],[5.8,1.64,1.65,-1.87],[7.6,1.38,1.36,-1.71],[9.6,1.04,1.14,-1.49],[11.8,.66,.98,-1.24],[13.6,.36,.88,-1.05],[15.0,.12,.78,-.9]];
 const NOSE=[[-6.46,1.0,.5,-.92],[-6.38,1.2,.62,-1.1],[-6.05,1.36,.73,-1.34],[-5.3,1.46,.82,-1.6],[-4.3,1.52,.9,-1.8]],KS=[...NOSE,...AFT],fz=smooth(KS),N=60;
 const ring3=z=>{const [w,top,bot]=fz(z),bx=A.sm(-6.5,-3.4,z)*(1-A.sm(6,14.5,z)),c=(top+bot)/2*(1-bx)+-.1*bx,o=[],r0=.9;for(let i=0;i<N;i++){const a=i/N*TAU-Math.PI/2,s=Math.sin(a),q=Math.cos(a),n=2.15+bx*(s>0?1.0:1.9)+(1-bx)*r0*(z<0?1:0);o.push([Math.sign(q)*Math.abs(q)**(2/n)*w,c+Math.sign(s)*Math.abs(s)**(2/n)*(s>0?top-c:c-bot),z])}return o};
@@ -65,6 +65,8 @@ for(const s of [-1,1]){surf([1.6,2.1,2.6,3.2,3.7,4.2,6,8.73,11,13,15,17.35],s,0,
 // the thin wire from the fin to the cabin roof on N2159Q, an old radio antenna
 {const g=G(R);A.only.N2159Q.push(g);rod([0,3.3,14.9],[0,2.36,1.75],.008,skin('fit',0x30363d,.4,.6,{},'tail'),g);rod([0,2.1,1.75],[0,2.38,1.75],.02,skin('fit',WH,.05,.3,{},'cabin'),g)}
 {const w=wing(7.9);box(.05,.03,.15,skin('lift',0x59636d,.6,.4,{},'wing'),[-7.9,w[1]-.02*w[3],w[2]-.04],R);cyl(.1,.1,.03,skin('lift',0x8d98a3,.8,.35,{},'wing'),[-7.9,w[1]-.02*w[3],w[2]+.03],R,'z')}
+// N8323A's gold and dark red bands around each wing, just inside the tip
+{const g=G(R),[rd,tn]=A.AC.N8323A.paint.stripe;A.only.N8323A.push(g);for(const s of [-1,1])for(const [a,b,c] of [[16.3,16.62,tn],[16.7,17.08,rd]])put(loft([a,b].map(q=>{const [px,y,z,c0,t]=wing(q);return foil(t,0,FF).map(([f,h])=>[s*px,y+h*c0*1.02+Math.sign(h)*.006,z+f*c0-(f<.02?.012:0)])}),false),skin('deco',c,.05,.26,{},'wing'),null,g)}
 /* antennas */
 {const an=(p,h,c,m)=>{const g=G(R,p);put(loft([0,.5,1].map(k=>foil(.16).map(([f,q])=>[q*c*(1-.45*k),k*h,(f+.35*k)*c*(1-.3*k)])),false),m,null,g)},c=()=>skin('fit',WH,.05,.3,{},'cabin');an([0,2.1,1.3],.5,.42,c());an([0,1.92,3.6],.42,.4,c());an([0,-2.0,3.2],-.26,.3,c());const gp=ball(1,c(),[0,2.17,.2],R);gp.scale.set(.2,.06,.27);
  for(const s of [-1,1])rod([s*.04,2.7,14.3],[s*1.2,2.8,15.0],.015,skin('fit',0x30363d,.6,.4,{},'tail'),R)}
@@ -81,11 +83,17 @@ fin(F.slice(0,4),0,RF,skin('fin',0xffffff,.05,.24,FM),R);fin(F.slice(3),0,RF,ski
  for(const s of [-1,1]){const f=(f0,f1,m,par,q,oz=0)=>put(loft(q.map(([a,z,c,t])=>foil(t,f0,f1).map(([k,h])=>[s*a,(h-.035*4*k*(1-k)*.6)*c,z+k*c-PV-oz])),false),m,null,par),a=st.slice(0,2),b=[[4.6,LE,C,.1],...st.slice(1)];
   f(0,.835,skin('stab'),g,a);f(0,.835,skin('tip',WH,.05,.24,{},'tail'),g,st.slice(1));put(loft([[.1,LE,C,.1],[4.6,LE,C,.1]].map(([q,z,c,t])=>foil(t,.84,1).map(([k,h])=>[s*q,h*c*.8,z+k*c-LE-C*.84])),false),skin('tab',0xd5dbe1,.05,.35),null,tb);put(loft(b.map(([q,z,c,t])=>foil(t,.835,1).map(([k,h])=>[s*q,(h-.035*4*k*(1-k)*.6)*c,z+k*c-PV])),false),skin('stab'),null,g)}
  move.elev.push(g)}
-/* ---- landing gear: an air and oil strut on every wheel, no fairings ---- */
+/* ---- landing gear: an air and oil strut on every wheel. N2159Q and N80968 have no fairings, N8323A does ---- */
 const steel=(c=0xf0f3f6)=>{const m=skin('gear',c,.25,.3);m.userData.mat='steel';return m},wheel=(p,r,w)=>{const g=G(R,p);put(new T.TorusGeometry(r-w*.5,w*.52,16,44),skin('gear',0x15181c,.1,.85),null,g).rotation.y=Math.PI/2;cyl(r-w*.75,r-w*.75,w*.72,skin('gear',0xe6eaee,.4,.35),null,g,'x');cyl(.09,.09,w*1.2,skin('gear',0x8d98a3,.8,.3),null,g,'x');return g};
 const chrome=()=>{const m=steel(0xdfe5ea);m.metalness=.95;m.roughness=.12;return m},link=(a,b,c)=>{const k=skin('gear',0x8d98a3,.7,.4);rod(a,b,.035,k,R);rod(b,c,.035,k,R)};
 for(const s of [-1,1]){const X=4.82,t=wing(X),y=t[1]-.2;cyl(.2,.24,.62,steel(),[s*X,y-.22,2.06],R);cyl(.14,.14,.42,steel(0xe6eaee),[s*X,y-.62,2.06],R);rod([s*X,y-.8,2.06],[s*X,-3.05,2.06],.095,chrome(),R);link([s*X,y-.7,2.22],[s*X,y-1.02,2.5],[s*X,-3.02,2.2]);cyl(.06,.06,.34,steel(0x8d98a3),[s*(X+.12),-3.09,2.06],R,'x');wheel([s*(X+.22),-3.09,2.06],.71,.44);cyl(.34,.34,.03,skin('gear',0xaeb6be,.9,.25),[s*(X-.02),-3.09,2.06],R,'x');box(.1,.2,.22,skin('gear',0x8d98a3,.7,.4),[s*(X-.03),-3.09,2.38],R)}
 {const Z=-4.4;rod([0,-1.35,Z+.42],[0,-2.35,Z+.14],.13,steel(0xe6eaee),R);rod([0,-2.3,Z+.15],[0,-2.62,Z+.06],.09,chrome(),R);box(.5,.1,.2,steel(0xe6eaee),[0,-2.62,Z+.05],R);for(const s of [-1,1])rod([s*.24,-2.62,Z+.05],[s*.24,-3.2,Z-.06],.05,steel(0xe6eaee),R);link([0,-2.0,Z+.34],[0,-2.32,Z+.55],[0,-2.62,Z+.2]);const sd=cyl(.05,.05,.6,skin('gear',0x59636d,.6,.4),[.18,-1.9,Z+.3],R);sd.rotation.x=.27;wheel([0,-3.2,Z-.06],.6,.4)}
+// N8323A's wheel fairings: egg-shaped, open at the bottom for the tire, with a dark red and a gold stripe along each side
+{const F0=G(R);A.only.N8323A.push(F0);const [rd,tn]=A.AC.N8323A.paint.stripe,pant=(x,z0,L,w,yt,yb)=>{const f=t=>Math.sin(Math.PI*Math.min(1,t**.62*.98+.012))**.62,hh=q=>(yt-yb)/2*(.25+.75*q),mid=t=>(yt+yb)/2+.1*t,rg=t=>{const q=f(t);return Array.from({length:29},(_,i)=>{const a=i/28*TAU,s=Math.sin(a),u=Math.cos(a);return[x+Math.sign(u)*Math.abs(u)**.8*w*q,mid(t)+Math.sign(s)*Math.abs(s)**.85*hh(q),z0+L*t]})},T2=Array.from({length:23},(_,i)=>i/22),cap=t=>rg(t).map(p=>[x,mid(t),p[2]+(t?.01:-.01)]);
+  put(loft([cap(0),...T2.map(rg),cap(1)]),skin('fair',WH,.05,.22,{},'gear'),null,F0);
+  for(const e of [-1,1])for(const [a,b,c] of [[.0,.11,rd],[-.21,-.06,tn]])put(loft([a,b].map(h=>T2.slice(1,-1).map(t=>{const q=f(t),y=h/hh(q),u=Math.max(0,1-Math.abs(y)**(2/.85))**.5;return[x+e*(u**.8*w*q+.012),mid(t)+h,z0+L*t]})),false),skin('fair',c,.05,.3,{},'gear'),null,F0)};
+ for(const s of [-1,1]){pant(s*5.04,.8,3.05,.38,-2.24,-3.5);const X=4.82,t=wing(X);put(loft([[t[1]-.28,.44,1.5,1.3],[-2.0,.42,1.5,1.3],[-2.2,.44,1.4,1.55],[-2.45,.46,1.3,1.9]].map(([y,w,z,l])=>foil(w/l,0,1,14).map(([a,b])=>[s*X+b*l,y,z+a*l])),false),skin('fair',WH,.05,.24,{},'gear'),null,F0)}
+ pant(0,-5.75,2.85,.37,-2.42,-3.58)}
 /* ---------------- inside the cabin ---------------- */
 A.inside=G(R);{const I=A.inside,bl=M('pl.panel',0x14171b,.2,.6),mt=M('pl.panel',0xb7bfc7,.9,.3);A.buildPanel(I);
  A.pedals=[];for(const e of [-1,1])for(const k of [-1,1]){const p=G(I,[e*.82+k*.2,-1.1,-2.72],[-.5,0,0]);box(.25,.32,.04,bl,null,p);for(let i=0;i<4;i++)box(.23,.02,.03,mt,[0,-.1+i*.07,.03],p);rod([0,.1,-.02],[0,.42,-.3],.02,mt,p);A.pedals.push([k,p])}

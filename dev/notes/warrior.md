@@ -21,3 +21,12 @@ VB-880 numbers: engine O-320-D2A or D3G 160 hp 2,700, bore 5.125 stroke 3.875 31
  Pages: airframe 7-1, engine 7-3, gear 7-5, controls 7-7, quadrant 7-8, fuel 7-10 7-11, elec 7-12 7-13 7-14, vacuum 7-15, panel 7-16 7-17, pitot 7-18 7-19, heat 7-21, stall/bags 7-22. Arms 80.5/118.1/95/142.8 (6-9).
 Standby vacuum: pull-knob type normally = Precise Flight SVS: borrows suction from the intake manifold; needs about 4 inHg difference, works best throttled back / below 8,000 ft (maker's manual, AVweb). Inferred from the label, not confirmed.
 VB-1180, 75% economy: 8.5 gph, 118 kt at 5,000 ft and 16C, about 117 at 6,000 standard (5-22); range 567 nm at 5,000 ft (5-24); endurance 4.85 h (5-25). Less 7 kt and up to 7% range without fairings. Used for the home page.
+
+# N8323A (1981, UNU), added December 28, 2026
+S/N 28-8216019, so VB-880 covers it (28-7716001 to 28-8216300). Weight sheet Feb 24, 2009: 1,512.35 lb, arm 87.6909, moment 132,619.30, useful 812.65 (max 2,325). With 48 gal: 524.65 lb left.
+ That day a KX 155, KI 209 and the ADF came out; a GNS 430W, GI 106A, AirGizmos dock and cooling fan went in.
+ School page (wisconsinaviation.com/rental-fleet/piper-warrior-n8323a): GNS 430W, KX 155, GPS 396, KT 76A, ADS-B Out, KMA 24, one push-to-talk.
+ Photos: has wheel fairings, so use the charts as printed: 117 kt at 6,000 ft standard, 75% economy (VB-1180 5-22), about 572 nm at 6,000 ft with a 45-minute reserve (5-24), climb 711 fpm (VB-880 5-19).
+ Panel placard: Va 111 KIAS at 2,325 lb, demonstrated crosswind 17 kt. Nothing about 2,440.
+ Warning lights read OIL, ALT, VAC. PULL STBY VAC ON knob is on the right, between the fan switch and the heat levers. The orange card left of the tachometer is titled Standby Vacuum Available, Altitude Power Chart, Aircraft With Fixed Pitch Prop, and has an SVS vacuum column (rows not readable). So its backup is the intake suction kind.
+ Alcor EGT 25 F a division. PM1000II intercom. Electric pitch trim: switch on the left wheel, on/off switch at the left end of the top breaker row. No autopilot or ADF seen.
