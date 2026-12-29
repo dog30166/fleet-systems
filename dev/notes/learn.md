@@ -5,6 +5,20 @@ SOURCES
 - Airplane Flying Handbook (AFH) chapter 5: https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf
 - 48 knots, flaps up, full weight, power off: 172S handbook 5-12, read from `limits.js`.
 
+- Best glide 68 knots (172S handbook 3-3) and maneuvering speeds by weight (2-4) are read from `limits.js` too.
+- Advisory Circular 90-23G, linked for more reading on wake turbulence.
+
+THE OTHER NINE LESSONS (PHAK pages)
+- Forces: 5-1 to 5-3 balance; 5-4, 5-5 lift grows with speed squared, density; 5-5 to 5-8 parasite and induced drag, least where they're equal; 5-23, 5-24 a 10 degree climb needs drag plus about 17% of weight, absolute ceiling; 5-24, 5-25 descents.
+- Tips and ground effect: 5-7 to 5-9 vortices, strongest heavy, clean and slow; 5-9, 5-10 how to avoid them, 3 rotor diameters, 10 knots is about 1,000 ft a minute, 3 minutes; 5-10 near the ground they slide at 2 or 3 knots, 1 to 5 knots of crosswind can hold one; 5-11 induced drag down 1.4% at one span, 23.5% at a quarter, 47.6% at a tenth; 5-12 floating, lifting off too slow.
+- Stability: 5-12, 5-13 axes; 5-14, 5-15 static and dynamic; 5-16, 5-17 pitch and the trim test; 5-18, 5-19 dihedral, high wing about 5 degrees, 10 degrees of sweep about 1; 5-19, 5-20 the fin, Dutch roll, spiral. Spiral recovery order: AFH 5-26, 5-27.
+- Wing shapes: 5-20 to 5-22, figure 5-33 for where each stalls first; 5-25 twist.
+- Turns: 5-22 to 5-24 lift turns it, slips and skids; 5-38 to 5-41 rate = 1,091 x tan(bank) / TAS and radius = TAS squared / (11.26 x tan(bank)). The PHAK prints 8,861 ft for 240 knots at 30 degrees; the page works out 8,860. AFH 5-20, 5-22 skids and spins.
+- Propeller: 5-28 to 5-30 twist, slip, 50 to 87%, best angle 1 to 4 degrees; 5-30 to 5-33 the four left-turning effects. PHAK figure 5-46 gives 129, 259 and 389 knots at 20, 40 and 60 inches; that only works out at 2,500 rpm if those are measured across the whole circle, so the page works out its own speeds from the distance to the middle.
+- Loads: 5-33, 5-34 limits by category, 50% margin; 5-35 what Va does and doesn't cover; 5-37, 5-38 rough air, the Vg diagram (figure 5-55, in mph: stalls at 64, 4.4 G, caution from about 180, red line 225; the negative curve is read off the figure).
+- Weight: 5-40 to 5-44; 100 lb over is 380 lb at 3.8 G.
+- High speed: 5-44 to 5-49; figure 5-64 for Mach 0.50, 0.72 and 0.77; figure 5-68, Mach 0.85 feels like 0.70. Speed of sound 661 knots at sea level, 574 at FL380 (5-46).
+
 STALLS AND ANGLE OF ATTACK
 PHAK 5-2 what the angle is. 5-3 angle at different speeds, and slowing to the critical angle. 5-4, 5-5 lift curve (its example wing peaks at 20 degrees). 5-25 a stall is passing the critical angle, at any attitude or speed; lift drops but doesn't stop; critical angle about 16 to 20 degrees, the same whatever the speed, weight, load or density altitude; low speed, high speed and turning stalls; pulling out of a dive at 100 knots. 5-26 level turns, the nose dropping and the wing flying again, frost and ice. 5-27 the angle is the same for a given configuration (flaps change it). 5-34 60 degrees of bank is 2 G; stall speed grows with the square root of the load; normal category limit 3.8 G. 5-35 an airplane that stalls at 50 knots stalls at 100 with 4 G.
 AFH 5-15, 5-16 recovery order: autopilot off, nose down, wings level, power as needed, back to the path. Power doesn't end a stall.
@@ -14,3 +28,8 @@ SIMPLIFIED, AND THE PAGE SAYS SO
 - The lift curve's shape, how the airflow breaks away, how fast it sinks, and the angles on the recovery page are made up to show the idea.
 - Speeds other than 48 are worked out: speed = 48 x square root of (load / share of lift). Done in indicated knots, so approximate.
 - The dive page freezes the moment of the pull. The path hasn't changed yet.
+- Drag curve: half (speed / 68) squared plus half (68 / speed) squared, so it's lowest at best glide. That's the usual textbook shape, not a 172S chart. In the climb page, drag is 11% of weight, about right for best glide.
+- Air density is the standard atmosphere. The PHAK says 18,000 ft has half the density of sea level; the standard figure is nearer 57%, so the slider stops at 14,000 and the page doesn't quote it.
+- Ground effect between the PHAK's three points is joined with a smooth line. The 172S wing is about a fifth of its span up with the wheels on the ground, measured on the site's own model.
+- Wake page: starts 100 ft apart and 150 ft up, sinks 500 ft a minute, stops at 25 ft, then slides at 3 knots.
+- Made up to show the idea: arrow lengths, the size of every roll, swing and nudge, where the balance point turns unstable, how a stall spreads, the example propeller blade (38 inches, 2,500 rpm, shaped for 110 knots), and the shock wave picture.

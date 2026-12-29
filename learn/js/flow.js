@@ -11,6 +11,7 @@ const toQ=(x,y)=>{const a=[x*x-y*y-4,2*x*y],r=Math.hypot(...a),s=[Math.sqrt((r+a
 const trace=(y0,al,k)=>{const cs=Math.cos(al),sn=Math.sin(al),P=[];let q=toQ(X0*cs-y0*sn,X0*sn+y0*cs);for(let i=0;i<190;i++){const w=div([1,0],q),x=q[0]+w[0],y=q[1]+w[1],X=x*cs+y*sn;P.push([X,y*cs-x*sn]);if(X>X1)break;const h=.075,a=vel(q,al,k),m=[q[0]+a[0]*h/2,q[1]+a[1]*h/2],b=vel(m,al,k),l=Math.hypot(...b)*h,f=l>.2?.2/l:1;q=[q[0]+b[0]*h*f,q[1]+b[1]*h*f];const c=[q[0]-E,q[1]-K],r=Math.hypot(...c);if(r<R*1.012){const g=R*1.012/r;q=[E+c[0]*g,K+c[1]*g]}}return P};
 let key='',lines=[];
 const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return null;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]};
+A.fit=fit;
 A.drawWing=(cv,aoa,sep,t)=>{const f=fit(cv);if(!f)return;const [x,w,h]=f,al=A.clamp(aoa,-4,24)*D,sc=Math.min(w/7.6,h/4.1),px=(X,Y)=>[w/2+X*sc,h*.5-Y*sc],cs=Math.cos(al),sn=Math.sin(al);
  const k=al.toFixed(3)+sep.toFixed(2);if(k!==key){key=k;lines=[];for(let y=-2.5;y<=2.31;y+=.32)lines.push(trace(y-Math.sin(al)*1.1,al,1-.45*sep))}
  // where the air lets go, and how thick the tumbling part is from there back
@@ -23,11 +24,13 @@ A.drawWing=(cv,aoa,sep,t)=>{const f=fit(cv);if(!f)return;const [x,w,h]=f,al=A.cl
  // the line from the wing's front edge to its back edge, which the angle is measured from
  const a=px(...W(-3.3,0)),b=px(...W(2.4,0));x.setLineDash([7,5]);x.lineWidth=2;x.strokeStyle='#ffd83d';x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();x.setLineDash([]);
 };
-// one line, one dot. `line` is a level mark such as your speed; `mark` is an upright one such as the critical angle
+// one line, one dot. `more` adds quieter lines with a name each, `dots` marks known points, `u` is what follows the numbers along the bottom. `line` is a level mark such as your speed; `mark` is an upright one such as the critical angle
 A.drawGraph=(cv,g)=>{const f=fit(cv);if(!f)return;const [x,w,h]=f,l=g.pad||14,r=14,t=26,b=24,px=v=>l+(w-l-r)*(v-g.x[0])/(g.x[1]-g.x[0]),py=v=>h-b-(h-b-t)*(v-g.y[0])/(g.y[1]-g.y[0]);
- x.font='500 13px Barlow,Arial,sans-serif';x.strokeStyle='#ffffff40';x.lineWidth=1;x.beginPath();x.moveTo(l,h-b+.5);x.lineTo(w-r,h-b+.5);x.stroke();x.fillStyle='#d9e8f4';x.textBaseline='middle';x.textAlign='center';for(const v of g.ticks)x.fillText(v+'°',px(v),h-b+12);if(g.yt){x.textAlign='right';for(const v of g.yt)x.fillText(v,l-6,py(v))}
+ x.font='500 13px Barlow,Arial,sans-serif';x.strokeStyle='#ffffff40';x.lineWidth=1;x.beginPath();x.moveTo(l,h-b+.5);x.lineTo(w-r,h-b+.5);x.stroke();x.fillStyle='#d9e8f4';x.textBaseline='middle';x.textAlign='center';for(const v of g.ticks)x.fillText(v+(g.u??'°'),A.clamp(px(v),l+4,w-r-4),h-b+12);if(g.yt){x.textAlign='right';for(const v of g.yt)x.fillText(v,l-6,py(v))}
  if(g.mark!==undefined){x.setLineDash([4,4]);x.strokeStyle='#ffffffb0';x.beginPath();x.moveTo(px(g.mark),t);x.lineTo(px(g.mark),h-b);x.stroke();x.setLineDash([]);x.fillStyle='#fff';x.textAlign='center';x.fillText(g.markT,Math.min(px(g.mark),w-r-x.measureText(g.markT).width/2),14)}
  if(g.line!==undefined){x.setLineDash([4,4]);x.strokeStyle='#ffffffb0';x.beginPath();x.moveTo(l,py(g.line));x.lineTo(w-r,py(g.line));x.stroke();x.setLineDash([]);x.fillStyle='#fff';x.textAlign='left';x.fillText(g.lineT,l+4,py(g.line)-9)}
- x.strokeStyle='#8fd0ff';x.lineWidth=2;x.beginPath();for(let i=0;i<=80;i++){const v=g.x[0]+(g.x[1]-g.x[0])*i/80;x[i?'lineTo':'moveTo'](px(v),py(g.f(v)))}x.stroke();
+ const run=(f,c,dash)=>{x.save();x.beginPath();x.rect(l,t-4,w-l-r,h-b-t+4);x.clip();x.strokeStyle=c;x.lineWidth=2;x.setLineDash(dash||[]);x.beginPath();for(let i=0;i<=80;i++){const v=g.x[0]+(g.x[1]-g.x[0])*i/80;x[i?'lineTo':'moveTo'](px(v),py(f(v)))}x.stroke();x.restore()};
+ for(const m of g.more||[]){run(m.f,m.c,m.dash);x.fillStyle='#fff';x.textAlign=m.al||'left';x.fillText(m.t,px(m.at[0]),py(m.at[1]))}
+ run(g.f,'#8fd0ff');for(const d of g.dots||[]){x.fillStyle='#8fd0ff';x.beginPath();x.arc(px(d[0]),py(d[1]),4,0,7);x.fill()}
  const v=A.clamp(g.at,...g.x),q=[px(v),py(g.f(v))];x.fillStyle=g.bad?ORANGE:'#fff';x.strokeStyle='#0f2f58';x.lineWidth=2;x.beginPath();x.arc(...q,6.5,0,7);x.fill();x.stroke()};
 }
