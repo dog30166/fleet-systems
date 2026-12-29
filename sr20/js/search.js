@@ -31,9 +31,9 @@ const build=()=>{const L=[],K=A.tail,O=K==='N168SR'?'N78RC':'N168SR',add=e=>{e.T
  for(const [a,b,s,sec,name,keys] of A.limitsIndex?.()||[]){seen.add(b+'|'+a.split(/[ ,]/).slice(0,2).join(' '));add({lim:sec,limRow:name,where:'V speeds and limits',kind:'num',title:a,value:b,src:s,text:b,keys:keys+' '+ALSO.filter(([x])=>x.test(a)).map(x=>x[1]).join(' ')})}
  for(const k of ['p_seat','p_stall','p_flap','p_gear','asi'])for(const r of A.NUM[k]||[])num(r,at(k));for(const r of A.SPECS)num(r,home);for(const r of A.EXTRA)num(r,home);
  for(const k in A.NUM){const page=A.UNITS[k]?at(k):A.SYS[k]?{sys:k,unit:null,tab:A.tabOf(k,null),where:titleOf(k)}:null;if(page)for(const r of A.NUM[k])num(r,page)}
- for(const [a,g,q] of A.COMPARE)add({...home,where:'Your two aircraft',kind:'both',title:a,h:g,c:q,text:g+' '+q,keys:'n168sr n78rc compare difference'+(/weight|load|fuel/i.test(a)?' weight balance wb':'')});
+ for(const [a,g,q] of A.COMPARE)add({...home,where:'N168SR and N78RC side by side',kind:'both',title:a,h:g,c:q,text:g+' '+q,keys:'n168sr n78rc compare difference'+(/weight|load|fuel/i.test(a)?' weight balance wb':'')});
  for(const k in A.TOURS){const t=A.TOURS[k];add({kind:'tour',tour:k,title:t.name,where:'Step-by-step tour',keys:({plane:'whole aircraft start',gyro:'vacuum heading attitude',pitot:'static airspeed altimeter',lever:'throttle prop mixture power leaning',elec:'alternator battery failure',fuel:'pump selector',frame:'stall flaps structure'})[k]||'',text:t.steps.map(s=>s[2]+'. '+s[3]).join(' ')})}
- for(const k of ['N168SR','N78RC'])add({kind:'ac',ac:k,title:(k===K?'You’re on ':'Switch to ')+A.AC[k].reg,keys:A.AC[k].type,where:'Changes the whole site to this aircraft'});
+ for(const k of ['N168SR','N78RC','N924JT'])add({kind:'ac',ac:k,title:(k===K?'You’re on ':'Switch to ')+A.AC[k].reg,keys:A.AC[k].type,where:'Changes the whole site to this aircraft'});
  vocab=new Map;for(const e of L)for(const w of [...e.T,...e.k,...e.X])if(w.length>3)vocab.set(w,(vocab.get(w)||0)+1);IX=L;forTail=K};
 // how well one word matches a list of words
 const hit=(w,L,full,pre,sub)=>{let b=0;for(const x of L){if(x===w)return full;if(x.startsWith(w))b=Math.max(b,pre);else if(w.length>2&&x.includes(w))b=Math.max(b,sub)}return b};

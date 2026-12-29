@@ -1,6 +1,6 @@
 # Fleet systems: read this first
 
-3D guides to how a flight school's training aircraft work, for students. Twenty-two aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+3D guides to how a flight school's training aircraft work, for students. Twenty-three aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
 
 ## Where it is published
 1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
@@ -17,7 +17,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - Parts in the right place, on the right side, matching photos of the real aircraft.
 - Each aircraft matched to its own tail number: paint, panel, radios, weights.
 - Aircraft of one type share one guide and one home page card, with a dropdown to pick the tail number.
-- An altitude control that stops at the service ceiling (the SR20 guide has none yet), search, step-by-step tours, and a V speeds and limits tab.
+- An altitude control that stops at the service ceiling (the SR20 guide has one only for N924JT), search, step-by-step tours, and a V speeds and limits tab.
 
 ## Rules
 - Every number needs a source, normally the pilot's handbook with its page. Never guess a limit. If something isn't confirmed, say so on the page and tell the person.
@@ -33,6 +33,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - One folder per type: `seneca c172s c172n c152 archer warrior arrow dakota sr20 sr22`. In each `js/`:
   - `kit.js` drawing helpers (same file everywhere except the Seneca), `home.js` link back to the home page (same file everywhere)
   - `plane.js` body and paint, `frame.js` structure, `panel.js` instrument panel (`cockpit.js` in the SR20)
+  - SR20 only: `pick.js` chooses which files load. N924JT is a G6 with its own full set in `js/g6/`; the other two use the files in `js/`.
   - `engine.js`, `lever.js` (propeller or throttle parts), `fuelelec.js`, `instruments.js`, and `gear.js`, `heat.js`, `ice.js` where fitted
   - `efis.js`, `efisunit.js` glass screens, the same in the Archer, Dakota and SR22
   - `data.js` every page's words and numbers, `guide.js` tabs and chapters, `tour.js` tours, `search.js`, `yours.js` what differs per tail number
@@ -40,12 +41,13 @@ After a change, commit to `main` if the person agrees to that, then update the a
   - `app.js` the page itself: camera, controls and flight simulation
 - `gps/`: the GPS trainer, a working GNS 430W and 530W. It opens from the home page like an aircraft (`#gns530`, `#gns430`; the `GPS` and `UNITS` lines in `index.html`), but it isn't in `fleet.js` or `limits.js`. In its `js/`: `data.js` airports, beacons and approaches, `nav.js` math and the small airplane, `unit.js` what every key does, `screen.js` draws the screen, `six.js` the six round flight instruments, `box.js` the 3D case, `lessons.js` lessons, free play challenges and page descriptions, `app.js` the page. Facts and sources are in `dev/notes/gps.md`. After changing `nav.js`, `unit.js` or `lessons.js`, run `python3 dev/test/gps.py`, which plays every lesson and challenge on both units. Its frequencies and approaches go out of date: the ones there are from December 24, 2026. `plates/` holds the FAA's plates for the three approaches, good until January 21, 2027. To renew them, follow `dev/notes/gps.md`.
 - 3D uses three.js r147, kept in `lib/three/` with its MIT license (`LICENSE.txt`) and shared by all ten guides and the GPS trainer. The files are unchanged copies from the npm package `three@0.147.0`; don't edit them, and keep the license with them. Units are feet; nose toward -z, up is +y. Check a guide's `plane.js` before placing parts.
-- `dev/notes/`: facts gathered per aircraft, with handbook page numbers. Read the one for your type before changing it. The Seneca, 172S, SR20 and the first two Archers have none, so their facts are in their `data.js` and in `dev/limits/data.js`.
+- `dev/notes/`: facts gathered per aircraft, with handbook page numbers. Read the one for your type before changing it. The Seneca, 172S and the first two Archers have none, so their facts are in their `data.js` and in `dev/limits/data.js`.
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all twenty-two aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/check.py` opens all twenty-three aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
+- In the engine, the connecting rods swing between the crankshaft's two cheeks. Nothing may cross that gap, and the cheeks stay inside 0.145 of each cylinder's center so the camshaft bumps pass beside them. The same lines are in every `engine.js`.
 
 ## Adding an aircraft
 1. **Same type as a finished one** (for example N8323A, a Warrior): add its entry to that guide's `yours.js`, its paint in `plane.js`, its panel differences in `panel.js`, and its row in `dev/limits/data.js`. Follow how the existing tail numbers do it: the switch key is used in `app.js` too.
@@ -66,6 +68,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N82821:** whether the backup gear extender is active or disabled. Its serial number comes under handbook VB-1130, but the pages used are from VB-930 (1979 Arrows), because no copy of VB-1130 has been found. The owner agreed on December 24, 2026 to use VB-930 for now. Recheck the guide when one is, including the tachometer colors.
 - **N3421E:** whether a weight sheet newer than February 17, 2021 exists; the parts of the panel the control wheels hide in the photo (primer, master, ignition, avionics switch, ammeter, low voltage light, flap switch, cabin heat); whether the propeller is the original kind; whether it has a full-flow oil filter or an outside power plug; which unit sends ADS-B Out; whether it still flies without wheel fairings.
 - **N9002E:** whether its Horton STOL kit's supplement changes any speeds, flaps or weights (the site uses standard 172N numbers with a warning); which O-320 version (the owner confirmed an O-320 and 40 gallons on December 28, 2026); whether a weight sheet newer than May 22, 2019 exists and whether the camera is fitted; propeller; oil filter; whether the wing has the kit's stall fences and where; whether the round dial behind the left control wheel is a clock; whether an autopilot is fitted (a breaker names one); seat color.
+- **N924JT:** its weight sheet; which side the muffler is on (the handbook says both); whether unused fuel returns to the tanks; circuit breaker order; which bus runs the outside lights; whether the MD302 backup has its battery; the fuel flow placard's sea level and 4,000 ft lines; where the starter, air filter, oil cooler and air conditioning parts sit; paint on the right side and underneath; whether its own handbook is newer than January 2020.
 - **N78RC:** its own SR20 handbook, 11934-002, is still to come from the owner. The numbers were checked against 11934-003, which is N168SR's. Check the guide against 11934-002 when it arrives.
 - **N6146Q, N91HL, N95787:** the fastest speed with windows open. The site uses 143 knots from an earlier 1978 handbook; one dated July 1, 1978 says 149 (page 2-3). Check each aircraft's own handbook.
 - **N49288:** where the transponder is, and whether the Collins nav radio, Collins DCE-400 and ADF on the school's list are still fitted (the July 2024 photo shows only a GNC 255A); the switch order, oil gauges and engine controls, which the control wheel hides in the photo; what the red light under the ammeter says (drawn as HIGH VOLTAGE); what the ridged round cover is; seat color; paint on the left side; whether a weight sheet newer than June 4, 2019 exists.
