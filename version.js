@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 28, 2026','Added the Warrior N8323A. It shares a guide with the other two Warriors, and has its own paint, wheel fairings, panel, radios and weights.'],
  ['December 28, 2026','Fixed the crankshaft in every guide. The connecting rods used to pass through its bolts and the engine case, and the camshaft bumps touched it. Now everything turns freely.'],
  ['December 28, 2026','Added the Cirrus SR20 N924JT, a 2022 G6. It shares the SR20 guide, and has its own engine, electrical system, screens, paint and handbook pages. Its weights aren’t available yet.'],
  ['December 28, 2026','The Engine page in every guide now opens on the whole engine. Tap “Build it layer by layer” to start from the crankshaft.'],
