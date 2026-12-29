@@ -21,6 +21,14 @@ THE OTHER NINE LESSONS (PHAK pages)
 - Weight: 5-40 to 5-44; 100 lb over is 380 lb at 3.8 G.
 - High speed: 5-44 to 5-49; figure 5-64 for Mach 0.50, 0.72 and 0.77; figure 5-68, Mach 0.85 feels like 0.70. Speed of sound 661 knots at sea level, 574 at FL380 (5-46).
 
+HOW A WING MAKES LIFT (added December 29, 2026, when the owner said it was missing)
+- From PHAK chapter 4: 4-5, 4-6 Newton's laws, Bernoulli, venturi; 4-6, 4-7 airfoil parts, camber, scooped-out airfoils and flaps; 4-7, 4-8 low pressure above, high pressure below, stagnation point, no fixed split between top and bottom; 4-8 center of pressure moves forward at high angles; 4-8, 4-9 symmetrical airfoils, paper airplane, flow turning, hand out of a car window; 4-9 tip vortex, winglets.
+- That the top air gets to the back first: NASA's Beginner's Guide to Aeronautics (wrong1.html), the guide the PHAK names on 4-9. The picture works it out too.
+- Worked numbers: 100 to 200 knots at sea level drops the pressure 102 lb per sq ft (Bernoulli, 33.9 x (4 - 1)); normal pressure is 2,116. 2,550 lb over 174 sq ft is 14.7 lb per sq ft (172S handbook 2-7, 1-2).
+- The air is a smooth, frictionless flow around a stretched circle (Joukowski), three shapes: curved, even, flat. No stall, so the sliders stop at 12 degrees.
+- Interference drag has its own page (5-6). Its corner, fairing and tanks are drawn by eye. Form drag and skin friction are 5-5 to 5-7.
+- The four flights over the runway (`A.FLOAT` in `modes3.js`) are made up. The induced drag number on that page is the PHAK's (5-11) at the wing's height: the wing is 6.8 ft above the wheels, and the band is 36 ft, one wingspan.
+
 PAGES ADDED WHEN THE LESSONS WERE MADE FULLER
 - Forces: 5-3 angle at three speeds (12, 6, 3 degrees, figure 5-3); 5-4, 5-5 lift and drag equations, density, wing area, L/D (its example wing: best at 6, drag climbs from 14, lift peaks at 20); 5-6, 5-7 form, interference, skin friction; 5-7, 5-8 downwash; 5-8 CG and center of pressure. From other chapters: indicated and true airspeed (8), reversed command, range, and L/D not changing with weight (11).
 - Ground effect: 5-11, 5-12 what changes going in and coming out. Quartering tailwind: AC 90-23G.
