@@ -23,7 +23,7 @@ VB-930: IO-360-C1C6 200 hp 2,700, 361 cu in, 8.5:1 (1-3); props McCauley B2D34C2
  75% best power: about 142 kt at 6,000 ft standard, 11.6 gph (5-23); range about 773 nm with 45 min reserve, between the 756 and 790 rows (5-24b); manifold 25.5 in SL at 2,400 rpm (5-21). Used for the home page.
 
 # Arrow N300KR (1976, RYV) - PA-28R-200 Arrow II, S/N 28R-7635210
-Handbook: report VB-560 (AFM approved May 14, 1973, serials 28R-7435001 and up; POH part 761 578). Online in chapters from Delaware State University: business.desu.edu/sites/business/files/document/11/arrow_200_chap_1_general_specifications.pdf, chap_2_airplane_and_systems, chap_3_airplane_flight_manual, chap_4_emergency_procedures, chap_7_operating_instructions.
+Handbook: report VB-560 (AFM approved May 14, 1973, serials 28R-7435001 and up; POH part 761 578). Whole book online: https://wayman.edu/files/Piper_Arrow_II_POH.pdf (the Delaware State University chapters used first were gone by December 28, 2026). It also holds VB-549, weight and balance, and section 9, the performance charts.
 1969 Arrow 200 handbook (manuals.online/piper/tools/cherokee-arrow-200/user-guide/20psh), same engine: bore 5.125, stroke 4.375, 361 cu in, 8.7:1, battery aft of baggage. Marked `*` on the site. VB-560 doesn't give these.
 Weight sheet May 3, 2019: 1,805.88 lb, arm 87.03, moment 157,159.116, max 2,650, useful 844.12. Full 48 gal leaves about 556. GNS 430W, GTX 345 and GA 35 antenna fitted then.
 School page: checkout instructor + 150 h total; speed 135, range 700; Garmin 430, HSI, KY 197A com 2, KN 53 nav 2, DME, GTX 345, KR 87 ADF with RMI, KFC 200, radar altimeter, 4-place intercom.

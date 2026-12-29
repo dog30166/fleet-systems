@@ -9,7 +9,7 @@ const num=n=>Math.round(n).toLocaleString('en-US'),kt=v=>Array.isArray(v)?v[0]+'
 const rowsOf=T=>T.v.flatMap(g=>g[1]),row=(T,k)=>rowsOf(T).find(r=>r[0]===k),NAME='V speeds and limits';
 const src=s=>s==='w'?'weight sheet':s;
 
-const TABCSS=`@media(min-width:960px) and (max-width:1900px){#tabs.many{gap:0}#tabs.many button{padding:8px 6px;font-size:15px}#tabs.many .x{display:none}}@media(min-width:960px) and (max-width:1500px){#tabs.many button{padding:8px 5px}}@media(min-width:960px) and (max-width:1300px){#tabs .x{display:none}}`;
+const TABCSS=`@media(min-width:960px) and (max-width:1900px){#tabs.many{gap:0}#tabs.many button{padding:8px 6px;font-size:15px}#tabs.many .x{display:none}}@media(min-width:960px) and (max-width:1500px){#tabs.many button{padding:8px 5px}}@media(min-width:960px) and (max-width:1300px){#tabs .x{display:none}}@media(min-width:960px) and (max-width:1420px){#tabs.many.most button{padding:8px 3px;font-size:14px}}`;
 const CSS=`
 #lim,#cmp{--ok:light-dark(#2f8f46,#4fbf6a);--warn:light-dark(#d9920f,#f0b23c);--bad:light-dark(#cf3a24,#ff7a63);--hot:light-dark(#d9480f,#ff8a3d);background:var(--bg);color:var(--ink)}
 #lim{order:1;padding:0 max(16px,2.4vw) 60px;scroll-behavior:smooth}#lim .w{max-width:1180px;margin:auto}
@@ -146,7 +146,7 @@ const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N
 if(HERE.length){
  // Each page is one more tab. They share one <main>, which sits over the plane's own page. `on` is the one showing, or ''.
  const PAGES=[{id:'limits',name:NAME,tab:['V speeds',' and limits'],small:'Speeds, weights, engine and load limits',build},
-  ...(HERE.some(planned)?PLANS.map(p=>({...p,build:(root,key,swap)=>{const H=head(root,key,swap,p.name);if(planned(key))p.build(H.w,{key,jump,...H});else H.w.append(h('p',{className:'doubt'},`This isn’t ready for ${H.AC.reg} yet.`))}})):[])],page=i=>PAGES.find(p=>p.id===i);
+  ...(HERE.some(planned)?PLANS.map(p=>({...p,build:(root,key,swap)=>{const H=head(root,key,swap,p.name);if(planned(key))p.build(H.w,{key,jump,...H});else H.w.append(h('p',{className:'doubt'},H.AC.wb?`This isn’t ready for ${H.AC.reg} yet.`:`${H.AC.reg}’s own weight sheet isn’t available yet, so this page is left out for it.`))}})):[])],page=i=>PAGES.find(p=>p.id===i);
  const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs'),mine={},ours=b=>Object.values(mine).includes(b);let on='',hold=false,root=null,made='',was=null,ttl='',told=page(want.split('-')[0])?want:'';
  document.head.append(h('style',{textContent:TABCSS}));
  const tail=()=>$('ac')?.querySelector('[aria-pressed=true]')?.dataset.k||HERE[0],marked=()=>[...tabs.querySelectorAll('[aria-current]')].find(b=>!ours(b));
@@ -161,7 +161,7 @@ if(HERE.length){
   const hs=id+(to&&to!=='speeds'?'-'+to:'');if(location.hash.slice(1)!==hs)location.hash=hs;if(to)jump(to)};
  const hide=()=>{if(!on)return;const m=mine[on];on='';A.asleep=false;document.body.classList.remove('lim-on');root.hidden=true;m?.removeAttribute('aria-current')};
  const settle=()=>{if(tabs.children.length&&!mine.limits?.isConnected){let last=tabs.firstElementChild;for(const p of PAGES){const b=mine[p.id]=h('button',{title:p.name,onclick:()=>{show('',p.id);root.scrollTop=0;if(innerWidth<960)scrollTo(0,0)}},p.tab[0],p.tab[1]?h('span',{className:'x'},p.tab[1]):null);b.dataset.s=p.id;last.after(b);last=b}
-   tabs.classList.toggle('many',tabs.children.length>10);if(told){const [p,...s]=told.split('-');told='';show(s.join('-'),p)}}
+   tabs.classList.toggle('many',tabs.children.length>10);tabs.classList.toggle('most',tabs.children.length>12);if(told){const [p,...s]=told.split('-');told='';show(s.join('-'),p)}}
   else if(on&&!hold&&marked())hide()};
  new MutationObserver(settle).observe(tabs,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current']});
  tabs.addEventListener('click',e=>{const b=Object.values(mine).find(b=>b.contains(e.target));if(b){e.stopImmediatePropagation();e.preventDefault();b.onclick()}},true);
