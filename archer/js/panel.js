@@ -129,7 +129,7 @@ A.annL=[];n.key=[];for(const kk of ['G','N8262S']){const S8=kk!=='G',K=kit(kk,'#
  A.yokes.push(...K.yokes(.49))}
 /* ================= N229DM ================= */
 {const kk='N229DM',K=kit(kk,'#1f2327',0x1f2327,'#e6ebf0'),{Q,gauge,plate}=K,X=[-1.1,-.785,-.47,-.155],Y=[1.03,.755];K.six(X,Y,false,true);K.cdi(X[3],Y[0],1);K.cap(X[3],Y[1]);K.clock(-1.38,1.0,.085);K.cap(-1.41,.74);
- plate(-.628,1.15,.13,.045,['N 229DM'],P,30,'#6b3527','#f0c9a8').position.z=FZ+.012;
+ plate(-.632,1.165,.115,.036,['N 229DM'],P,21,'#6b3527','#f0c9a8').position.z=FZ+.012;
  // the two autopilot knobs on the turn coordinator
  for(const e of [-1,1]){cyl(.026,.028,.05,M('pl.ap',0x14171b,.2,.45),[X[0]+e*.115,Y[1]-.115,FZ+.03],Q,'z',20);cyl(.02,.02,.004,M('pl.ap',0xb7bfc7,.5,.5),[X[0]+e*.115,Y[1]-.115,FZ+.057],Q,'z',20)}
  A.annL.push(face('pl.warn',300,80,.19,.05,(y,w,h)=>{const s=A.annState||{};y.fillStyle='#07090b';y.fillRect(0,0,w,h);[['VAC','va'],['ALT','al'],['OIL','ol']].forEach(([t,k],i)=>{y.fillStyle=s[k]?'#ff4030':'#2a2023';y.fillRect(6+i*98,10,92,60);y.fillStyle=s[k]?'#fff':'#7d7176';F(y,34);y.fillText(t,52+i*98,42)})},[-.24,1.2,FZ],Q));cyl(.014,.014,.03,M('pl.warn',0x59636d,.3,.4),[-.46,1.2,FZ+.01],Q,'z',16);
