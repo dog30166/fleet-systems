@@ -571,7 +571,7 @@ sr22:{cr:[3.8,180,84,17.8], // hours, true airspeed, gallons, gallons an hour: 7
 };
 // N8323A has wheel fairings, so it cruises at the full 117 knots. Its limits are the same. The home page graph keeps the other two Warriors' speed.
 {const T=JSON.parse(JSON.stringify(LIMITS.warrior));T.like='warrior';T.graph=false;T.cr[1]=117;T.w.rows=T.w.rows.filter(r=>!/N80968/.test(r[0]));T.w.rows.push(['N8323A’s panel placard','Maneuvering 111 knots at 2,325 lb. Crosswind shown in testing 17 knots','placard']);LIMITS.warrior2f=T}
-// N2380M's own handbook, an earlier one than N2885G's and N8262S's. The speeds and balance limits are the same, on different pages.
+// N2380M's and N229DM's handbook, an earlier one than N2885G's and N8262S's. The speeds and balance limits are the same, on different pages.
 {const T=JSON.parse(JSON.stringify(LIMITS.archer2)),all=L=>L.flatMap(g=>g[1]),pg=o=>{for(const r of all(T.v))if(o[r[0]])r[5]=o[r[0]];};
  T.like='archer2';T.book='Archer II handbook, report VB-790, for serials 28-7790001 and up';
  pg({vne:'2-1',vno:'2-1',va:'2-1',vfe:'2-1',vs1:'2-2, 4-15',vs0:'2-2, 4-15',vr:'4-12',sf:'4-12',vx:'4-1',vy:'4-1',cc:'4-13',ap:'4-14',ref:'4-1',xw:'4-1',vg:'3-8'});
@@ -607,6 +607,7 @@ const LIMIT_AC={
  N300KR:{reg:'N300KR',t:'arrow2',own:[['N300KR, empty','1,806 lb'],['N300KR, useful load','844 lb'],['Left after full fuel, 288 lb','556 lb']],when:'May 2019',note:'N300KR’s airspeed dial, placards and handbook are in miles an hour. This page shows knots, like the other aircraft here, with the number on its dial underneath.'},
  N2853Z:{reg:'N2853Z',t:'dakota',own:[['N2853Z, empty','1,798 lb'],['N2853Z, useful load','1,214 lb']],when:'May 2019'},
  N2380M:{reg:'N2380M',t:'archer2b',own:[['N2380M, empty','1,564 lb'],['N2380M, useful load','986 lb']],when:'August 2016',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check the one in the aircraft.'},
+ N229DM:{reg:'N229DM',t:'archer2b',own:[['N229DM, empty','1,544 lb'],['N229DM, useful load','1,006 lb']],when:'May 2019',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check the one in the aircraft.'},
  G:{reg:'N2885G',t:'archer2',own:[['N2885G, empty','1,567 lb'],['N2885G, useful load','991 lb']],when:'January 2024'},
  N8262S:{reg:'N8262S',t:'archer2',own:[['N8262S, empty','1,566 lb'],['N8262S, useful load','992 lb']],when:'January 2026'},
  Q:{reg:'N4142Q',t:'archer3',own:[['N4142Q, empty','1,676 lb'],['N4142Q, useful load','874 lb']],when:'April 2018'},
@@ -752,7 +753,7 @@ const build=(root,key,swap)=>{const AC=LIMIT_AC[key],T=LIMITS[AC.t],mates=Object
 const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 
 /* ---------------- as a tab in a plane's own site ---------------- */
-const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49288','N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968','N8323A'],arrow:['N300KR','N82821'],archer:['N2380M','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC','N924JT'],sr22:['N708ES']},HERE=KEYS[here]||[];
+const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49288','N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968','N8323A'],arrow:['N300KR','N82821'],archer:['N2380M','N229DM','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC','N924JT'],sr22:['N708ES']},HERE=KEYS[here]||[];
 if(HERE.length){
  const A=window.A=window.A||{},want=location.hash.slice(1),tabs=$('tabs');let on=false,hold=false,mine=null,root=null,made='',was=null,ttl='',told=/^limits/.test(want)?want:'';
  document.head.append(h('style',{textContent:TABCSS}));
