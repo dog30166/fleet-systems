@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 29, 2026','The Seneca guide now shows what would change if it were a conventional twin, with both propellers turning the same way. New pages and a tour explain P-factor, accelerated slipstream, spiraling slipstream and torque. Find them in the One engine tab.'],
  ['December 28, 2026','Every guide now has a Pause button at the bottom left of the 3D picture, on tours too. On a keyboard, press P to pause or play.'],
  ['December 28, 2026','Added Weight and balance and Performance tabs to every aircraft except the SR20 N924JT, whose weight sheet isn’t available yet. Each one opens with that aircraft’s own empty weight and uses the numbers from its type’s handbook, with the page.'],
  ['December 28, 2026','Added Weight and balance and Performance tabs to N484ER. Load people, bags and fuel and see if it balances, then see its takeoff, landing, climb, cruise and trip fuel for the day. The other aircraft don’t have these yet.'],

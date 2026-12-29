@@ -8,7 +8,7 @@ A.speedAt=a=>63*Math.sqrt(17/(cl(a,1,15)+2));
 A.stallIn=a=>A.sm(12.8,19,a);A.stallOut=a=>A.sm(8.6,12.2,a);
 A.MAT={alum:[0x7fb0dc,'Aluminum'],fib:[0xf0b040,'Fiberglass'],abs:[0xe0673a,'Plastic'],steel:[0x9a3fd0,'Steel']};
 A.OEI=['p_oei','p_vmc','p_feather'];
-const tag=(text,hh,p,par,color='#fff')=>{const c=document.createElement('canvas'),x=c.getContext('2d'),f='600 64px '+A.FONT;x.font=f;c.width=Math.ceil(x.measureText(text).width)+24;c.height=84;x.font=f;x.fillStyle=color;x.textBaseline='middle';x.fillText(text,12,44);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,toneMapped:false}));s.scale.set(hh*c.width/c.height,hh,1);s.position.set(...p);s.renderOrder=5;s.raycast=()=>{};par.add(s);return s};
+const tag=(text,hh,p,par,color='#fff')=>{const c=document.createElement('canvas'),x=c.getContext('2d'),f='600 64px '+A.FONT;x.font=f;c.width=Math.ceil(x.measureText(text).width)+24;c.height=84;x.font=f;x.fillStyle=color;x.textBaseline='middle';x.fillText(text,12,44);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,toneMapped:false}));s.scale.set(hh*c.width/c.height,hh,1);s.position.set(...p);s.renderOrder=5;s.raycast=()=>{};par.add(s);return s};A.tag=tag;
 A.buildFrame=()=>{const {M,put,G,cyl,box,ball,loft,foil}=A,R=A.root.plane,wing=A.wingAt;
 /* ---- air over the left wing: a colored skin and little tufts of yarn ---- */
 const tf=A.tuftG=G(R),N=70,F=[.0,.02,.06,.12,.25,.4,.55,.7,.85,1],xs=[];for(let i=0;i<=N;i++)xs.push(2.2+(18.7-2.2)*i/N);
@@ -37,11 +37,11 @@ const S1=slice(1.15,false,'sl.clean',0x8fc7f2),S2=slice(-1.15,true,'sl.rough',0x
 const fo=A.oeiG=G(R),arrow=(c,r)=>{const g=G(fo),m=new T.MeshBasicMaterial({color:c,toneMapped:false,depthTest:false,transparent:true});m.userData.id='oe.arrow';const s=cyl(r,r,1,m,null,g),p=put(new T.ConeGeometry(r*2.4,r*5,20),m,null,g);g.traverse(q=>q.renderOrder=6);return(from,to)=>{dir.copy(to).sub(from);const l=dir.length();g.visible=l>.35;if(!g.visible)return;g.position.copy(from);g.quaternion.setFromUnitVectors(up,dir.normalize());const k=Math.max(.01,l-r*5);s.scale.y=k;s.position.y=k/2;p.position.y=l-r*2.5}};
 const aT=[arrow(0x55d0ff,.24),arrow(0x55d0ff,.24)],aD=[arrow(0xff5a4a,.24),arrow(0xff5a4a,.24)],aR=arrow(0xffd83d,.22),yawA=[arrow(0xff9a3a,.22),arrow(0xff9a3a,.22)],p1=new T.Vector3(),p2=new T.Vector3();
 /* ---- poses ---- */
-A.poses.push({sys:'craft',f:(S,s)=>{const u=S.sys==='plane'?S.unit:null;tf.visible=u==='p_stall';sl.visible=u==='p_slice';fo.visible=A.OEI.includes(u);s.ao=A.to(s.ao??S.aoa,S.aoa,.07);const a=s.ao;
+A.poses.push({sys:'craft',f:(S,s)=>{const u=S.sys==='plane'?S.unit:null;tf.visible=u==='p_stall';sl.visible=u==='p_slice';fo.visible=A.OEI.includes(u)&&(!A.CV.includes(u)||u==='p_conv');s.ao=A.to(s.ao??S.aoa,S.aoa,.07);const a=s.ao;
  if(tf.visible){let k=0;for(const x of xs)for(const f of F){const g=gone(x,f,a);ca.copy(good).lerp(bad,g);col[k++]=ca.r;col[k++]=ca.g;col[k++]=ca.b}geo.attributes.color.needsUpdate=true;
   tu.forEach(([x,f],i)=>{const [,y,z,c,t]=wing(x),g=gone(x,f,a),w=s.clock*(g>.4?13:7)+i*2.4;dir.set(Math.sin(w)*(.06+.9*g),.07+g*(.55+.4*Math.sin(w*1.3)),1-g*(1.25+.5*Math.sin(w*.7))).normalize();o.quaternion.setFromUnitVectors(up,dir);o.position.set(-x,y+(cam(f)+h(f,t))*c+.05,z+f*c);o.updateMatrix();yarn.setMatrixAt(i,o.matrix);yarn.setColorAt(i,ca.copy(ink).lerp(wht,g))});yarn.instanceMatrix.needsUpdate=true;yarn.instanceColor.needsUpdate=true}
  if(sl.visible)for(const [q,sep] of [[S1,A.stallIn(a)],[S2,A.stallOut(a)]]){q.g.rotation.x=a*D;q.st.a=a;q.st.sep=sep;q.e.on=sep>.08?1:0}
- if(fo.visible){const [X,Y]=A.NAC,E=s.oei;[-1,1].forEach((e,i)=>{const t=E.t[i],d=E.d[i];p1.set(e*X,Y,-6.7);p2.set(e*X,Y,-6.7-t*9);aT[i](p1,p2);p1.set(e*X,Y+.9,-4.4);p2.set(e*X,Y+.9,-4.4+d*9);aD[i](p1,p2);
+ if(fo.visible){const [X,Y]=A.NAC,E=s.oei;[-1,1].forEach((e,i)=>{const t=E.t[i],d=E.d[i];const o=u==='p_conv'?(e<0||S.conv?1.6:-1.6):0;p1.set(e*X+o,Y,-6.7);p2.set(e*X+o,Y,-6.7-t*9);aT[i](p1,p2);p1.set(e*X,Y+.9,-4.4);p2.set(e*X,Y+.9,-4.4+d*9);aD[i](p1,p2);
    // the turning force, drawn at the nose
    const q=Math.max(0,E.side*e)*E.need;p1.set(0,1.1,-9.4);p2.set(e*q*6.5,1.1,-9.4+q*1.2);yawA[i](p1,p2)});p1.set(-E.side*-.2,3,17.6);p2.set(E.side*E.rudk*7,3,17.6);aR(p1,p2)}
 }})};
