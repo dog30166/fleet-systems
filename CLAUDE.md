@@ -1,6 +1,6 @@
 # Fleet systems: read this first
 
-3D guides to how a flight school's training aircraft work, for students. Twenty-three aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+3D guides to how a flight school's training aircraft work, for students. Twenty-four aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
 
 ## Where it is published
 1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
@@ -37,6 +37,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
   - `engine.js`, `lever.js` (propeller or throttle parts), `fuelelec.js`, `instruments.js`, and `gear.js`, `heat.js`, `ice.js` where fitted
   - `efis.js`, `efisunit.js` glass screens, the same in the Archer, Dakota and SR22
   - `data.js` every page's words and numbers, `guide.js` tabs and chapters, `tour.js` tours, `search.js`, `yours.js` what differs per tail number
+  - `third.js`, `fourth.js`, `fifth.js` (Archer only): words, numbers and pages for N8262S, N2380M and N229DM, in that order. Each one builds on the ones before it.
   - `arrow2.js` (Arrow only): every word, number and handbook page that differs for N300KR, an Arrow II. `data.js`, `tour.js` and `guide.js` are written for N82821, an Arrow IV, and this swaps them out. The two have different wings and tails, so `A.II` picks the shape in the drawing files, and changing tail number reloads the page.
   - `app.js` the page itself: camera, controls and flight simulation
 - `gps/`: the GPS trainer, a working GNS 430W and 530W. It opens from the home page like an aircraft (`#gns530`, `#gns430`; the `GPS` and `UNITS` lines in `index.html`), but it isn't in `fleet.js` or `limits.js`. In its `js/`: `data.js` airports, beacons and approaches, `nav.js` math and the small airplane, `unit.js` what every key does, `screen.js` draws the screen, `six.js` the six round flight instruments, `box.js` the 3D case, `lessons.js` lessons, free play challenges and page descriptions, `app.js` the page. Facts and sources are in `dev/notes/gps.md`. After changing `nav.js`, `unit.js` or `lessons.js`, run `python3 dev/test/gps.py`, which plays every lesson and challenge on both units. Its frequencies and approaches go out of date: the ones there are from December 24, 2026. `plates/` holds the FAA's plates for the three approaches, good until January 21, 2027. To renew them, follow `dev/notes/gps.md`.
@@ -45,7 +46,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all twenty-three aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/check.py` opens all twenty-four aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 - In the engine, the connecting rods swing between the crankshaft's two cheeks. Nothing may cross that gap, and the cheeks stay inside 0.145 of each cylinder's center so the camshaft bumps pass beside them. The same lines are in every `engine.js`.
 
@@ -60,6 +61,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 ## Still to confirm with the real aircraft
 - **N8262S:** the school says 1981, the registry 1980 (the site uses 1981). The panel photo was small, so check the dials at the left edge and the switch order.
 - **N2380M:** whether a weight sheet newer than August 26, 2016 exists; the parts of the panel the left control wheel hides in the photo (key switch, S-TEC 50 autopilot box, a small dial at the far left, a round unit with a screen beside the tachometer, the left ends of both gauge strips); the seats' color was taken from the back seats; paint on the right side and under the tail. The school lists KX 155A radios, but their faces say KX 155.
+- **N229DM:** whether a weight sheet newer than May 10, 2019 exists; whether the AutoFlite II autopilot and electric trim in its panel still work (the school's list leaves them out); whether the small switch right of the GPS is the avionics master; what the dial right of the carburetor heat lever is (drawn as exhaust temperature, from the handbook's drawing); the tachometer's colors (hard to read in the photo, drawn from the handbook); which radio the round course dial shows; compass shape; paint on the left side. The outside photo is older than the panel photo, so check the paint and the bare wheels are still right. The registry says it was built in December 1977; the site uses the school's 1978.
 - **N2853Z:** what the red light, the lower round dial and the white knob on the left are; switch order; muffler layout. Cruise and climb numbers are read off handbook charts.
 - **N708ES:** order of the warning lights and switches (only OIL was readable); whether the round backup screen has its own battery; which bus feeds each new screen; where the ice fluid tank, pump and lines sit.
 - **N80968:** a placard calls for a different handbook at 2,440 lb, but the school's weight sheet uses 2,325.
