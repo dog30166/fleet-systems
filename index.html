@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Fleet systems</title>
-<meta name="claude:search" content="Home screen for a flight school’s 3D aircraft systems guides. Pick a plane by tail number and open its interactive study site: moving 3D models to turn, take apart and break, step-by-step tours, search, and spec tables. Each has a V speeds and limits tab, nearly all have a Weight and balance calculator and a Performance tab for takeoff, landing, climb, cruise and trip fuel, and a table here compares every type’s V speeds, weights and engine limits side by side. Ready now: the Piper Seneca II, matched to N8076H and N6878C, the Cessna 172S, set up as N484ER, the Cessna 172N, matched to N3421E and N9002E, the Cessna 152, matched to N49288, N49439, N6146Q, N91HL and N95787, the Piper Archer, matched to N2380M, N229DM, N2885G, N8262S and N4142Q, the Piper Warrior, matched to N2159Q, N80968 and N8323A, the Piper Arrow, matched to N300KR (Arrow II) and N82821 (Arrow IV), the Piper Dakota, matched to N2853Z, the Cirrus SR20, matched to N168SR, N78RC and N924JT (a G6), and the Cirrus SR22, matched to N708ES. There is also a working GPS trainer for the GNS 430W and GNS 530W, with step-by-step lessons. The rest of the training fleet is listed by type.">
+<meta name="claude:search" content="Home screen for a flight school’s 3D aircraft systems guides. Pick a plane by tail number and open its interactive study site: moving 3D models to turn, take apart and break, step-by-step tours, search, and spec tables. Each has a V speeds and limits tab, nearly all have a Weight and balance calculator and a Performance tab for takeoff, landing, climb, cruise and trip fuel, and a table here compares every type’s V speeds, weights and engine limits side by side. Ready now: the Piper Seneca II, matched to N8076H and N6878C, the Cessna 172S, set up as N484ER, the Cessna 172N, matched to N3421E and N9002E, the Cessna 152, matched to N49288, N49439, N6146Q, N91HL and N95787, the Piper Archer, matched to N2380M, N229DM, N2885G, N8262S and N4142Q, the Piper Warrior, matched to N2159Q, N80968 and N8323A, the Piper Arrow, matched to N300KR (Arrow II) and N82821 (Arrow IV), the Piper Dakota, matched to N2853Z, the Cirrus SR20, matched to N168SR, N78RC and N924JT (a G6), and the Cirrus SR22, matched to N708ES. There is a lesson on stalls and angle of attack, from the FAA’s Pilot’s Handbook of Aeronautical Knowledge (PHAK), with a 3D airplane, a quiz and what to read next. There is also a working GPS trainer for the GNS 430W and GNS 530W, with step-by-step lessons. The rest of the training fleet is listed by type.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Barlow+Semi+Condensed:wght@600&display=swap">
 <style>
@@ -26,6 +26,8 @@ body:has(#home:not([hidden])){background:light-dark(#e9f1f7,#071a2b)}
 #hi{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:24px var(--side) 24px 128px}#homeh{font:700 clamp(44px,4.6vw,60px)/1 var(--C);outline:0}#hd p{margin:6px 0 0;font-size:19px}#hd #nf{margin-top:12px;padding:6px 12px;border-radius:6px;background:#ffe9ae;color:#10202f;font-size:17px}#nf b{font:inherit;font-weight:600}
 @media(max-width:860px){#hd{display:block}#logo{padding:16px var(--side) 18px}#logo img{width:170px}#logo::before{display:none}#logo::after{left:0;right:0;top:auto;bottom:0;width:auto;height:5px;clip-path:none}#hi{padding:18px var(--side) 12px}}
 #home :is(#sug,#rest a){color:inherit;text-underline-offset:6px}#sug{display:flex;align-items:center;min-height:44px;font-weight:500;font-size:18px;text-decoration-thickness:2px}
+/* the lessons on PHAK topics: a strip above the airplanes */
+#learn{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin:22px var(--side) 0;padding:14px 18px;border-radius:12px;border-left:8px solid var(--blue);background:var(--card);color:inherit;text-decoration:none}#learn:hover{box-shadow:0 10px 28px light-dark(#14202c33,#0009)}#learn b{display:block;font:700 28px/1.1 var(--C)}#learn small{display:block;margin-top:3px;font-size:16px}#learn .st{flex:none;padding:11px 22px;border-radius:8px;background:light-dark(var(--navy),var(--blue));color:light-dark(#fff,#06182a);font-weight:600;font-size:18px}@media(max-width:600px){#learn{padding:12px 14px}#learn b{font-size:24px}#learn .st{padding:11px 14px}}
 #ready{padding:26px var(--side) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
 #ready>*{display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:var(--card);color:inherit;text-decoration:none;transition:box-shadow .2s}#ready>:hover{box-shadow:0 10px 28px light-dark(#14202c33,#0009)}
 #ready .pic{display:block;background:var(--navy)}#ready img{display:block;box-sizing:content-box;width:calc(100% - 44px);height:auto;aspect-ratio:1280/542;padding:18px 22px 14px}
@@ -47,6 +49,7 @@ body:has(#home:not([hidden])){background:light-dark(#e9f1f7,#071a2b)}
 summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}@media(prefers-reduced-motion:reduce){#ready *{transition:none}}
 </style>
 <div id="hd"><div id="logo"><img src="img/wisconsin-aviation.webp" width="800" height="475" alt="Wisconsin Aviation"></div><div id="hi"><div><h1 id="homeh" tabindex="-1">Pick a plane</h1><p>See how each one works, in 3D.</p><p id="nf"><b>For learning, not for flight.</b> Use the handbook and weight sheet in the aircraft.</p></div><a id="sug" href="https://tally.so/r/M156Z0?page=Home%20page" target="_blank" rel="noopener">Suggest something</a></div></div>
+<a id="learn" href="#phak-stalls-aoa"><span><b>Learn: stalls and angle of attack</b><small>A short lesson from the FAA’s Pilot’s Handbook (PHAK), with a 3D airplane to move and a quiz.</small></span><span class="st">Start</span></a>
 <div id="ready"></div>
 <footer id="ft"><details id="rest"><summary><span id="count"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><ul class="types" id="types"></ul><p>From the <a href="https://www.wisconsinaviation.com/flight-school-rentals/rental-fleet">school’s rental fleet page</a>, December 23, 2026.</p></details>
 <span>Range, TAS and fuel burn are approximate, at 75% power with 45 minutes of fuel in reserve.</span></footer>
@@ -81,10 +84,12 @@ summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}@media(prefer
 const $=i=>document.getElementById(i),el=(t,p,a={})=>{const e=Object.assign(document.createElement(t),a);p.append(e);return e},NAME='Fleet systems';
 // the GPS trainer opens like an aircraft: its two units take the place of tail numbers
 const GPS={name:'GPS trainer',site:'gps/index.html',first:'use'},UNITS=[['530',['N4142Q','N6878C']],['430',['N2885G','N300KR','N82821','N168SR','N78RC']]].map(([key,fit])=>({n:`GNS ${key}W`,id:'gns'+key,key,fit,color:'#3d4a59',type:GPS}));
-const PLANES=FLEET.flatMap(t=>t.tails.map(([n,year,base,key,color])=>({n,id:n.toLowerCase(),year,base,key,color,type:t}))).concat(UNITS),READY=PLANES.filter(p=>p.key),find=id=>PLANES.find(p=>p.id===id);
+// lessons on topics from the FAA's handbook, the PHAK. They open the same way, but aren't in the Change plane list
+const LEARN={n:'PHAK topics',id:'phak',key:'phak',type:{name:'PHAK topics',site:'learn/index.html',first:'stalls'}};
+const PLANES=FLEET.flatMap(t=>t.tails.map(([n,year,base,key,color])=>({n,id:n.toLowerCase(),year,base,key,color,type:t}))).concat(UNITS),READY=PLANES.filter(p=>p.key),find=id=>id===LEARN.id?LEARN:PLANES.find(p=>p.id===id),titled=p=>p.n+(p.type===GPS?' trainer':p===LEARN?'':' systems');
 // numbers come from limits.js, so each is only ever changed there
 // one card for each type. The menu picks the tail number, and the picture, color and numbers follow it
-const saved=k=>{try{return localStorage.getItem('fleet-'+k)}catch(e){}},CARD=new Map;
+const saved=k=>{try{return localStorage.getItem('fleet-'+k)}catch(e){}},CARD=new Map([[LEARN.type,()=>{}]]);
 for(const type of FLEET){const P=READY.filter(p=>p.type===type);if(!P.length)continue;
  const c=el('article',$('ready')),pic=el('a',c,{className:'pic',tabIndex:-1}),img=el('img',pic,{alt:'',width:1280,height:542}),nm=el('div',c,{className:'nm'}),h=el('h2',nm),tn=el('span',nm,{className:'tn'});let sel=null;pic.setAttribute('aria-hidden','true');
  if(P.length>1){sel=el('select',tn);sel.setAttribute('aria-label',type.name+' tail number');for(const p of P)el('option',sel,{value:p.id,textContent:p.n});tn.insertAdjacentHTML('beforeend','<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>')}else el('span',tn,{className:'one',textContent:P[0].n});
@@ -99,10 +104,10 @@ let now=null,frame=null,part='';                     // the open aircraft, its p
 const theme=()=>document.documentElement.dataset.theme||'',tell=m=>frame?.contentWindow?.postMessage(m,'*');
 new MutationObserver(()=>tell({theme:theme()})).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const home=(cmp=false)=>{const c=$('cmp');if(cmp&&!c.querySelector('table'))compareLimits(c);const back=!c.hidden&&!cmp;$('view').hidden=true;$('home').hidden=cmp;c.hidden=!cmp;document.title=cmp?'V speeds and limits':NAME;if(cmp||back){scrollTo(0,0);$(cmp?'cmph':'homeh').focus({preventScroll:true})}if(now){tell({sleep:true});now=null;part='';if(!cmp)$('homeh').focus({preventScroll:true})}};
-const open=(p,to)=>{const same=frame&&frame.dataset.site===p.type.site;$('home').hidden=$('cmp').hidden=true;$('view').hidden=false;document.title=p.n+(p.type===GPS?' trainer':' systems');
- if(!same){frame?.remove();frame=document.createElement('iframe');frame.title=p.type.name+(p.type===GPS?'':' systems');frame.allow='fullscreen';frame.dataset.site=p.type.site;frame.name='tail-'+p.key;part=to||p.type.first||'plane';frame.src=p.type.site+'#'+part;$('view').append(frame);frame.onload=()=>frame.focus()}
+const open=(p,to)=>{const same=frame&&frame.dataset.site===p.type.site;$('home').hidden=$('cmp').hidden=true;$('view').hidden=false;document.title=titled(p);
+ if(!same){frame?.remove();frame=document.createElement('iframe');frame.title=p.type.name+(p.type===GPS||p===LEARN?'':' systems');frame.allow='fullscreen';frame.dataset.site=p.type.site;frame.name='tail-'+p.key;part=to||p.type.first||'plane';frame.src=p.type.site+'#'+part;$('view').append(frame);frame.onload=()=>frame.focus()}
  else{tell({sleep:false,tail:p.key,...(to&&to!==part?{hash:to}:now?{}:{hash:to||p.type.first||'plane'})});part=to||part;frame.focus()}now=p;CARD.get(p.type)(p,true)};
-const route=()=>{const h=location.hash.slice(1),[,id,to]=h.match(/^((?:n|gns)[a-z0-9]+)(?:-(.+))?$/)||[],p=id&&find(id);document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+const route=()=>{const h=location.hash.slice(1),[,id,to]=h.match(/^((?:n|gns)[a-z0-9]+|phak)(?:-(.+))?$/)||[],p=id&&find(id);document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
  if(p?.key){if(now!==p||(to||p.type.first||'plane')!==part)open(p,to)}
  else if(h==='speeds')home(true);
  else{home();if(p){const e=$('types').querySelector(`[data-id=${id}]`);e.classList.add('hit');$('rest').open=true;e.scrollIntoView({block:'center'})}
@@ -112,9 +117,9 @@ addEventListener('hashchange',route);
 // what the open aircraft's own page says: it moved, it switched aircraft, or its Home or Change plane button was pressed
 addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||!e.data||typeof e.data!=='object')return;const m=e.data;
  if(m.ready)tell({theme:theme(),sleep:!now});
- if(m.home)return go('');if(m.planes)return choose();
+ if(m.home)return go('');if(m.planes)return choose();if(typeof m.open==='string'&&/^[a-z0-9]+-[\w-]+$/.test(m.open))return go(m.open);   // a lesson's link to an aircraft
  if(!now)return;const p=PLANES.find(q=>q.type===now.type&&q.key===m.tail)||now;
- if(typeof m.hash==='string'&&/^[\w-]*$/.test(m.hash)){if(now!==p)CARD.get(p.type)(p,true);now=p;part=m.hash||p.type.first||'plane';document.title=p.n+(p.type===GPS?' trainer':' systems');const h='#'+p.id+'-'+part;if(location.hash!==h)location.replace(h)}});
+ if(typeof m.hash==='string'&&/^[\w-]*$/.test(m.hash)){if(now!==p)CARD.get(p.type)(p,true);now=p;part=m.hash||p.type.first||'plane';document.title=titled(p);const h='#'+p.id+'-'+part;if(location.hash!==h)location.replace(h)}});
 const go=h=>{if(h)location.hash=h;else{location.hash='fleet'}};
 const D=$('pick'),choose=()=>{const c=$('choices');c.textContent='';for(const p of READY){const b=el('button',c);el('img',b,{src:`img/${p.id}.webp`,alt:''}).style.background=p.color;const s=el('span',b);el('b',s,{textContent:p.n});el('small',s,{textContent:p.year?`${p.type.name}, ${p.year}`:p.type.name});if(p===now){b.setAttribute('aria-current','true');el('em',b,{textContent:'Open now'})}b.onclick=()=>{D.close();if(p!==now)go(p.id+(p.type===now?.type?'-'+part:''))}}D.showModal();c.querySelector('[aria-current]')?.focus()};
 $('close').onclick=()=>D.close();$('gohome').onclick=()=>{D.close();go('')};D.onclick=e=>{if(e.target===D)D.close()};D.onclose=()=>{if(now)frame?.focus()};

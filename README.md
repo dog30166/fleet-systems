@@ -17,6 +17,7 @@ Website: https://dog30166.github.io/fleet-systems/
 | Cirrus SR20, N168SR, N78RC and N924JT (G6) | `sr20/` |
 | Cirrus SR22, N708ES | `sr22/` |
 | GPS trainer, GNS 430W and GNS 530W | `gps/` |
+| Lessons on topics from the FAA's Pilot's Handbook (PHAK): stalls and angle of attack | `learn/` |
 
 `limits.js` holds the V speeds, weights, balance limits and engine limits for every type, with handbook pages. Each aircraft's "V speeds and limits" tab and the side-by-side table on the home page are both drawn from it, so a number only has to be changed once, in `dev/limits/data.js`.
 
