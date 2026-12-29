@@ -1,5 +1,5 @@
-// Both instrument panels, laid out from the photos on the school's website. Units are feet.
-// N2159Q's is black with a tan strip along the bottom. N80968's is black all over.
+// The instrument panels, laid out from the photos on the school's website. Units are feet.
+// N2159Q's is black with a tan strip along the bottom. N80968's and N8323A's are black all over.
 {const {T,D,TAU}=A;
 // a flat face drawn on a canvas
 A.face=(id,w,h,pw,ph,draw,p,par)=>{const q=document.createElement('canvas');q.width=w;q.height=h;const t=new T.CanvasTexture(q);t.encoding=T.sRGBEncoding;t.anisotropy=8;const y=q.getContext('2d'),go=()=>{y.setTransform(1,0,0,1,0,0);y.fillStyle='#15181c';y.fillRect(0,0,w,h);y.textAlign='center';y.textBaseline='middle';draw(y,w,h);t.needsUpdate=true};go();document.fonts?.load('600 40px '+A.FONT).then(go).catch(()=>{});const m=A.put(new T.PlaneGeometry(pw,ph),A.M(id,0xffffff,.05,.6,{map:t}),p,par);m.userData.redraw=go;return m};
@@ -9,7 +9,7 @@ const chr=id=>M(id,0xc8d0d8,.9,.3),w0=id=>M(id,0xffffff,.1,.5),P='pl.panel',asA=
 const F=(q,k)=>q.font=`600 ${k}px `+A.FONT,arc=(q,a,b,r,w,c)=>{q.lineWidth=w;q.strokeStyle=c;q.beginPath();q.arc(0,0,r,(a-90)*D,(b-90)*D);q.stroke()};
 const needle=(g,r,w,m,z=.02,tail=.18)=>{const k=G(g,[0,0,z]);box(w,r*(1+tail),.006,m,[0,r*(1-tail)/2,0],k);cyl(w*1.1,w*1.1,.008,m,null,k,'z',16);return k};
 const skyC=document.createElement('canvas');skyC.width=skyC.height=256;const sky=A.panelSky=new T.CanvasTexture(skyC);sky.encoding=T.sRGBEncoding;{const q=skyC.getContext('2d');q.fillStyle='#3b8fdd';q.fillRect(0,0,256,128);q.fillStyle='#7a4a22';q.fillRect(0,128,256,128);q.fillStyle='#fff';q.fillRect(0,126,256,4);for(const d of [-2,-1,1,2])q.fillRect(108,128+d*17,40,2)}
-// the outline of the panel and the padded top are the same on both
+// the outline of the panel and the padded top are the same on all
 const outline=()=>{const s=new T.Shape();s.moveTo(-1.6,.0);s.lineTo(1.6,.0);s.lineTo(1.64,.72);s.quadraticCurveTo(1.6,1.14,1.12,1.27);s.quadraticCurveTo(0,1.33,-1.12,1.27);s.quadraticCurveTo(-1.6,1.14,-1.64,.72);s.closePath();return s};
 {const bl=M(P,0x14171b,.2,.65),top=new T.Shape();top.moveTo(-1.67,.74);top.quadraticCurveTo(-1.62,1.2,-1.13,1.33);top.quadraticCurveTo(0,1.39,1.13,1.33);top.quadraticCurveTo(1.62,1.2,1.67,.74);top.lineTo(1.62,.74);top.quadraticCurveTo(1.57,1.14,1.1,1.26);top.quadraticCurveTo(0,1.32,-1.1,1.26);top.quadraticCurveTo(-1.57,1.14,-1.62,.74);put(new T.ExtrudeGeometry(top,{depth:.4,bevelEnabled:false,curveSegments:20}),bl,[0,0,PZ-.28],I)}
 // the pieces both panels use, drawn in either one's colors
@@ -17,10 +17,11 @@ const kit=(k,BG,bg,FG)=>{const Q=G(I);A.only[k].push(Q);put(new T.ExtrudeGeometr
  const gauge=(x,y,r,draw,id=P)=>{const g=G(Q,[x,y,FZ]);face(id,320,320,r*2,r*2,(q,w)=>{q.fillStyle=BG;q.fillRect(0,0,w,w);q.translate(w/2,w/2);q.scale(w/1024,w/1024);q.fillStyle='#0b0d10';q.beginPath();q.arc(0,0,505,0,TAU);q.fill();q.fillStyle=q.strokeStyle='#fff';draw(q)},[0,0,0],g);ring(r*.98,r*.07,M(id,0x3a4149,.4,.45),g);return g};
  const plate=(x,y,w,h,L,id,f=30,b=BG,c=FG)=>face(id,Math.round(w*900),Math.round(h*900),w,h,(q,W,H)=>{q.fillStyle=b;q.fillRect(0,0,W,H);q.fillStyle=c;F(q,f);L.forEach((t,i)=>q.fillText(t,W/2,H*(i+.5)/L.length+1))},[x,y,FZ-.004],Q);
  const cap=(x,y,r=R1)=>cyl(r,r,.012,M(P,0x1b1e22,.1,.7),[x,y,FZ-.004],Q,'z',40);
- const six=(X,Y)=>{
+ const six=(X,Y,dx=0)=>{const X0=X;
   {const g=gauge(X[0],Y[0],R1,q=>{arc(q,asA(44),asA(103),420,26,'#fff');arc(q,asA(50),asA(126),455,30,'#2fa84f');arc(q,asA(126),asA(160),455,30,'#f0c020');for(let v=40;v<=200;v+=10)A.tick(q,asA(v),v%20?450:420,500,v%20?8:14);q.fillStyle='#ff3b2a';A.tick(q,asA(160),400,505,24);q.fillStyle='#fff';F(q,100);for(let v=40;v<=200;v+=40)A.polar(q,v,asA(v),320);F(q,72);q.fillText('KNOTS',0,150)});n.asi.push(needle(g,R1*.82,.011,w0(P)))}
   {const g=G(Q,[X[1],Y[0],FZ]),a=G(g);n.ai.push(a);put(new T.CircleGeometry(R1,40),M(P,0xffffff,0,.7,{map:sky}),null,a);ring(R1*.98,R1*.07,M(P,0x22262b,.4,.45),g);const o=M(P,0xffa14a,.1,.5);for(const e of [-1,1])box(R1*.48,.01,.006,o,[e*R1*.42,0,.02],g);box(.01,.01,.006,o,[0,0,.02],g)}
   {const g=gauge(X[2],Y[0],R1,q=>{for(let i=0;i<50;i++)A.tick(q,i*7.2,i%5?460:420,500,i%5?8:16);F(q,130);for(let i=0;i<10;i++)A.polar(q,i,i*36,330)});n.alt.push(needle(g,R1*.84,.01,w0(P),.024));n.alt2.push(needle(g,R1*.55,.017,w0(P),.018))}
+  X=X0.map(x=>x+dx);
   {const g=gauge(X[0],Y[1],R1,q=>{for(const a of [0,20])for(const s of [-1,1]){q.save();q.rotate(s*a*D);q.fillRect(s>0?380:-500,-14,120,28);q.restore()}F(q,84);q.fillText('L',-400,250);q.fillText('R',400,250);q.fillText('2 MIN',0,-280);q.strokeStyle='#dfe5ea';q.lineWidth=70;q.beginPath();q.arc(0,-420,740,68*D,112*D);q.stroke();q.fillStyle='#111';q.beginPath();q.arc(0,322,44,0,TAU);q.fill()});const c=G(g,[0,.012,.02]),w=w0(P);n.tc.push(c);box(.19,.011,.006,w,null,c);cyl(.016,.016,.008,w,null,c,'z',16);box(.01,.04,.006,w,[0,.024,0],c)}
   {const g=gauge(X[1],Y[1],R1,()=>{}),r=R1*.93,h=G(g,[0,0,.006]);n.hi.push(h);face(P,384,384,r*2,r*2,(q,w)=>{q.translate(w/2,w/2);q.scale(w/1024,w/1024);q.fillStyle='#0b0d10';q.fillRect(-512,-512,1024,1024);q.fillStyle='#fff';for(let d=0;d<360;d+=10)A.tick(q,d,d%30?430:395,490,d%30?9:15);F(q,118);for(let d=0;d<360;d+=30){q.save();q.rotate(d*D);q.fillText({0:'N',90:'E',180:'S',270:'W'}[d]||d/10,0,-330);q.restore()}},null,h).geometry=new T.CircleGeometry(r,48);const oo=M(P,0xffa14a,.1,.5);box(.012,.09,.006,oo,[0,0,.024],g);box(.075,.01,.006,oo,[0,.012,.024],g);box(.034,.008,.006,oo,[0,-.036,.024],g);for(const e of [-1,1])cyl(.02,.02,.03,M(P,0x14171b,.2,.4),[e*R1*.86,-R1*.98,.02],g,'z',20)}
   {const g=gauge(X[2],Y[1],R1,q=>{q.save();q.rotate(-90*D);for(const s of [-1,1])for(let f=0;f<=20;f+=5)A.tick(q,s*f*8.5,400,500,16);q.restore();F(q,120);for(const s of [-1,1])for(const f of [5,10,15])A.polar(q,f,-90+s*f*8.5,310);q.fillText('0',-300,0);F(q,74);q.fillText('100 FPM',60,0)});n.vsi.push(needle(g,R1*.8,.011,w0(P)))}};
@@ -39,6 +40,10 @@ const kit=(k,BG,bg,FG)=>{const Q=G(I);A.only[k].push(Q);put(new T.ExtrudeGeometr
   collN:(x,y,n,a,b)=>unit('pl.nav'+(n>1?n:''),x,y,.19,(y,w,h)=>{for(const [e,t,f] of [[0,'COMM',a],[1,'NAV',b]]){const X=w*(.25+e*.5);y.strokeStyle='#cfd8e0';y.lineWidth=4;y.strokeRect(X-w*.24,4,w*.48,h-8);y.fillStyle='#dfe5ea';F(y,22);y.textAlign='left';y.fillText(t+' '+n,X-w*.22,h*.13);y.textAlign='center';lcd(y,X,h*.36,w*.44,h*.26,lit()?f:'','#ff8a3a');kn(y,X+w*.07,h*.76,30);kn(y,X-w*.14,h*.8,15)}}),
   gone:(x,y,h)=>unit('pl.gone',x,y,h,(y,w,h)=>{y.fillStyle='#1b1e22';y.fillRect(0,0,w,h);y.fillStyle='#0b0d10';y.beginPath();y.ellipse(w/2,h/2,w*.42,h*.3,0,0,TAU);y.fill();y.fillStyle='#f4e9ee';y.fillRect(w*.16,h*.36,w*.68,h*.3);y.fillStyle='#c22a4f';F(y,34);y.fillText('#2 COMM/NAV REMOVED',w/2,h*.52)}),
   dme:(x,y)=>unit('pl.dme',x,y,.12,(y,w,h)=>{lcd(y,w*.35,h*.42,w*.5,h*.5,lit()?'24.6  112':'');['DATA','TMG','STO'].forEach((t,i)=>bt(y,w*(.16+i*.16),h*.84,58,26,t,16));kn(y,w*.88,h*.5,20)},.42)};
+  // King KMA 24: two rows of buttons, speaker above and headset below
+ R.kma=(x,y)=>unit('pl.audio',x,y,.105,(y,w,h)=>{y.strokeStyle='#cfd8e0';y.lineWidth=3;y.strokeRect(3,3,w-6,h-6);[['#e8ecef','A'],['#2c62c8','O'],['#e3791c','M']].forEach(([c,t],i)=>{y.fillStyle=c;y.fillRect(16,14+i*36,30,30);y.fillStyle='#111';F(y,22);y.fillText(t,31,30+i*36)});['TEL','COM1','COM2','NAV1','NAV2','DME','MKR','ADF','AUTO'].forEach((t,i)=>{const X=112+i*52;y.fillStyle='#8d98a3';y.fillRect(X-9,16,18,32);y.fillRect(X-9,h-48,18,32);y.fillStyle='#dfe5ea';F(y,17);y.fillText(t,X,h/2)});kn(y,w-70,h*.55,28);y.fillStyle='#dfe5ea';F(y,16);y.fillText('COM1 COM2',w-74,16)});
+ // King KT 76A: one switch and four code knobs
+ R.kt76=(x,y)=>unit('pl.xpdr',x,y,.105,(y,w,h)=>{y.strokeStyle='#cfd8e0';y.lineWidth=3;y.strokeRect(3,3,w-6,h-6);y.fillStyle='#8a2a1c';y.fillRect(w*.21,h*.2,48,28);y.fillStyle='#24384a';y.fillRect(w*.33,h*.12,w*.6,40);'1200'.split('').forEach((t,i)=>{const X=w*(.4+i*.152);y.fillStyle='#fff';F(y,36);y.fillText(t,X,h*.12+22);kn(y,X,h*.66,20)});kn(y,w*.1,h*.62,20);y.fillStyle='#dfe5ea';F(y,16);y.fillText('OFF SBY ON ALT',w*.105,h*.24);y.fillText('IDENT',w*.25,h*.56)});
  // engine levers in a quadrant, throttle on the left
  const quad=x=>{const g=G(Q,[x,0,PZ]),c=0x1b1e22,qs=new T.Shape();qs.moveTo(-.05,.34);qs.lineTo(.1,.34);qs.quadraticCurveTo(.4,.3,.46,.08);qs.lineTo(.42,-.16);qs.lineTo(-.05,-.16);qs.closePath();const b=put(new T.ExtrudeGeometry(qs,{depth:.3,bevelEnabled:false}),M('pl.quad',c,.1,.65),[.15,0,0],g);b.rotation.y=-Math.PI/2;b.scale.x=1;for(const e of [-.075,.075]){const s=box(.02,.012,.34,M('pl.quad',0x050607,.1,.8),[e,.315,.22],g);s.rotation.x=.35}
   const lv=(id,dx,f)=>{const q=G(g,[dx,-.02,.14]);box(.02,.42,.018,chr(id),[0,.23,0],q);f(q);return q};n.thr.push(lv('pl.thr',-.075,q=>{const m=M('pl.thr',0x14171b,.1,.45);cyl(.032,.032,.2,m,[-.03,.45,0],q,'x',18)}));n.mix.push(lv('pl.mix',.075,q=>{const m=M('pl.mix',0xd6322a,.1,.45);cyl(.05,.05,.07,m,[0,.45,0],q,'x',8);for(let i=0;i<8;i++)ball(.016,m,[0,.45+.05*Math.cos(i*TAU/8),.05*Math.sin(i*TAU/8)],q)}));
@@ -55,10 +60,10 @@ const kit=(k,BG,bg,FG)=>{const Q=G(I);A.only[k].push(Q);put(new T.ExtrudeGeometr
  return{Q,gauge,plate,cap,six,cdi,tach,clock,suct,R,quad,heat,brk,rk,yokes,BG,FG}};
 A.yokes=[];
 const TAN='#c3a15c',TANH=0xc3a15c;
-/* what both share: six instruments, the row of small gauges, switches, levers, heat, breakers and control wheels */
-const base=(k,o)=>{const K=kit(k,'#1f2327',0x1f2327,'#e6ebf0'),{Q,gauge,plate}=K,X=[-1.1,-.785,-.47,-.155],Y=[1.03,.755];K.X=X;K.Y=Y;K.six(X,Y);
+/* what they share: six instruments, the row of small gauges, switches, levers, heat, breakers and control wheels */
+const base=(k,o)=>{const K=kit(k,'#1f2327',0x1f2327,'#e6ebf0'),{Q,gauge,plate}=K,X=[-1.1,-.785,-.47,-.155],Y=[1.03,.755];K.X=X;K.Y=Y;K.six(X,Y,o.dx);
  if(o.tan){box(3.18,.375,.012,M(P,TANH,.05,.75),[0,.2,FZ-.012],Q)}
- A['ann'+k]=face('pl.warn',480,80,.3,.05,(y,w,h)=>{const s=A.annState||{};y.fillStyle='#07090b';y.fillRect(0,0,w,h);[['ALT','al'],['OIL','ol'],['VAC','va']].forEach(([t,q],i)=>{y.fillStyle=s[q]?'#ffb01a':'#252b31';y.fillRect(14+i*122,10,112,60);y.fillStyle=s[q]?'#1a0d00':'#6d7782';F(y,34);y.fillText(t,70+i*122,42)});y.fillStyle='#59636d';y.beginPath();y.arc(428,40,18,0,TAU);y.fill()},[-.24,1.2,FZ],Q);
+ A['ann'+k]=face('pl.warn',480,80,.3,.05,(y,w,h)=>{const s=A.annState||{};y.fillStyle='#07090b';y.fillRect(0,0,w,h);(o.ann||[['ALT','al'],['OIL','ol'],['VAC','va']]).forEach(([t,q],i)=>{y.fillStyle=s[q]?'#ffb01a':'#252b31';y.fillRect(14+i*122,10,112,60);y.fillStyle=s[q]?'#1a0d00':'#6d7782';F(y,34);y.fillText(t,70+i*122,42)});if(!o.ann){y.fillStyle='#59636d';y.beginPath();y.arc(428,40,18,0,TAU);y.fill()}},[-.24,1.2,FZ],Q);
  for(const h of [.585,.395])box(3.2,.014,.012,M(P,0xb7bfc7,.6,.4),[0,h,FZ],Q);
  {const L=[['L',0,24,[[0,'0'],[12,'12'],[24,'24']],null,0,'ql'],['OIL °F',50,260,[[75,'75'],[180,'180'],[260,'260']],[75,245],245,'ot'],['FUEL PSI',0,10,[[0,'0'],[5,'5'],[10,'10']],[.5,8],8,'fp'],['OIL PSI',0,110,[[25,'25'],[60,'60'],[90,'90']],[60,90],100,'op'],['R',0,24,[[0,'0'],[12,'12'],[24,'24']],null,0,'qr']],x0=-.31,id='pl.clus';box(.72,.17,.02,M(id,0x0b0d10,.2,.6),[x0,.49,FZ-.006],Q);
   L.forEach(([t,a,b,m,gr,red,q0],i)=>{const x=x0+(i-2)*.141,an=v=>-48+96*A.clamp((v-a)/(b-a),0,1),g=G(Q,[x,.49,FZ+.006]);face(id,192,220,.134,.158,(q,w,h)=>{q.fillStyle='#0b0d10';q.fillRect(0,0,w,h);q.translate(w/2,150);if(gr)arc(q,an(gr[0]),an(gr[1]),104,13,'#2fa84f');q.fillStyle='#fff';for(const [v,s] of m){A.tick(q,an(v),88,112,5);F(q,24);A.polar(q,s,an(v),66)}if(red!==null){q.fillStyle='#ff3b2a';A.tick(q,an(red),84,116,8)}q.fillStyle='#fff';F(q,28);q.fillText(t,0,42)},null,g);const q=G(g,[0,-.0288,.008]);box(.006,.07,.004,w0(id),[0,.036,0],q);n.cl.push([q,an,q0])})}
@@ -69,7 +74,7 @@ const base=(k,o)=>{const K=kit(k,'#1f2327',0x1f2327,'#e6ebf0'),{Q,gauge,plate}=K
  {const id='pl.sw';box(.62,.15,.012,M(id,0x0b0d10,.2,.6),[.36,.48,FZ-.002],Q);const x=i=>.36+(i-2)*.09;K.rk(x(0)-.019,.482,0xd23a2a,'bat1','','pl.master',.034);K.rk(x(0)+.019,.482,0xd23a2a,'alt1','','pl.master',.034);[['boost',1],['land',2],['bcn',3],['pheat',4]].forEach(([q,i])=>K.rk(x(i),.482,0xdfe3e6,q,'',id,.066));plate(.36,.412,.6,.03,['MASTER     FUEL PUMP     LAND LT     ANTI COLL     PITOT HT'],id,13);for(const e of [-1,1])cyl(.035,.035,.03,M('pl.dim',0xb9b3a2,.1,.6),[.36+e*.27,.482,FZ+.006],Q,'x',20)}
  K.quad(.12);if(o.primer){cyl(.03,.03,.09,M('pl.primer',0xc8d0d8,.8,.3),[-.1,.14,FZ+.05],Q,'z',18);cyl(.042,.042,.03,M('pl.primer',0x14171b,.2,.5),[-.1,.14,FZ+.1],Q,'z',18);plate(-.1,.075,.12,.03,['PRIMER'],'pl.primer',20,o.tan?TAN:undefined,o.tan?'#1b1f24':undefined)}
  K.suct(1.44,.86,.085);{const g=gauge(1.44,.66,.07,q=>{F(q,120);q.fillText('HOURS',0,-120);q.fillStyle='#e6ebf0';q.fillRect(-280,-20,560,190);q.fillStyle='#111';F(q,160);q.fillText('0000',0,80)},'pl.right')}
- K.heat(1.3,.49);{const id='pl.fan';box(.05,.05,.02,M(id,0x15181c,.2,.6),[1.0,.49,FZ],Q);cyl(.012,.012,.07,M(id,0x3b8fdd,.2,.4),[1.0,.5,FZ+.03],Q,'z',12);plate(1.0,.548,.1,.03,['FAN'],id,20)}
+ K.heat(1.3,.49);{const id='pl.fan',x=o.fan||1;box(.05,.05,.02,M(id,0x15181c,.2,.6),[x,.49,FZ],Q);cyl(.012,.012,.07,M(id,0x3b8fdd,.2,.4),[x,.5,FZ+.03],Q,'z',12);plate(x,.548,.1,.03,['FAN'],id,20)}
  K.brk(1.18,.2,.78,9,2);A.yokes.push(...K.yokes(.49));return K};
 const co=(Q,x,y)=>face('pl.right',200,220,.16,.176,(q,w,h)=>{q.fillStyle='#f4f6f8';q.fillRect(0,0,w,h);q.fillStyle='#1f6fbf';F(q,20);q.fillText('CARBON MONOXIDE',w/2,40);q.fillText('DETECTOR',w/2,64);q.fillStyle='#e08a2a';q.beginPath();q.arc(w/2,140,34,0,TAU);q.fill()},[x,y,FZ+.012],Q);
 // a small round selector: which signal the autopilot follows
@@ -82,7 +87,7 @@ const nav12=(K,x,y)=>{const id='pl.apsel';box(.05,.05,.014,M(id,0x15181c,.2,.6),
  {const g=gauge(X[3],Y[1],R1,q=>{for(let d=0;d<360;d+=10)A.tick(q,d,d%30?450:420,500,d%30?8:14);F(q,104);for(let d=0;d<360;d+=30)A.polar(q,d/10,d,340)},'pl.blank');box(.006,R1*1.05,.004,w0('pl.blank'),[0,0,.012],g);plate(X[3],Y[1],.15,.055,['INOP'],'pl.blank',34,'#f4f6f8','#c22a4f').position.z=FZ+.022}
  // autopilot head, the backup suction knob, electric trim switch, and the speed card
  {const id='pl.ap';box(.36,.17,.03,M(id,0x0f1215,.2,.6),[-1.36,.2,FZ],Q);face(id,360,170,.34,.15,(y,w,h)=>{y.fillStyle='#0f1215';y.fillRect(0,0,w,h);['ROLL','HDG'].forEach((t,i)=>{y.fillStyle='#e6ebf0';y.fillRect(50+i*150,76,100,56);y.fillStyle='#22262b';F(y,30);y.fillText(t,100+i*150,105)});y.fillStyle='#e6ebf0';F(y,24);y.fillText('AUTOCONTROL IIIB',w/2,34)},[-1.36,.2,FZ+.017],Q)}
- {const id='pl.svsw',g=n.svk=G(Q,[-1.05,.19,FZ]);cyl(.02,.02,.14,chr(id),[0,0,.0],g,'z',16);cyl(.034,.03,.04,chr(id),[0,0,.075],g,'z',20);plate(-1.05,.27,.13,.075,['PULL','STBY VAC','ON'],id,18)}
+ {const id='pl.svsw',g=G(Q,[-1.05,.19,FZ]);(n.svk??=[]).push(g);cyl(.02,.02,.14,chr(id),[0,0,.0],g,'z',16);cyl(.034,.03,.04,chr(id),[0,0,.075],g,'z',20);plate(-1.05,.27,.13,.075,['PULL','STBY VAC','ON'],id,18)}
  {const id='pl.trimsw';box(.08,.05,.03,M(id,0xf0f1ee,.1,.4),[-.9,.3,FZ+.01],Q);plate(-.9,.35,.18,.036,['ELEC PITCH TRIM'],id,17)}
  {K.cap(-.52,.2,.115);face('pl.card',260,200,.15,.115,(q,w,h)=>{q.fillStyle='#f6f3ea';q.fillRect(0,0,w,h);q.fillStyle='#3a4149';for(let i=0;i<9;i++)q.fillRect(16,20+i*19,w-32-(i*37%60),6)},[-.52,.2,FZ+.012],Q)}
  // radios: detector card, audio panel, GPS, and the empty slot
@@ -96,7 +101,7 @@ const nav12=(K,x,y)=>{const id='pl.apsel';box(.05,.05,.014,M(id,0x15181c,.2,.6),
 {const k='N80968',K=base(k,{primer:1}),{Q,gauge,plate,X,Y}=K;K.cdi(X[3],Y[0],1);K.cdi(X[3],Y[1],0);
  plate(-.63,1.19,.2,.045,[k],P,34,'#f4f6f8','#15181c');
  // digital clock with three red buttons, and the dial that points at a station
- {const id='pl.clock';K.cap(-1.38,1.02,.095);n.lcd=face(id,220,90,.13,.053,(y,w,h)=>{y.fillStyle='#b9bf9f';y.fillRect(0,0,w,h);y.fillStyle='#15181c';F(y,70);y.fillText(A.clkTxt||'12:00',w/2,h/2+4)},[-1.38,1.045,FZ+.004],Q);for(const x of [-.05,0,.05])cyl(.012,.012,.02,M(id,0xc4452f,.2,.5),[-1.38+x,.975-(x?0:.012),FZ+.01],Q,'z',14)}
+ {const id='pl.clock';K.cap(-1.38,1.02,.095);const lcd=face(id,220,90,.13,.053,(y,w,h)=>{y.fillStyle='#b9bf9f';y.fillRect(0,0,w,h);y.fillStyle='#15181c';F(y,70);y.fillText(A.clkTxt||'12:00',w/2,h/2+4)},[-1.38,1.045,FZ+.004],Q);(n.lcd??=[]).push(lcd);for(const x of [-.05,0,.05])cyl(.012,.012,.02,M(id,0xc4452f,.2,.5),[-1.38+x,.975-(x?0:.012),FZ+.01],Q,'z',14)}
  {const id='pl.adfi',r=.115,g=gauge(-1.4,.755,r,q=>{for(let d=0;d<360;d+=10)A.tick(q,d,d%30?450:420,500,d%30?8:14);F(q,110);for(let d=0;d<360;d+=30)A.polar(q,d/10,d,335)},id);n.adf=needle(g,r*.8,.011,w0(id));cyl(.02,.02,.03,M(id,0x14171b,.2,.4),[-r*.86,-r*.98,.02],g,'z',20)}
  {const id='pl.ap';box(.36,.13,.03,M(id,0x0f1215,.2,.6),[-1.34,.27,FZ],Q);for(const x of [-.08,.05]){const b=box(.06,.07,.03,M(id,0xe6e2d8,.1,.5),[-1.34+x,.285,FZ+.02],Q);b.rotation.x=.2}plate(-1.34,.22,.34,.028,['PIPER AUTOCONTROL'],id,17).position.z=FZ+.018}
  coupler(K,-.98,.27);nav12(K,-.98,.09);
@@ -106,16 +111,38 @@ const nav12=(K,x,y)=>{const id='pl.apsel';box(.05,.05,.014,M(id,0x15181c,.2,.6),
  box(.56,.58,.01,M('pl.right',0x101317,0,.98),[1.03,.9,FZ-.002],Q);co(Q,1.03,.86);
  {const id='pl.loran',b=box(.02,.05,.04,chr(id),[.8,.49,FZ+.02],Q);plate(.8,.548,.1,.026,['LORAN'],id,17)}
  plate(.62,.06,.22,.045,['EMERGENCY BUS SWITCH','PULL AFT TO OPERATE'],'pl.ebus',14)}
-/* alternate static valve and the parking brake, under the left side of both */
+/* ================= N8323A ================= */
+{const k='N8323A',K=base(k,{primer:1,dx:.05,fan:.93,ann:[['OIL','ol'],['ALT','al'],['VAC','va']]}),{Q,gauge,plate,X,Y}=K;K.cdi(X[3],Y[0],1);K.cdi(X[3],Y[1],0);
+ plate(-.8,1.2,.2,.05,[k],P,38,'#0b0d10','#fff');plate(-.925,.893,.1,.054,['VA 111 KIAS','AT 2325 LB','X-WIND 17 KT'],P,13,'#0b0d10','#fff');
+ // press to test, just left of the warning lights
+ cyl(.016,.016,.02,M('pl.warn',0x8a2a1c,.2,.5),[-.47,1.2,FZ+.01],Q,'z',18);plate(-.47,1.232,.12,.022,['PRESS TEST'],'pl.warn',15);
+ // digital clock with three red buttons, and the exhaust temperature gauge under it
+ {const id='pl.clock';K.cap(-1.38,1.02,.095);const lcd=face(id,220,90,.13,.053,(y,w,h)=>{y.fillStyle='#b9bf9f';y.fillRect(0,0,w,h);y.fillStyle='#15181c';F(y,70);y.fillText(A.clkTxt||'12:00',w/2,h/2+4)},[-1.38,1.045,FZ+.004],Q);(n.lcd??=[]).push(lcd);for(const x of [-.05,0,.05])cyl(.012,.012,.02,M(id,0xc4452f,.2,.5),[-1.38+x,.975-(x?0:.012),FZ+.01],Q,'z',14)}
+ {const id='pl.egt',a=v=>A.clamp((v-1400)*.3,-55,55),g=gauge(-1.36,.755,.1,q=>{for(let d=-50;d<=50;d+=10)A.tick(q,d,d%50?400:370,470,d%50?12:20);q.fillStyle='#ffd83d';A.tick(q,10,360,470,16);q.fillStyle='#fff';F(q,150);q.fillText('EGT',0,110);F(q,78);q.fillText('25°F/DIV',0,230)},id);n.cl.push([needle(g,.075,.007,w0(id)),a,'egt'])}
+ // the chart for the backup suction, in the round cover beside the tachometer
+ {K.cap(-.52,.2,.115);face('pl.card',300,230,.16,.123,(q,w,h)=>{q.fillStyle='#f3c3a4';q.fillRect(0,0,w,h);q.fillStyle='#2a1a14';F(q,22);q.fillText('STANDBY VACUUM',w/2,20);F(q,18);q.fillText('ALTITUDE POWER CHART',w/2,44);q.strokeStyle='#2a1a14';q.lineWidth=2;q.strokeRect(14,60,w-28,h-72);for(let i=1;i<6;i++){q.beginPath();q.moveTo(14,60+i*26);q.lineTo(w-14,60+i*26);q.stroke()}for(const x of [80,150]){q.beginPath();q.moveTo(x,60);q.lineTo(x,h-12);q.stroke()}},[-.52,.2,FZ+.012],Q)}
+ // radios
+ K.R.kma(.36,1.165);K.R.gps(.36,.995,.21);K.R.nav(.36,.81,2,'121.50','113.60');K.R.kt76(.36,.675);
+ // the portable GPS in its dock
+ {const id='pl.g396',x=.99,y=.95;box(.6,.35,.03,M(id,0x23272c,.3,.6),[x,y,FZ],Q);const b=box(.54,.27,.05,M(id,0x3a3f46,.3,.5),[x,y-.005,FZ+.035],Q);n.radio.push(face(id,560,280,.52,.25,(q,w,h)=>{q.fillStyle='#3a3f46';q.fillRect(0,0,w,h);q.fillStyle='#07182a';q.fillRect(24,30,336,222);if(A.radioOn!==false){q.fillStyle='#1c4a2c';q.fillRect(30,36,324,210);q.strokeStyle='#e04ad0';q.lineWidth=6;q.beginPath();q.moveTo(80,230);q.lineTo(190,140);q.lineTo(300,50);q.stroke();q.fillStyle='#fff';F(q,26);q.fillText('KUNU',250,60);q.beginPath();q.moveTo(190,122);q.lineTo(178,154);q.lineTo(202,154);q.fill()}q.fillStyle='#15181c';q.beginPath();q.arc(460,150,42,0,TAU);q.fill();for(const [X,Y] of [[410,70],[460,50],[515,40],[510,80],[400,150],[410,205],[425,245],[470,250],[510,220]]){q.beginPath();q.arc(X,Y,14,0,TAU);q.fill()}},[x,y-.005,FZ+.061],Q))}
+ // under the dock: radio master, intercom, music switch
+ {const id='pl.avsw',b=box(.02,.05,.04,chr(id),[.72,.67,FZ+.02],Q);n.rk.push([b,'av1']);plate(.72,.728,.1,.045,['RADIO','MASTER'],id,15)}
+ {const id='pl.icom';box(.27,.1,.02,M(id,0x0f1215,.2,.6),[.93,.68,FZ+.004],Q);for(const e of [-1,1])cyl(.022,.022,.05,M(id,0x14171b,.2,.4),[.93+e*.09,.67,FZ+.035],Q,'z',18);cyl(.008,.008,.05,chr(id),[.93,.67,FZ+.03],Q,'z',10);plate(.93,.717,.25,.022,['PILOT      PM1000II      CO-PILOT'],id,13).position.z=FZ+.016}
+ {const id='pl.xm';cyl(.009,.009,.06,chr(id),[1.14,.67,FZ+.03],Q,'z',10);plate(1.14,.715,.08,.026,['XM'],id,16);plate(1.14,.628,.08,.026,['AUX'],id,16)}
+ // backup suction knob, between the fan and the heat levers
+ {const id='pl.svsw',g=G(Q,[1.065,.485,FZ]);(n.svk??=[]).push(g);cyl(.02,.02,.14,M(id,0x14171b,.3,.4),[0,0,0],g,'z',16);cyl(.045,.04,.03,M(id,0x14171b,.2,.4),[0,0,.075],g,'z',24);face(id,120,120,.074,.074,(q,w,h)=>{q.fillStyle='#14171b';q.fillRect(0,0,w,h);q.fillStyle='#fff';F(q,24);['PULL','STBY','VAC','ON'].forEach((t,i)=>q.fillText(t,w/2,20+i*27))},[0,0,.0915],g).geometry=new T.CircleGeometry(.037,28)}
+ {const id='pl.trimsw';cyl(.011,.011,.06,chr(id),[.765,.285,FZ+.03],Q,'z',12);plate(.765,.335,.09,.04,['PITCH','TRIM'],id,14)}
+ plate(.62,.06,.22,.045,['EMERGENCY BUS SWITCH','PULL AFT TO OPERATE'],'pl.ebus',14)}
+/* alternate static valve and the parking brake, under the left side of all */
 {const g=G(I,[-1.28,-.03,PZ+.02]);A.altStLv=g;box(.03,.09,.05,M('pl.altst',0xffd83d,.1,.5),[0,-.04,.03],g);cyl(.03,.03,.05,chr('pl.altst'),[0,0,0],g,'z');const b=G(I,[-.26,-.06,PZ+.05]);cyl(.02,.02,.3,chr('pl.brake'),[0,-.1,0],b);const h=cyl(.032,.032,.2,M('pl.brake',0x14171b,.1,.7),[0,-.25,.02],b);h.rotation.x=-.15}};
 A.posePanel=(S,s)=>{const n=A.nd,cl=A.clamp,set=(g,a)=>g.rotation.z=-a*D,p=s.bus.p1,run=s.run>.3,to=A.to,each=(L,f)=>L.forEach(f);
  each(n.asi,g=>set(g,A.asiAngle(s.asi)));each(n.alt,g=>set(g,s.altInd*.36));each(n.alt2,g=>set(g,s.altInd*.036));each(n.vsi,g=>set(g,-90+cl(s.vsi/2000,-1,1)*170));each(n.tc,g=>g.rotation.z=-s.tc*D);each(n.ai,g=>g.rotation.z=s.aiRoll);A.panelSky.offset.y=cl(-s.aiPit/D*3.4/256,-.3,.3);each(n.hi,g=>g.rotation.z=s.az);each(n.rpm,g=>set(g,n.aR(s.rpm)));each(n.suc,g=>set(g,-120+s.suc*40));
- {const t=s.clock/60;each(n.clk,([m,h])=>{m.rotation.z=-t*TAU/60-1.2;h.rotation.z=-t*TAU/720-.8});const x='2:'+String(30+Math.floor(t)%30);if(x!==A.clkTxt){A.clkTxt=x;n.lcd.userData.redraw()}}
+ {const t=s.clock/60;each(n.clk,([m,h])=>{m.rotation.z=-t*TAU/60-1.2;h.rotation.z=-t*TAU/720-.8});const x='2:'+String(30+Math.floor(t)%30);if(x!==A.clkTxt){A.clkTxt=x;each(n.lcd,f=>f.userData.redraw())}}
  each(n.cdi,(c,i)=>{const on=s.bus.a1;c.f.visible=!on;c.v.position.x=on?(i===2?.03:-.012):0;if(c.h)c.h.position.y=on?.02:0});if(s.bus.a1)n.adf.rotation.z=to(n.adf.rotation.z,(s.H-65)*D,.1);
- for(const [g,an,k] of n.cl)g.rotation.z=-an(k==='ql'?(p?S.L-1:-9):k==='qr'?(p?S.R-1:-9):k==='fp'?(p?s.press*(s.boost?6.2:5):0):k==='ot'?(p?(run?185:90):0):k==='op'?(p?s.oilP:0):s.amps)*D;
+ for(const [g,an,k] of n.cl)g.rotation.z=-an(k==='ql'?(p?S.L-1:-9):k==='qr'?(p?S.R-1:-9):k==='fp'?(p?s.press*(s.boost?6.2:5):0):k==='ot'?(p?(run?185:90):0):k==='op'?(p?s.oilP:0):k==='egt'?(s.run>.2?s.egt:1100):s.amps)*D;
  const lv=(g,v)=>{g.rotation.x=to(g.rotation.x,.75-v*1.05,.2)};each(n.thr,g=>lv(g,S.thr/100));each(n.mix,g=>lv(g,S.mix/100));each(n.cbh,g=>g.position.y=to(g.position.y,S.cbh?.11:.29,.2));for(const [L,k] of [[n.cht,'cheat'],[n.cdf,'cdef']])each(L,([g,x0])=>g.position.x=to(g.position.x,x0+(S[k]?.24:0),.2));
  A.altStLv.rotation.z=to(A.altStLv.rotation.z,S.altStatic?-1.1:0,.2);each(n.keys,g=>g.rotation.z=-(S.start&&S.bat1?84:S.mag==='O'?-70:S.mag==='R'?-34:S.mag==='L'?0:40)*D);
- for(const [b,k] of n.rk)b.rotation.x=S[k]?-.2:.2;n.svk.position.z=to(n.svk.position.z,-1.685+(S.svac?.09:0),.2);
+ for(const [b,k] of n.rk)b.rotation.x=S[k]?-.2:.2;each(n.svk,g=>g.position.z=to(g.position.z,-1.685+(S.svac?.09:0),.2));
  A.yokes.forEach(({g,h})=>{g.position.z=-1.7+S.pit*.018;h.rotation.z=-S.turn*7*D});
  const on=!!s.bus.a1;if(on!==(A.radioOn!==false)){A.radioOn=on;n.radio.forEach(f=>f.userData.redraw())}{const v=p&&!on;A.adsM.color.setHex(v?0xff7a2a:0x5a2010);A.adsM.emissive.setHex(v?0xff5a10:0);A.adsM.emissiveIntensity=1.1}
  const a={al:p&&!s.g1,ol:p&&s.oilP<25,va:p&&s.suc<3.5},k=JSON.stringify(a);if(k!==A.annKey){A.annKey=k;A.annState=a;for(const j of A.KEYS4)A['ann'+j].userData.redraw()}};

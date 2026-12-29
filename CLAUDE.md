@@ -1,6 +1,6 @@
 # Fleet systems: read this first
 
-3D guides to how a flight school's training aircraft work, for students. Twenty-four aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+3D guides to how a flight school's training aircraft work, for students. Twenty-five aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
 
 ## Where it is published
 1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
@@ -46,12 +46,12 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all twenty-four aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/check.py` opens all twenty-five aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 - In the engine, the connecting rods swing between the crankshaft's two cheeks. Nothing may cross that gap, and the cheeks stay inside 0.145 of each cylinder's center so the camshaft bumps pass beside them. The same lines are in every `engine.js`.
 
 ## Adding an aircraft
-1. **Same type as a finished one** (for example N8323A, a Warrior): add its entry to that guide's `yours.js`, its paint in `plane.js`, its panel differences in `panel.js`, and its row in `dev/limits/data.js`. Follow how the existing tail numbers do it: the switch key is used in `app.js` too.
+1. **Same type as a finished one** (for example N65561, a Cessna 152): add its entry to that guide's `yours.js`, its paint in `plane.js`, its panel differences in `panel.js`, and its row in `dev/limits/data.js`. Follow how the existing tail numbers do it: the switch key is used in `app.js` too.
 2. **New type:** copy the closest guide's folder and change it part by part. Get the type's handbook first, and note facts and pages in `dev/notes/`.
 3. Add a picture to `img/` and a key and color to its row in `fleet.js`. Update the table and count in `README.md`, and the list in `index.html`'s search text.
 4. Run the check, look at pictures, publish.
@@ -65,6 +65,7 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N2853Z:** what the red light, the lower round dial and the white knob on the left are; switch order; muffler layout. Cruise and climb numbers are read off handbook charts.
 - **N708ES:** order of the warning lights and switches (only OIL was readable); whether the round backup screen has its own battery; which bus feeds each new screen; where the ice fluid tank, pump and lines sit.
 - **N80968:** a placard calls for a different handbook at 2,440 lb, but the school's weight sheet uses 2,325.
+- **N8323A:** whether a weight sheet newer than February 24, 2009 exists; which unit sends ADS-B Out; how the gold and red bands run over the top of the wings; the breakers the right control wheel hides; the top of the XM / AUX switch's label; paint on the right side and underneath. Its words and numbers are in `warrior/js/third.js`.
 - **N2159Q:** the standby vacuum type is worked out from its label.
 - **N300KR:** what the label under the gear lever that ends in REMOVED says (it may be the backup gear extender); whether a weight sheet newer than May 3, 2019 exists; whether the DME and radar altimeter on the school's list are still fitted and where; which air conditioning parts are still aboard; where the battery, gear pump and tail light sit; whether it has an alternate static valve or outside power plug; which Hartzell propeller; seat color; the parts of the panel the control wheels hide in the photo (third switch, cabin heat levers).
 - **N82821:** whether the backup gear extender is active or disabled. Its serial number comes under handbook VB-1130, but the pages used are from VB-930 (1979 Arrows), because no copy of VB-1130 has been found. The owner agreed on December 24, 2026 to use VB-930 for now. Recheck the guide when one is, including the tachometer colors.

@@ -190,7 +190,7 @@ c152:{cr:[3.4,103,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75
  o:[['Known ice','Not allowed','2-7'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-7'],['Usable fuel','24.5 of 26 gal, or 37.5 of 39 with long-range tanks','2-7'],['Least fuel shown for takeoff','2 gal, 1 in each tank','2-7'],['Fuel','100LL or 100','2-7']],
  c:{bag:'120 lb',cg:'32.65 to 36.5 in',rpm:'2,550',oilt:'245°F',oilp:'25 to 100 psi',g:'4.4 g',fuel:'24.5 gal',ice:'Not allowed'}},
 
-warrior:{cr:[4.8,110,50,8.5], // hours, true airspeed, gallons, gallons an hour: 75% economy at 6,000 ft: about 117 knots, VB-1180 page 5-22, less 7 because neither one has wheel fairings. Endurance chart 5-25: 4.85 hours at 5,000 ft with a 45-minute reserve
+warrior:{cr:[4.8,110,50,8.5], // hours, true airspeed, gallons, gallons an hour: 75% economy at 6,000 ft: about 117 knots, VB-1180 page 5-22, less 7 because N2159Q and N80968 have no wheel fairings. N8323A does, see warrior2f below. Endurance chart 5-25: 4.85 hours at 5,000 ft with a 45-minute reserve
  name:'Piper Warrior II',book:'Warrior II handbook, report VB-880',scale:[30,180],look:'low',
  white:[44,103],green:[50,126],yellow:[126,160],red:[160],blue:[],
  flaps:[[103,'Any flap setting is fine.']],va:111,start:79,
@@ -569,6 +569,8 @@ sr22:{cr:[3.8,180,84,17.8], // hours, true airspeed, gallons, gallons an hour: 7
  o:[['Highest altitude','17,500 ft','2-16'],['Highest takeoff altitude','10,000 ft','2-16'],['Known ice','Not allowed, even with the fluid system','2-15'],['Most the tanks may differ','10 gal','2-16'],['Usable fuel','81 of 84 gal, 40.5 a side','1-7, 7-54'],['Boost pump','On for takeoff, climb, landing and changing tanks','2-16'],['Flaps for takeoff','Up or 50%','2-21'],['Flaps for landing','Up, 50% or 100%','2-21'],['Kinds of flying','Day and night, visual and instrument','2-11']],
  c:{bag:'130 lb',cg:'142.3 to 148.1 in',rpm:'2,700',mp:'29.5 in Hg',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'81 gal',alt:'17,500 ft',ice:'Not allowed'}}
 };
+// N8323A has wheel fairings, so it cruises at the full 117 knots. Its limits are the same. The home page graph keeps the other two Warriors' speed.
+{const T=JSON.parse(JSON.stringify(LIMITS.warrior));T.like='warrior';T.graph=false;T.cr[1]=117;T.w.rows=T.w.rows.filter(r=>!/N80968/.test(r[0]));T.w.rows.push(['N8323A’s panel placard','Maneuvering 111 knots at 2,325 lb. Crosswind shown in testing 17 knots','placard']);LIMITS.warrior2f=T}
 // N2380M's and N229DM's handbook, an earlier one than N2885G's and N8262S's. The speeds and balance limits are the same, on different pages.
 {const T=JSON.parse(JSON.stringify(LIMITS.archer2)),all=L=>L.flatMap(g=>g[1]),pg=o=>{for(const r of all(T.v))if(o[r[0]])r[5]=o[r[0]];};
  T.like='archer2';T.book='Archer II handbook, report VB-790, for serials 28-7790001 and up';
@@ -600,6 +602,7 @@ const LIMIT_AC={
  N95787:{reg:'N95787',t:'c152',own:[['N95787, empty','1,187 lb'],['N95787, useful load','488 lb']],when:'May 2018',note:'These numbers come from a 1978 Cessna 152 handbook. N95787 is a 1985 model, so its own handbook may give different ones. Check it.'},
  N2159Q:{reg:'N2159Q',t:'warrior',own:[['N2159Q, empty','1,503 lb'],['N2159Q, useful load','822 lb']],when:'August 2018'},
  N80968:{reg:'N80968',t:'warrior',own:[['N80968, empty','1,445 lb'],['N80968, useful load','880 lb']],when:'June 2019'},
+ N8323A:{reg:'N8323A',t:'warrior2f',own:[['N8323A, empty','1,512 lb'],['N8323A, useful load','813 lb']],when:'February 2009',ownNote:'This sheet is old, and I haven’t confirmed whether there’s a newer one. Check the one in the aircraft.'},
  N82821:{reg:'N82821',t:'arrow',own:[['N82821, empty','1,826 lb'],['N82821, useful load','924 lb']],when:'June 2020',note:'The page numbers come from the 1979 Arrow handbook, VB-930. N82821 comes under a later one, VB-1130, so check them against it. The FAA data sheet shows the same airspeed, maximum weight and balance limits for both. The engine speed limits here are from that sheet.'},
  N300KR:{reg:'N300KR',t:'arrow2',own:[['N300KR, empty','1,806 lb'],['N300KR, useful load','844 lb'],['Left after full fuel, 288 lb','556 lb']],when:'May 2019',note:'N300KR’s airspeed dial, placards and handbook are in miles an hour. This page shows knots, like the other aircraft here, with the number on its dial underneath.'},
  N2853Z:{reg:'N2853Z',t:'dakota',own:[['N2853Z, empty','1,798 lb'],['N2853Z, useful load','1,214 lb']],when:'May 2019'},
