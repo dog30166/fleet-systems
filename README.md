@@ -20,6 +20,8 @@ Website: https://dog30166.github.io/fleet-systems/
 
 `limits.js` holds the V speeds, weights, balance limits and engine limits for every type, with handbook pages. Each aircraft's "V speeds and limits" tab and the side-by-side table on the home page are both drawn from it, so a number only has to be changed once, in `dev/limits/data.js`.
 
+N484ER also has "Weight and balance" and "Performance" tabs, a loading calculator and the handbook's takeoff, landing, climb and cruise tables. Their numbers are in `dev/limits/plan-data.js`, and they come out in `limits.js` too.
+
 The home page is `index.html`. The list of aircraft, with notes on adding one, is in `fleet.js`. The files here are the site. Only `limits.js` is built, from `dev/limits/`.
 
 The version number and list of changes at the bottom of every page come from `version.js`. Each update adds one line there.
