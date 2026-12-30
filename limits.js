@@ -147,7 +147,7 @@ c172n:{cr:[4.1,120,43,8.4], // hours, true airspeed, gallons, gallons an hour: 7
  o:[['Known ice','Not allowed','2-9'],['Fuel selector','BOTH for takeoff and landing','2-9'],['On the left or right tank','Level flight only','2-10'],['Usable fuel','40 of 43 gal','2-9'],['Fuel','100LL or 100','2-9'],['Flaps for takeoff','0 to 10°','2-9'],['Flaps for landing','0 to 40°','2-9'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-9']],
  c:{bag:'120 lb',cg:'38.5 to 47.3 in',rpm:'2,700',oilt:'245°F',oilp:'25 to 100 psi',g:'3.8 g, 4.4 utility',fuel:'40 gal',ice:'Not allowed'}},
 
-c152:{cr:[3.4,103,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75% at 6,000 ft, 2,500 rpm: handbook 5-13 says 105, less 2 because none of the five has wheel fairings. 3.4 hours with a 45-minute reserve from the 1979 handbook, pages ii and 5-17
+c152:{cr:[3.4,103,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75% at 6,000 ft, 2,500 rpm: handbook 5-13 says 105, less 2 because none of the seven has all three wheel fairings. 3.4 hours with a 45-minute reserve from the 1979 handbook, pages ii and 5-17
  name:'Cessna 152',book:'1978 Cessna 152 handbook',scale:[30,165],look:'high',
  white:[35,85],green:[40,111],yellow:[111,149],red:[149],blue:[],
  flaps:[[85,'Any flap setting is fine.']],va:104,start:67,
@@ -186,7 +186,7 @@ c152:{cr:[3.4,103,26,6.1], // hours, true airspeed, gallons, gallons an hour: 75
   {n:'Suction',u:'in Hg',lo:3,hi:7,g:[[4.6,5.4]],r:[],t:'Normal 4.6 to 5.4.',s:'7-28'}],
  en:[['Full throttle, standing still','2,280 to 2,380 rpm','2-5'],['Oil','Never below 4 of 6 quarts','7-15']],
  g:{up:[-1.76,4.4],s:'2-7',vs:40},
- l:[['Flaps up','+4.4 to −1.76 g','2-7'],['Flaps down','+3.5 g','2-7'],['Category','Utility','2-6'],['Steep turns, lazy eights, chandelles','Start at 95 knots or less','2-6'],['Spins','Allowed with flaps up and no baggage','2-6, 4-16'],['Stalls','Slow down gradually. No whip stalls.','2-6']],
+ l:[['Flaps up','+4.4 to −1.76 g','2-7'],['Flaps down','+3.5 g','2-7'],['Category','Utility','2-6'],['Steep turns, lazy eights, chandelles','Start at 95 knots or less','2-6'],['Spins','Allowed with flaps up and no baggage, unless its panel has a placard against them (FAA order AD 2009-10-09)','2-6, 4-16'],['Stalls','Slow down gradually. No whip stalls.','2-6']],
  o:[['Known ice','Not allowed','2-7'],['Kinds of flying','Day visual. Night and instrument only if equipped.','2-7'],['Usable fuel','24.5 of 26 gal, or 37.5 of 39 with long-range tanks','2-7'],['Least fuel shown for takeoff','2 gal, 1 in each tank','2-7'],['Fuel','100LL or 100','2-7']],
  c:{bag:'120 lb',cg:'32.65 to 36.5 in',rpm:'2,550',oilt:'245°F',oilp:'25 to 100 psi',g:'4.4 g',fuel:'24.5 gal',ice:'Not allowed'}},
 
@@ -569,6 +569,8 @@ sr22:{cr:[3.8,180,84,17.8], // hours, true airspeed, gallons, gallons an hour: 7
  o:[['Highest altitude','17,500 ft','2-16'],['Highest takeoff altitude','10,000 ft','2-16'],['Known ice','Not allowed, even with the fluid system','2-15'],['Most the tanks may differ','10 gal','2-16'],['Usable fuel','81 of 84 gal, 40.5 a side','1-7, 7-54'],['Boost pump','On for takeoff, climb, landing and changing tanks','2-16'],['Flaps for takeoff','Up or 50%','2-21'],['Flaps for landing','Up, 50% or 100%','2-21'],['Kinds of flying','Day and night, visual and instrument','2-11']],
  c:{bag:'130 lb',cg:'142.3 to 148.1 in',rpm:'2,700',mp:'29.5 in Hg',cht:'460°F',oilt:'240°F',oilp:'10 to 100 psi',g:'3.8 g',fuel:'81 gal',alt:'17,500 ft',ice:'Not allowed'}}
 };
+// N65561's panel has the placard from AD 2009-10-09, so no spins. Everything else is the same.
+{const T=JSON.parse(JSON.stringify(LIMITS.c152));T.like='c152';T.graph=false;for(const r of T.l){if(r[0]==='Spins'){r[0]='Spins and other aerobatics';r[1]='Not allowed. The placard on N65561’s panel says so, because of FAA order AD 2009-10-09.';r[2]='placard'}if(/^Steep/.test(r[0]))r[1]+='. Ask your instructor which of these the placard rules out.'}LIMITS.c152p=T}
 // N8323A has wheel fairings, so it cruises at the full 117 knots. Its limits are the same. The home page graph keeps the other two Warriors' speed.
 {const T=JSON.parse(JSON.stringify(LIMITS.warrior));T.like='warrior';T.graph=false;T.cr[1]=117;T.w.rows=T.w.rows.filter(r=>!/N80968/.test(r[0]));T.w.rows.push(['N8323A’s panel placard','Maneuvering 111 knots at 2,325 lb. Crosswind shown in testing 17 knots','placard']);LIMITS.warrior2f=T}
 // N2380M's and N229DM's handbook, an earlier one than N2885G's and N8262S's. The speeds and balance limits are the same, on different pages.
@@ -598,7 +600,9 @@ const LIMIT_AC={
  N49288:{reg:'N49288',t:'c152',own:[['N49288, empty','1,186 lb'],['N49288, useful load','484 lb']],when:'June 2019',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check the one in the aircraft.',wb:{w:1186.45,arm:31.92}},
  N49439:{reg:'N49439',t:'c152',own:[['N49439, empty','1,165 lb'],['N49439, useful load','505 lb']],when:'November 2018',wb:{w:1164.86,arm:30.52}},
  N6146Q:{reg:'N6146Q',t:'c152',own:[['N6146Q, empty','1,199 lb'],['N6146Q, useful load','476 lb']],when:'December 2018',note:'These numbers come from a 1978 Cessna 152 handbook. N6146Q is a 1981 model, so its own handbook may give different ones. Check it.',wb:{w:1199.3,arm:29.84}},
+ N65561:{reg:'N65561',t:'c152p',own:[['N65561, empty','1,171 lb'],['N65561, useful load','499 lb']],when:'November 2015',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check the one in the aircraft.',wb:{w:1170.9,arm:29.9531}},
  N91HL:{reg:'N91HL',t:'c152',own:[['N91HL, empty','1,180 lb'],['N91HL, useful load','495 lb']],when:'May 2010',note:'These numbers come from a 1978 Cessna 152 handbook. N91HL is a 1982 model, so its own handbook may give different ones. Check it.',wb:{w:1179.8,arm:29.97}},
+ N94429:{reg:'N94429',t:'c152',own:[['N94429, empty','1,160 lb'],['N94429, useful load','515 lb']],when:'July 2019',ownNote:'I haven’t confirmed whether there’s a newer weight sheet than this one. Check the one in the aircraft.',note:'These numbers come from a 1978 Cessna 152 handbook. N94429 is a 1982 model, so its own handbook may give different ones. Check it.',wb:{w:1159.65,arm:29.7008}},
  N95787:{reg:'N95787',t:'c152',own:[['N95787, empty','1,187 lb'],['N95787, useful load','488 lb']],when:'May 2018',note:'These numbers come from a 1978 Cessna 152 handbook. N95787 is a 1985 model, so its own handbook may give different ones. Check it.',planNote:'N95787 may have a slightly different engine from the one in this 1978 handbook, which would change its takeoff, climb and cruise numbers.',wb:{w:1187.2,arm:30.24}},
  N2159Q:{reg:'N2159Q',t:'warrior',own:[['N2159Q, empty','1,503 lb'],['N2159Q, useful load','822 lb']],when:'August 2018',wb:{w:1502.97,arm:87.5974}},
  N80968:{reg:'N80968',t:'warrior',own:[['N80968, empty','1,445 lb'],['N80968, useful load','880 lb']],when:'June 2019',wb:{w:1445.34,arm:86.9632}},
@@ -893,6 +897,8 @@ arrow2:{
 };
 // the same airplane in other people's handbooks
 {const like=(k,o={})=>Object.assign(JSON.parse(JSON.stringify(PLAN[k])),o),W=PLAN.warrior2f=like('warrior');
+ // N65561 has fairings on its main wheels only, so it keeps the 2 knots off to be careful
+ PLAN.c152p=like('c152');PLAN.c152p.cr.lessWhy='Less 2 knots, because N65561’s nosewheel has no fairing and the handbook’s speeds are for a plane with a full set.';
  // N8323A has wheel fairings, so it gets back the 7 knots and 40 ft a minute the other two Warriors lose
  W.cr.less=0;W.cr.lessWhy='N8323A has wheel fairings, so these are the handbook’s own speeds.';W.roc.what='';for(const r of W.roc.rows)for(let j=2;j<r.length;j++)r[j]=r[j]?r[j]+40:r[j];
  // their handbook, VB-790, gives no separate ramp weight or taxi fuel
@@ -1225,7 +1231,7 @@ const build=(root,key,swap)=>{const {w,AC,T,sec}=head(root,key,swap,NAME);
 const jump=i=>{const s=$('lim-'+i);if(s)s.scrollIntoView({block:'start'})};
 
 /* ---------------- as a tab in a plane's own site ---------------- */
-const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49288','N49439','N6146Q','N91HL','N95787'],warrior:['N2159Q','N80968','N8323A'],arrow:['N300KR','N82821'],archer:['N2380M','N229DM','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC','N924JT'],sr22:['N708ES']},HERE=KEYS[here]||[];
+const KEYS={seneca:['H','C'],c172s:['N484ER'],c172n:['N3421E','N9002E'],c152:['N49288','N49439','N6146Q','N65561','N91HL','N94429','N95787'],warrior:['N2159Q','N80968','N8323A'],arrow:['N300KR','N82821'],archer:['N2380M','N229DM','G','N8262S','Q'],dakota:['N2853Z'],sr20:['N168SR','N78RC','N924JT'],sr22:['N708ES']},HERE=KEYS[here]||[];
 if(HERE.length){
  // Each page is one more tab. They share one <main>, which sits over the plane's own page. `on` is the one showing, or ''.
  const PAGES=[{id:'limits',name:NAME,tab:['V speeds',' and limits'],small:'Speeds, weights, engine and load limits',build},
@@ -1271,5 +1277,5 @@ const COMPARE=[['V speeds, in knots',[['vne','Never exceed','Vne'],['vno','Top o
 window.compareLimits=root=>{const ts=Object.keys(LIMITS).filter(t=>!LIMITS[t].like),cell=(T,k)=>k[0]!=='='?(row(T,k)?kt(row(T,k)[4]):'–'):k==='=w'?num(T.w.max)+' lb':k==='=l'?num(T.w.land||T.w.max)+' lb':T.c[k.slice(1)]||'–';
  const head=h('tr',{},h('th',{scope:'col'},''),ts.map(t=>h('th',{scope:'col'},h('b',{},LIMITS[t].name.replace(/^\S+ /,'')),Object.keys(LIMIT_AC).filter(k=>[LIMIT_AC[k].t,LIMITS[LIMIT_AC[k].t].like].includes(t)).map(k=>h('a',{href:'#'+LIMIT_AC[k].reg.toLowerCase()+'-limits'},LIMIT_AC[k].reg)))));
  root.append(h('div',{className:'scr',tabIndex:0,role:'region','aria-label':'Speeds and limits, side by side'},h('table',{},h('thead',{},head),COMPARE.map(([g,rs])=>h('tbody',{},h('tr',{className:'grp'},h('th',{colSpan:ts.length+1,scope:'colgroup'},h('span',{},g))),rs.map(([k,n,c])=>h('tr',{},h('th',{scope:'row'},n,c?h('small',{},c):null),ts.map(t=>h('td',{},cell(LIMITS[t],k))))))))),
-  h('p',{},'A dash means that aircraft doesn’t have one, or its handbook pages I read don’t give one. The Seneca’s best climb rate is the same with one engine or two. The Cessna 152 numbers come from a 1978 handbook, and N6146Q, N91HL and N95787 are newer, so theirs may differ.'))};
+  h('p',{},'A dash means that aircraft doesn’t have one, or its handbook pages I read don’t give one. The Seneca’s best climb rate is the same with one engine or two. The Cessna 152 numbers come from a 1978 handbook, and N6146Q, N91HL, N94429 and N95787 are newer, so theirs may differ.'))};
 }
