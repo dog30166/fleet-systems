@@ -18,7 +18,7 @@ button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:va
 #strip{position:absolute;left:88px;right:0;bottom:0;height:54px;display:flex;background:#00335ae6}#strip div{flex:1;padding:5px 3px;text-align:center;font-size:13px;line-height:1.25;overflow:hidden;white-space:nowrap}#strip b{display:block;font:600 19px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}
 #side{padding:18px max(16px,2vw) 40px}#txt{margin:8px 0 14px;max-width:70ch}
 fieldset{border:0;margin:0 0 12px;padding:0}legend,label{font-weight:600;padding:0 0 5px}.row{display:flex;flex-wrap:wrap;gap:6px}
-label{display:flex;justify-content:space-between;gap:8px}output{font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+label{display:flex;justify-content:space-between;gap:8px}output{flex:none;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:40px;margin:0 0 8px;accent-color:var(--blue);display:block}
 #now{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#now li{position:relative;padding:8px 0 8px 22px;border-bottom:1px solid var(--line)}#now li::before{content:"";position:absolute;left:3px;top:16px;width:10px;height:10px;border-radius:50%;background:#2fa84f}#now .w::before{background:#e39a1c}#now .b::before{background:#e0402a}
 #parts{display:flex;flex-wrap:wrap;gap:6px}#parts button{min-height:40px;font-size:15px}#ptxt{min-height:3em;max-width:70ch}
