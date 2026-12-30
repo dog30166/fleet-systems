@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 30, 2026','Added a private section that needs a password. The link is at the bottom of the home page.'],
  ['December 29, 2026','Added the last two Cessna 152s, N65561 and N94429. They share a guide with the other five, and each has its own paint, panel, radios and weights. N65561’s panel has a placard that doesn’t allow spins, and the 152 pages now explain why.'],
  ['December 29, 2026','The Seneca guide now shows what would change if it were a conventional twin, with both propellers turning the same way. New pages and a tour explain P-factor, accelerated slipstream, spiraling slipstream and torque. Find them in the One engine tab.'],
  ['December 28, 2026','Every guide now has a Pause button at the bottom left of the 3D picture, on tours too. On a keyboard, press P to pause or play.'],
