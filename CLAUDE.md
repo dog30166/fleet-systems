@@ -1,6 +1,6 @@
 # Fleet systems: read this first
 
-3D guides to how a flight school's training aircraft work, for students. Twenty-five aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
+3D guides to how a flight school's training aircraft work, for students. Twenty-seven aircraft, ten guides, one home page. This work began in a long Claude chat and moved here on December 24, 2026. The person you are working with is a pilot, not a programmer: explain things in plain words, do the work yourself, and don't hand them commands to run.
 
 ## Where it is published
 1. **This GitHub project**, `dog30166/fleet-systems`, branch `main`. The files here are the site and are the master copy. Only `limits.js` is built from other files.
@@ -49,13 +49,13 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - `dev/old-scripts/`: the one-time scripts that made each guide out of an earlier one. **For reference only. Don't run them:** their folder paths are gone, and they would put back old code. Edit the site's files directly.
 
 ## Checking your work
-- `python3 dev/test/check.py` opens all twenty-five aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
+- `python3 dev/test/check.py` opens all twenty-seven aircraft and clicks every tab; add tail numbers in lower case to check only some. `python3 dev/test/picture.py N708ES out.png` saves a picture of one. Both need Playwright with Chromium. They work without internet and use the site's own three.js. `mini3.js` is an older stand-in for three.js that the checks no longer use.
 - `python3 dev/test/pause.py` checks the Pause button (`playb` in every guide's `app.js`, and `sr20/js/g6/app.js`): it stops everything, works on tours and with the P key, and fits a phone. Run it after changing the strip of numbers under the 3D picture.
 - Look at a picture after any 3D change. Also check phone width (390) for anything that changes the layout.
 - In the engine, the connecting rods swing between the crankshaft's two cheeks. Nothing may cross that gap, and the cheeks stay inside 0.145 of each cylinder's center so the camshaft bumps pass beside them. The same lines are in every `engine.js`.
 
 ## Adding an aircraft
-1. **Same type as a finished one** (for example N65561, a Cessna 152): add its entry to that guide's `yours.js`, its paint in `plane.js`, its panel differences in `panel.js`, and its row in `dev/limits/data.js`. Follow how the existing tail numbers do it: the switch key is used in `app.js` too.
+1. **Same type as a finished one** (for example a second SR22): add its entry to that guide's `yours.js`, its paint in `plane.js`, its panel differences in `panel.js`, and its row in `dev/limits/data.js`. Follow how the existing tail numbers do it: the switch key is used in `app.js` too.
 2. **New type:** copy the closest guide's folder and change it part by part. Get the type's handbook first, and note facts and pages in `dev/notes/`.
 3. Add a picture to `img/` and a key and color to its row in `fleet.js`. Update the table and count in `README.md`, and the list in `index.html`'s search text.
 4. Run the check, look at pictures, publish.
@@ -78,8 +78,11 @@ Aircraft not built yet are the rows in `fleet.js` with no key.
 - **N9002E:** whether its Horton STOL kit's supplement changes any speeds, flaps or weights (the site uses standard 172N numbers with a warning); which O-320 version (the owner confirmed an O-320 and 40 gallons on December 28, 2026); whether a weight sheet newer than May 22, 2019 exists and whether the camera is fitted; propeller; oil filter; whether the wing has the kit's stall fences and where; whether the round dial behind the left control wheel is a clock; whether an autopilot is fitted (a breaker names one); seat color.
 - **N924JT:** its weight sheet (once it's here, its Weight and balance and Performance tabs can be built); which side the muffler is on (the handbook says both); whether unused fuel returns to the tanks; circuit breaker order; which bus runs the outside lights; whether the MD302 backup has its battery; the fuel flow placard's sea level and 4,000 ft lines; where the starter, air filter, oil cooler and air conditioning parts sit; paint on the right side and underneath; whether its own handbook is newer than January 2020.
 - **N78RC:** its own SR20 handbook, 11934-002, is still to come from the owner. The numbers were checked against 11934-003, which is N168SR's. Check the guide against 11934-002 when it arrives.
-- **N6146Q, N91HL, N95787:** the fastest speed with windows open. The site uses 143 knots from an earlier 1978 handbook; one dated July 1, 1978 says 149 (page 2-3). Check each aircraft's own handbook.
+- **N6146Q, N91HL, N94429, N95787:** the fastest speed with windows open. The site uses 143 knots from an earlier 1978 handbook; one dated July 1, 1978 says 149 (page 2-3). Check each aircraft's own handbook.
 - **N49288:** where the transponder is, and whether the Collins nav radio, Collins DCE-400 and ADF on the school's list are still fitted (the July 2024 photo shows only a GNC 255A); the switch order, oil gauges and engine controls, which the control wheel hides in the photo; what the red light under the ammeter says (drawn as HIGH VOLTAGE); what the ridged round cover is; seat color; paint on the left side; whether a weight sheet newer than June 4, 2019 exists.
+- **All seven 152s:** whether each has the rudder stop kit or the no-spins placard that FAA order AD 2009-10-09 calls for. Only N65561's placard has been seen; the other pages say to check the panel.
+- **N65561:** whether a weight sheet newer than November 2, 2015 exists; whether it still has the no-spins placard and its main wheel fairings (photos from 2020 and 2019); which uAvionix ADS-B unit it has; what the belly drain drains (taken to be fuel); switch order and oil gauges, which the control wheel hides; seat color; paint on the right side.
+- **N94429:** whether a weight sheet newer than July 2, 2019 exists; whether it has a KX 155 (2022 photo) or the RT-385A on the school's list; what the white one-knob plate on the map box is (taken to be the intercom); seat color; paint on the right side; whether the paint is still as in the photo from 2017 or earlier.
 - **N95787:** the engine version, and which radios are fitted now. The school page and the weight sheet disagree.
 
 - **N2853Z, cruise at 75% power:** the altitude that goes with 138 knots and its 75% range (handbook VB-910, 5-22 and 5-23): the range on the site is worked out from fuel burn.

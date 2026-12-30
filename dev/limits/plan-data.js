@@ -275,6 +275,8 @@ arrow2:{
 };
 // the same airplane in other people's handbooks
 {const like=(k,o={})=>Object.assign(JSON.parse(JSON.stringify(PLAN[k])),o),W=PLAN.warrior2f=like('warrior');
+ // N65561 has fairings on its main wheels only, so it keeps the 2 knots off to be careful
+ PLAN.c152p=like('c152');PLAN.c152p.cr.lessWhy='Less 2 knots, because N65561’s nosewheel has no fairing and the handbook’s speeds are for a plane with a full set.';
  // N8323A has wheel fairings, so it gets back the 7 knots and 40 ft a minute the other two Warriors lose
  W.cr.less=0;W.cr.lessWhy='N8323A has wheel fairings, so these are the handbook’s own speeds.';W.roc.what='';for(const r of W.roc.rows)for(let j=2;j<r.length;j++)r[j]=r[j]?r[j]+40:r[j];
  // their handbook, VB-790, gives no separate ramp weight or taxi fuel
