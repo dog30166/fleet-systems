@@ -40,7 +40,7 @@ body:has(#home:not([hidden])){background:light-dark(#e9f1f7,#071a2b)}
 /* ten types, the GPS trainer and this card make twelve, which fills the rows on two, three or four columns */
 #ready .gt{margin:0;padding:12px 18px 16px}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;font-weight:500}.bars i{height:12px;border-radius:0 4px 4px 0;background:var(--blue)}
-#ft{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 32px;padding:16px var(--side) 0;color:var(--soft)}#rest[open]{flex-basis:100%}#ft>span{font-size:16px;padding:10px 0}
+#ft{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 32px;padding:16px var(--side) 0;color:var(--soft)}#rest[open]{flex-basis:100%}#ft>span{font-size:16px;padding:10px 0}#priv{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:500;text-underline-offset:5px}
 #rest summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:500;border-radius:5px}#rest summary::-webkit-details-marker{display:none}#rest summary:hover{color:var(--ink)}
 #rest summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#rest[open] summary svg{transform:rotate(180deg)}#rest>p{margin:14px 0 10px;font-size:15px}
 .types{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 36px}
@@ -52,7 +52,7 @@ summary:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}@media(prefer
 <a id="learn" href="#phak-all"><span><b>Learn: flying, weather and airspace</b><small>Twenty-three lessons from four chapters of the FAA’s Pilot’s Handbook (PHAK), with 3D models to move and quizzes.</small></span><span class="st">Start</span></a>
 <div id="ready"></div>
 <footer id="ft"><details id="rest"><summary><span id="count"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><ul class="types" id="types"></ul><p>From the <a href="https://www.wisconsinaviation.com/flight-school-rentals/rental-fleet">school’s rental fleet page</a>, December 23, 2026.</p></details>
-<span>Range, TAS and fuel burn are approximate, at 75% power with 45 minutes of fuel in reserve.</span></footer>
+<span>Range, TAS and fuel burn are approximate, at 75% power with 45 minutes of fuel in reserve.</span><a id="priv" href="private/index.html">Private section</a></footer>
 </div>
 <style>
 #view{position:fixed;inset:0;height:100dvh;background:var(--bg)}#view iframe{display:block;width:100%;height:100%;border:0}

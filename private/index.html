@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Private section</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9f1f7,#071a2b);--card:light-dark(#fff,#10293f);--ink:light-dark(#10202f,#eef4fa);--soft:light-dark(#3d4c5a,#b9c8d7);--line:light-dark(#cfd8e0,#33485e);--link:light-dark(#005595,#8fc0f5);--C:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif}
+header{background:#005595;color:#fff;border-bottom:5px solid #01a6e6}header>div,main{max-width:860px;margin:auto;padding:18px clamp(16px,3.4vw,32px)}
+header a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:5px}h1,h2,h3{font-family:var(--C);font-weight:700;line-height:1.1}header h1{margin:4px 0 8px;font-size:clamp(38px,6vw,52px)}
+.nf{display:inline-block;margin:0 0 4px;padding:6px 12px;border-radius:6px;background:#ffe9ae;color:#10202f}
+main>*{background:var(--card);border-radius:12px;padding:22px clamp(16px,3.4vw,28px);margin:10px 0 20px}
+form{max-width:460px}label{display:block;font-weight:600;margin-bottom:6px}
+input,button{font:inherit;min-height:48px;border-radius:8px}input{width:100%;padding:0 14px;border:1.5px solid light-dark(#8696a5,#7f95ab);background:transparent;color:inherit}
+button{padding:0 18px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer}form>button{width:100%;margin-top:14px;border:0;background:light-dark(#005595,#01a6e6);color:light-dark(#fff,#06182a);font-weight:600}button:disabled{opacity:.6;cursor:default}
+.sh{display:flex;align-items:center;gap:10px;margin-top:8px;font-weight:400;min-height:44px}.sh input{width:20px;min-height:20px;height:20px;margin:0}
+#msg{margin:12px 0 0;min-height:1.5em;font-weight:500}:is(a,button,input):focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+#in h2{font-size:30px;margin:26px 0 8px}#in h2:first-child{margin-top:0}#in h3{font-size:23px;margin:20px 0 6px}#in a{color:var(--link)}#in img{max-width:100%;height:auto;border-radius:8px}#in .scr{overflow-x:auto}#in table{border-collapse:collapse;width:100%}#in :is(td,th){text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+#view{position:fixed;inset:0;margin:0;padding:0;border-radius:0;display:flex;flex-direction:column;background:var(--bg)}#view button{margin:8px;align-self:flex-start}#view iframe{flex:1;width:100%;border:0;background:#fff}
+</style></head><body>
+<header><div><a href="../index.html">Home screen</a><h1>Private section</h1><p class="nf"><b>For learning, not for flight.</b> Use the handbook and weight sheet in the aircraft.</p></div></header>
+<main>
+<form id="f"><input type="text" autocomplete="username" value="Fleet systems" hidden><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><label class="sh"><input id="s" type="checkbox">Show password</label><button id="go">Open</button><p id="msg" role="status"></p></form>
+<div id="in" tabindex="-1" hidden></div><button id="lock" hidden>Lock again</button>
+<div id="view" hidden><button id="back">Back</button><iframe title="Private page" sandbox="allow-scripts allow-popups allow-downloads"></iframe></div>
+</main>
+<script src="locked.js"></script>
+<script>
+{
+// Nothing here checks the password. Everything private is encrypted (AES-256-GCM) in locked.js and the f-*.js files, and the
+// password is the only thing that can turn it back into words. Made by dev/private/lock.js; see dev/private/README.md.
+const $=i=>document.getElementById(i),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),td=new TextDecoder;let key;
+const plain=s=>{const b=bytes(s);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))};
+const load=id=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=id+'.js';e.onload=()=>{e.remove();const d=LOCKED[id];delete LOCKED[id];d?ok(plain(d)):no()};e.onerror=no;document.head.append(e)});
+$('s').onchange=()=>$('p').type=$('s').checked?'text':'password';
+$('f').onsubmit=async ev=>{ev.preventDefault();$('go').disabled=true;$('msg').textContent='Opening…';let d;
+ try{
+  const raw=new TextEncoder().encode($('p').value.trim().toLowerCase().replace(/[\s-]+/g,'-').normalize('NFC')),k=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);
+  key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(LOCKED.salt),iterations:LOCKED.rounds},k,{name:'AES-GCM',length:256},false,['decrypt']);
+  d=JSON.parse(td.decode(await plain(LOCKED.main)));
+ }catch(e){$('msg').textContent=window.LOCKED&&crypto.subtle?'That password didn’t work. Check it and try again.':'This page didn’t load properly. Refresh it and try again.';$('go').disabled=false;$('p').select();return}
+ $('p').value='';$('f').hidden=true;$('lock').hidden=false;const box=$('in');box.innerHTML=d.html;box.hidden=false;box.focus();
+ const url=async n=>{const f=d.files[n];return f.url??=URL.createObjectURL(new Blob([await load(f.id)],{type:f.type}))};
+ for(const im of box.querySelectorAll('img[data-file]'))url(im.dataset.file).then(u=>im.src=u,()=>im.alt='This picture didn’t load.');
+ // a web page opens here, shut off from the rest of the site; anything else (a PDF, a spreadsheet) is saved to the device
+ for(const a of box.querySelectorAll('a[data-file]')){const n=a.dataset.file;a.href='#';a.onclick=async e=>{e.preventDefault();try{
+  if(d.files[n].type==='text/html'){const f=d.files[n];$('view').querySelector('iframe').srcdoc=f.text??=td.decode(await load(f.id));$('view').hidden=false;$('back').focus()}
+  else Object.assign(document.createElement('a'),{href:await url(n),download:n}).click()}catch(x){a.after(' This file didn’t load. Refresh the page and try again.')}}}
+};
+$('back').onclick=()=>{$('view').hidden=true;$('view').querySelector('iframe').removeAttribute('srcdoc')};
+$('lock').onclick=()=>location.reload();
+}
+</script></body></html>
