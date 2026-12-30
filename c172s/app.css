@@ -69,5 +69,3 @@ tr.hit td{background:light-dark(#ffe9ae,#5c4207)}tr.hit td:first-child{color:inh
 /* pause: at the left end of the gauge strip, always in view */
 #playb{position:absolute;left:0;bottom:0;z-index:1;width:104px;height:54px;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:0;background:#fff;color:#123a6c;font-weight:600}#playb:hover{background:#dcebfa}#playb:focus-visible{outline-offset:-4px}#playb svg{width:20px;height:20px;fill:currentColor}#gauges{left:104px;height:54px}
 @media(max-width:600px){#playb{width:52px}#playb span{display:none}#playb svg{width:24px;height:24px}#gauges{left:52px}#gauges div{flex:auto;padding:7px 2px}#gauges dd{font-size:14px}#gauges dt{font-size:12px}}
-/* the realistic look: a softer backdrop for close-ups, and no flight numbers while parked */
-#stage{background:radial-gradient(ellipse at 50% 42%,#3f75ae,#1b4f8f 55%,#123a6c)}body.outside #lines{filter:drop-shadow(0 0 1.5px #0d2747)}body.ramp #gauges,body.ramp .sl:has(#c-thr,#c-altx,#c-pit,#c-turn){display:none}
