@@ -68,3 +68,20 @@ SIMPLIFIED, AND THE PAGE SAYS SO
 - L/D page: worked out from the drag curve above, so its best angle (about 6 degrees) comes from best glide speed. The drop past 13 degrees is made up.
 - The lever (300 lb at 4 ft), the angle of attack gauge, how power moves the nose, the boundary layer, the deep stall angles and the example jet are made up to show the idea.
 - Made up to show the idea: arrow lengths, the size of every roll, swing and nudge, where the balance point turns unstable, how a stall spreads, the example propeller blade (38 inches, 2,500 rpm, shaped for 110 knots), and the shock wave picture.
+
+CHAPTER 12, WEATHER THEORY (added December 29, 2026: lessons `sky`, `wind`, `rise`, `fog`, `fronts`, `storms`)
+- Source: PHAK chapter 12, 12-1 to 12-26, from the FAA's chapter page. Each page's `ref` has the PHAK page and says what is ours. The AIM (effective December 24, 2026) fills in microbursts (7-1-24), thunderstorms (7-1-26, 7-1-27), icing (7-1-20), flying in mountains (7-6-7) and the four flight categories (7-1).
+- The PHAK gives a cold front's speed as 25 to 30 mph in one place and 20 to 35 in another (both 12-20). The page uses the first and mentions the second.
+- Worked numbers: cloud base (85 - 71) / 4.4 = 3,180 ft, the PHAK's example (12-14). Water vapor per cubic meter is from the Magnus formula and matches the PHAK's three numbers.
+- Made up to show the idea: shapes and sizes of clouds, fronts, storms and swirls, the altimeter trace in a storm, the example trips and runways. The two front trips (Pittsburgh to St. Louis) are the PHAK's.
+- The microburst's wind is the AIM's typical 45 knots each way, and its falling air is the PHAK's most, 6,000 ft a minute.
+
+CHAPTER 15, AIRSPACE (added December 29, 2026: lessons `classes`, `rules`, `special`, `other`)
+- Source: PHAK chapter 15, 15-1 to 15-11, checked against the AIM effective December 24, 2026, sections 3-1 to 3-5, 4-1-20, 4-3-13, 4-4-6, 5-6 and 7-5-6. Where they differ, the lessons follow the AIM.
+- Weather minimums: PHAK 15-8 and AIM table 3-1-1 match. Left out: 91.155(b), close to a runway at night in class G.
+- Speed limits: 14 CFR 91.117 (not in the PHAK chapter). Students' weather limits: 14 CFR 61.89.
+- Washington: 14 CFR 93.335 for the SFRA and FRZ, 91.161 for the training within 60 NM. The FRZ's real shape isn't a plain circle.
+- Not in the PHAK or the AIM pages used: the stadium restriction (3 NM, 3,000 ft above the ground, an hour before and after, 30,000 seats; FAA handout Sports_TFR-UAS and FDC NOTAM 7/4319) and the usual size of the President's (10 and 30 NM, to 17,999 ft; an FAA Safety Team handout and the NBAA's TFR page). Both can change.
+- Out of date in the PHAK, so not repeated: ADS-B Out as something still to come (required since January 1, 2020), drone rules "by summer 2016" (now 14 CFR part 107), local airport advisory (now only in Alaska), and its older address for the TFR website.
+- The airspace model is made up: class B at -30 NM, C at 8, D at 27 and a small airport at 41, all at sea level. Heights are stretched near the ground. The slice, the yellow and the orange all come from `A.CLS`, `A.XPDR` and `A.FAST` in `space.js`, so a rule changed there changes the picture and the words together.
+- P-40, R-4401, W-237, A-211 and Camden Ridge are real names from the PHAK. The shapes drawn for them are not the real ones.
