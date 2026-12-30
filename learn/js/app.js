@@ -41,7 +41,7 @@ const picks=(name,L)=>{const f=el('div',$('ctl'),{className:'pk'});f.setAttribut
 
 // the two flat pictures, unless a page asks for others
 const WINGFIG=[(c,p,t)=>A.drawWing(c,p.aoa,sepAt(p.aoa),t),'The wing, cut through'],FIGS=M=>M.f2??=[WINGFIG,[(c,p)=>A.drawGraph(c,M.graph?M.graph(p):curve(p.aoa)),M.cap||'Lift, by angle of attack']];
-{const c={S,VS,CRIT,slide,picks,up,need,load,vsAt,lift,sepAt,WINGFIG};Object.assign(MODES,A.moreModes(c),A.moreModes2(c),A.moreModes3(c),A.moreModes4(c))}S.refresh=()=>sync();
+{const c={S,VS,CRIT,slide,picks,up,need,load,vsAt,lift,sepAt,WINGFIG};Object.assign(MODES,A.moreModes(c),A.moreModes2(c),A.moreModes3(c),A.moreModes4(c),A.moreModes5(c))}S.refresh=()=>sync();
 const START={aoa:{nose:3,path:0},stall:{aoa:3},slow:{kt:100},any:{dir:-30,pull:4},turn:{bank:0,tkt:65},fix:{step:0}};
 const list=()=>[...S.topic.pages,{id:'quiz',name:'Quiz',plain:quizPage},{id:'next',name:'Your airplane, and what to read',plain:nextPage}];
 const go=id=>{const h=S.topic.id+'-'+id;if(location.hash.slice(1)!==h)location.hash=h;else show()};
