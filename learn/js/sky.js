@@ -4,7 +4,9 @@ const {INK,SOFT,BLUE,GOLD,ORANGE,GREEN}=A.INKS,{start,say,line,poly,arrow,dot,si
 const FONT=(x,z,w=600)=>x.font=`${w} ${z}px Barlow,Arial,sans-serif`;
 const sky=(x,w,h,a='#1d5596',b='#a9d0ee')=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h)};
 // a word on a dark plate, so it reads over anything
-const tag=(x,s,X,Y,al='center',c=INK,z=14)=>{FONT(x,z);const W=x.measureText(s).width,cw=x.canvas.clientWidth;let l=al==='center'?X-W/2:al==='left'?X:X-W;l=cl(l,9,Math.max(9,cw-W-9));x.fillStyle='#0f2f58e6';x.fillRect(l-6,Y-z*.8,W+12,z*1.6);x.fillStyle=c;x.textAlign='left';x.fillText(s,l,Y)};
+// words too wide for the picture go on two lines
+const halves=s=>{const m=s.length/2;let b=-1;for(let i=0;i<s.length;i++)if(s[i]===' '&&(b<0||Math.abs(i-m)<Math.abs(b-m)))b=i;return b<0?null:[s.slice(0,b),s.slice(b+1)]};
+const tag=(x,s,X,Y,al='center',c=INK,z=14)=>{FONT(x,z);const W=x.measureText(s).width,cw=x.canvas.clientWidth,H2=W>cw-18&&halves(s);if(H2){const d=Y>x.canvas.clientHeight/2?-1:1;tag(x,H2[d>0?0:1],X,Y,al,c,z);tag(x,H2[d>0?1:0],X,Y+d*z*1.5,al,c,z);return}let l=al==='center'?X-W/2:al==='left'?X:X-W;l=cl(l,9,Math.max(9,cw-W-9));x.fillStyle='#0f2f58e6';x.fillRect(l-6,Y-z*.8,W+12,z*1.6);x.fillStyle=c;x.textAlign='left';x.fillText(s,l,Y)};
 // clouds. puff is heaped with a flat bottom, sheet is a flat layer, wisp is ice
 // a cloud made of circles, as one shape, lighter on top, with the edges of a few billows drawn in
 const mix=(a,b,u)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-u)+parseInt(b.slice(i,i+2),16)*u).toString(16).padStart(2,'0')).join('');
@@ -24,7 +26,7 @@ const land=(x,w,h,G,c='#4f8f5b')=>{x.fillStyle=c;x.fillRect(0,G,w,h-G)};
 // dots that run along a line of points
 const run=(x,P,t,n,c=INK,r=2.4)=>{const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const E=L.at(-1);for(let k=0;k<n;k++){const d=frac(t+k/n)*E;let i=1;while(i<L.length-1&&L[i]<d)i++;const u=(d-L[i-1])/(L[i]-L[i-1]||1);dot(x,P[i-1][0]+(P[i][0]-P[i-1][0])*u,P[i-1][1]+(P[i][1]-P[i-1][1])*u,r,c)}};
 const path=f=>Array.from({length:41},(_,i)=>f(i/40));
-A.SKY={FONT,sky,tag,puff,sheet,wisp,rain,storm,bolt,curl,land,run,path,hash,frac};
+A.SKY={halves,FONT,sky,tag,puff,sheet,wisp,rain,storm,bolt,curl,land,run,path,hash,frac};
 
 // ---- the atmosphere
 A.drawLayers=(cv,alt)=>{const f=start(cv);if(!f)return;const [x,w,h]=f,TOP=300000,Y=v=>h-18-(h-26)*v/TOP,l=74,B=[[0,36000,'Troposphere','#7db4e0','Nearly all the weather'],[36000,160000,'Stratosphere','#3f78b5','Hardly any weather'],[160000,280000,'Mesosphere','#1f4a80',''],[280000,TOP,'Thermosphere','#0d2347','']];
