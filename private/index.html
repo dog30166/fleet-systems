@@ -48,6 +48,9 @@ $('f').onsubmit=async ev=>{ev.preventDefault();$('go').disabled=true;$('msg').te
   if(d.files[n].type==='text/html'){const f=d.files[n];$('view').querySelector('iframe').srcdoc=f.text??=td.decode(await load(f.id));$('view').hidden=false;$('back').focus()}
   else Object.assign(document.createElement('a'),{href:await url(n),download:n}).click()}catch(x){a.after(' This file didn’t load. Refresh the page and try again.')}}}
 };
+// a page opened here can't store anything itself, so it asks this page to keep a student's progress in their own browser
+addEventListener('message',e=>{const w=$('view').querySelector('iframe').contentWindow,m=e.data;if(!w||e.source!==w||!m)return;const k=m.keep||m.ask;if(!/^[\w-]{1,40}$/.test(k))return;
+ try{if(m.keep){if(typeof m.value==='string'&&m.value.length<2e5)localStorage.setItem('private-'+k,m.value)}else w.postMessage({kept:k,value:localStorage.getItem('private-'+k)},'*')}catch(x){}});
 $('back').onclick=()=>{$('view').hidden=true;$('view').querySelector('iframe').removeAttribute('srcdoc')};
 $('lock').onclick=()=>location.reload();
 }
