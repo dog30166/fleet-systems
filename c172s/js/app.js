@@ -84,7 +84,7 @@ const refresh=()=>{const U=S.unit&&UNITS[S.unit],pl=S.sys==='plane',L=layer();vi
 
 /* ---------------- camera ---------------- */
 const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.maxDistance=130;
-R.domElement.addEventListener('wheel',e=>{if(innerWidth<960&&!e.ctrlKey&&!e.metaKey)e.stopImmediatePropagation()},{capture:true,passive:true});
+const zoom=A.zoomer({cam,ctl,scene,calm,el:R.domElement,goal:()=>goal(),stop:()=>go=null});
 let W=1,H=1,go=null;const wp=new T.Vector3();
 const meshes={};scene.traverse(o=>{const id=o.isMesh&&!o.isInstancedMesh&&o.material.userData?.id;if(id)(meshes[id]??=[]).push(o)});
 const anchor=(p,out)=>{const a=p[3];if(Array.isArray(a))return out.set(...a).applyMatrix4((SYS[S.sys].root==='craft'?rig:A.root[S.sys]).matrixWorld);const L=(meshes[p[0]]||[]),vs=L.filter(A.shown),m=vs[typeof a==='number'?Math.min(a,vs.length-1):0]||L[0];if(!m)return out.set(0,0,0);const g=m.geometry;
@@ -239,6 +239,7 @@ let last=0;const pose=()=>{s.ex=to(s.ex,S.open/100,calm?1:.14);const top=S.sys==
 let seen=true;const io=new IntersectionObserver(e=>seen=e[e.length-1].isIntersecting);io.observe(stage);
 R.setAnimationLoop(t=>{if(A.asleep){last=t;return}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(TR?.on&&S.play){const c=A.TOURS[TR.k].steps[TR.i][4]?.cycle;if(c){const i=Math.floor((s.clock-TR.t0+4.5)/7)%c.length;if(i!==TR.cy){TR.cy=i;Object.assign(S,c[i]);syncers()}}const w=A.TOURS[TR.k].steps[TR.i][4]?.sweep;if(w){let h=(S.hand??w[0])+dt*55;if(h>w[1]+25){h=w[0];s.crank=h}S.hand=h}}if(S.play)sim(dt);if(frame++%8===0)readouts();if(!seen)return;pose();
  if(go){const o=cam.position.clone().sub(ctl.target),l=to(o.length(),go.o.length(),.09);o.lerp(go.o,.09);if(o.length()>.1)o.setLength(l);ctl.target.lerp(go.t,.09);cam.position.copy(ctl.target).add(o);if(o.distanceTo(go.o)<go.o.length()*.004&&ctl.target.distanceTo(go.t)<go.o.length()*.004)go=null}
+ zoom(dt);
  ctl.update();R.render(scene,cam);drawLabels()});
 }
 if(!window.THREE||!THREE.OrbitControls)fail('The 3D library could not be loaded. Check the connection and reload the page.');else if(hot?.ready&&!/^tail-/.test(window.name))hot.ready(start);else start(hot?.data);
