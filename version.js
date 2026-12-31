@@ -4,6 +4,7 @@
 {
 const UPDATES=[
  ['December 30, 2026','Added twenty-three lessons from the FAA’s Pilot’s Handbook (PHAK). Chapter 4 covers the air, density altitude and how a wing makes lift. Chapter 5 covers how airplanes fly, from the four forces and stalls to weight and balance and high-speed flight. Chapter 12 covers the weather: wind, clouds, fog, fronts and thunderstorms. Chapter 15 covers airspace, with a 3D model of all six classes, the rules, and special areas. There are 160 pages with pictures you can move, a quiz for each lesson, what to read next, and links to each aircraft’s own pages. Open them from the top of the home page.'],
+ ['December 30, 2026','Updated the private section again.'],
  ['December 30, 2026','Updated the private section.'],
  ['December 30, 2026','Added a private section that needs a password. The link is at the bottom of the home page.'],
  ['December 29, 2026','Added the last two Cessna 152s, N65561 and N94429. They share a guide with the other five, and each has its own paint, panel, radios and weights. N65561’s panel has a placard that doesn’t allow spins, and the 152 pages now explain why.'],
