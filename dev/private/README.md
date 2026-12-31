@@ -7,6 +7,7 @@
 To change what's inside:
 1. `node dev/private/lock.js unlock <new folder outside this project> <password file>`
 2. Edit `section.html`, plain HTML that fills the page. Put pictures, PDFs and single-file web pages beside it, and point to them with `<img data-file="photo.jpg" alt="...">` or `<a data-file="notes.pdf">Notes</a>`.
+   - A web page opens shut off from the rest of the site, so it can't store anything itself. To remember something on the student's device it sends `parent.postMessage({keep:'name',value:'text'},'*')`, and to get it back `{ask:'name'}`. The answer is `{kept:'name',value}`. What's kept isn't encrypted, so keep only things like progress.
 3. `node dev/private/lock.js lock <that folder> <password file>`
 4. Run `python3 dev/test/private.py <password file>`, then commit the changed files in `private/`.
 
