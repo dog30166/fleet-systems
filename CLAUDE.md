@@ -17,6 +17,7 @@ After a change, commit to `main` if the person agrees to that, then update the a
 - Parts in the right place, on the right side, matching photos of the real aircraft.
 - Each aircraft matched to its own tail number: paint, panel, radios, weights.
 - Aircraft of one type share one guide and one home page card, with a dropdown to pick the tail number.
+- The zoom in `lib/zoom.js` is the standard for every 3D airplane guide, old or new, public or private: smooth, and toward the mouse. The owner asked for this on December 31, 2026.
 - An altitude control that stops at the service ceiling (the SR20 guide has one only for N924JT), search, step-by-step tours, and a V speeds and limits tab.
 
 ## Rules
@@ -60,7 +61,8 @@ After a change, commit to `main` if the person agrees to that, then update the a
 1. **Same type as a finished one** (for example a second SR22): add its entry to that guide's `yours.js`, its paint in `plane.js`, its panel differences in `panel.js`, and its row in `dev/limits/data.js`. Follow how the existing tail numbers do it: the switch key is used in `app.js` too.
 2. **New type:** copy the closest guide's folder and change it part by part. Get the type's handbook first, and note facts and pages in `dev/notes/`.
 3. Add a picture to `img/` and a key and color to its row in `fleet.js`. Update the table and count in `README.md`, and the list in `index.html`'s search text.
-4. Run the check, look at pictures, publish.
+4. Make sure the guide has the standard zoom: `index.html` loads `../lib/zoom.js` right after `kit.js`, and `app.js` has the `A.zoomer` and `zoom(dt)` lines. Add one of its tail numbers to the list in `dev/test/zoom.py` and run it.
+5. Run the check, look at pictures, publish.
 
 Aircraft not built yet are the rows in `fleet.js` with no key.
 
