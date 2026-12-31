@@ -3,6 +3,7 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
+ ['December 31, 2026','Updated the private section.'],
  ['December 30, 2026','Updated the private section again.'],
  ['December 30, 2026','Updated the private section.'],
  ['December 30, 2026','Added a private section that needs a password. The link is at the bottom of the home page.'],
