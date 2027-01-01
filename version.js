@@ -3,7 +3,8 @@
 // The version number is the number of lines, so never delete an old line. The date shown is the top line's.
 {
 const UPDATES=[
- ['December 31, 2026','Added twenty-three lessons from the FAA’s Pilot’s Handbook (PHAK). Chapter 4 covers the air, density altitude and how a wing makes lift. Chapter 5 covers how airplanes fly, from the four forces and stalls to weight and balance and high-speed flight. Chapter 12 covers the weather: wind, clouds, fog, fronts and thunderstorms. Chapter 15 covers airspace, with a 3D model of all six classes, the rules, and special areas. There are 160 pages with pictures you can move, a quiz for each lesson, what to read next, and links to each aircraft’s own pages. Open them from the top of the home page.'],
+ ['January 1, 2027','Added twenty-three lessons from the FAA’s Pilot’s Handbook (PHAK). Chapter 4 covers the air, density altitude and how a wing makes lift. Chapter 5 covers how airplanes fly, from the four forces and stalls to weight and balance and high-speed flight. Chapter 12 covers the weather: wind, clouds, fog, fronts and thunderstorms. Chapter 15 covers airspace, with a 3D model of all six classes, the rules, and special areas. There are 160 pages with pictures you can move, a quiz for each lesson, what to read next, and links to each aircraft’s own pages. Open them from the top of the home page.'],
+ ['January 1, 2027','Added something new to the private section.'],
  ['December 31, 2026','Improved something in the private section.'],
  ['December 31, 2026','Added something new to the private section.'],
  ['December 31, 2026','Zooming in the 3D picture is smoother, and it now goes toward whatever your mouse is on.'],
