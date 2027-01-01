@@ -48,10 +48,23 @@ $('f').onsubmit=async ev=>{ev.preventDefault();$('go').disabled=true;$('msg').te
   if(d.files[n].type==='text/html'){const f=d.files[n];$('view').querySelector('iframe').srcdoc=f.text??=td.decode(await load(f.id));$('view').hidden=false;$('back').focus()}
   else Object.assign(document.createElement('a'),{href:await url(n),download:n}).click()}catch(x){a.after(' This file didn’t load. Refresh the page and try again.')}}}
 };
+// nor can it use the microphone, so this page listens for it with the browser's own speech reader and passes on the words. Nothing is kept.
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let hush=null;
+const hear=(k,w)=>{const say=o=>w.postMessage({heard:o},'*');
+ if(k==='can')return say({can:!!SR&&top===self,why:top!==self?'frame':SR?'':'browser'});
+ if(hush){hush();hush=null}if(k!=='start')return;if(!SR||top!==self)return say({on:0,text:'',err:'none'});
+ let want=true,base='',now='',n=0,err='';const t0=Date.now(),all=()=>(base+now).trim();let r;
+ const go=()=>{r=new SR;r.lang='en-US';r.interimResults=true;r.continuous=!/Android/i.test(navigator.userAgent);
+  r.onstart=()=>say({on:1,text:all()});r.onresult=e=>{now=[...e.results].map(x=>x[0].transcript).join(' ');say({on:1,text:all()})};
+  r.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted'){err=e.error;want=false}};
+  // some browsers stop at every pause: start again until the student is done, for two minutes at most
+  r.onend=()=>{base+=now?now+' ':'';now='';if(want&&n++<12&&Date.now()-t0<12e4)try{go();return}catch(x){}say({on:0,text:base.trim(),err})};r.start()};
+ hush=()=>{want=false;try{r.stop()}catch(x){}};
+ try{go()}catch(x){say({on:0,text:'',err:'none'})}};
 // a page opened here can't store anything itself, so it asks this page to keep a student's progress in their own browser
-addEventListener('message',e=>{const w=$('view').querySelector('iframe').contentWindow,m=e.data;if(!w||e.source!==w||!m)return;const k=m.keep||m.ask;if(!/^[\w-]{1,40}$/.test(k))return;
+addEventListener('message',e=>{const w=$('view').querySelector('iframe').contentWindow,m=e.data;if(!w||e.source!==w||!m)return;if(m.hear)return hear(m.hear,w);const k=m.keep||m.ask;if(!/^[\w-]{1,40}$/.test(k))return;
  try{if(m.keep){if(typeof m.value==='string'&&m.value.length<2e5)localStorage.setItem('private-'+k,m.value)}else w.postMessage({kept:k,value:localStorage.getItem('private-'+k)},'*')}catch(x){}});
-$('back').onclick=()=>{$('view').hidden=true;$('view').querySelector('iframe').removeAttribute('srcdoc')};
+$('back').onclick=()=>{hush?.();hush=null;$('view').hidden=true;$('view').querySelector('iframe').removeAttribute('srcdoc')};
 $('lock').onclick=()=>location.reload();
 }
 </script></body></html>
